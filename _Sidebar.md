@@ -8,6 +8,7 @@
 * [소프트웨어](https://github.com/EtainClub/etainclub/wiki/소프트웨어)
   * [C/C++](https://github.com/EtainClub/etainclub/wiki/C++)
 * [경제](https://github.com/EtainClub/etainclub/wiki/경제)
+  * [프라우트](https://github.com/EtainClub/etainclub/wiki/프라우트)
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
 * [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
   * [영어](https://github.com/EtainClub/etainclub/wiki/영어)
