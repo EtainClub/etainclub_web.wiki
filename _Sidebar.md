@@ -3,6 +3,8 @@
   * [명상](https://github.com/altrobot/WeHEBs/wiki/명상)
   * [최면](https://github.com/altrobot/WeHEBs/wiki/최면)
   * [치료](https://github.com/altrobot/WeHEBs/wiki/치료)
+* [뇌개발](https://github.com/altrobot/WeHEBs/wiki/뇌개발)
+  * [뇌과학](https://github.com/altrobot/WeHEBs/wiki/뇌과학)
 * [소프트웨어](https://github.com/altrobot/WeHEBs/wiki/소프트웨어)
   * [C/C++](https://github.com/altrobot/WeHEBs/wiki/C++)
 * [경제](https://github.com/altrobot/WeHEBs/wiki/경제)
