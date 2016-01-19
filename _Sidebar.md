@@ -16,6 +16,7 @@
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
   * [지역공동체](https://github.com/EtainClub/etainclub/wiki/지역공동체)
 * [초과학](https://github.com/EtainClub/etainclub/wiki/초과학)
+  * [유체이탈](https://github.com/EtainClub/etainclub/wiki/유체이탈)
 * [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
   * [영어](https://github.com/EtainClub/etainclub/wiki/영어)
   * [일본어](https://github.com/EtainClub/etainclub/wiki/일본어)
