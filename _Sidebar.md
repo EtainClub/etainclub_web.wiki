@@ -11,6 +11,7 @@
 * [경제](https://github.com/EtainClub/etainclub/wiki/경제)
   * [프라우트](https://github.com/EtainClub/etainclub/wiki/프라우트)
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
+  * [지역공동체](https://github.com/EtainClub/etainclub/wiki/지역공동체)
 * [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
   * [영어](https://github.com/EtainClub/etainclub/wiki/영어)
   * [일본어](https://github.com/EtainClub/etainclub/wiki/일본어)
