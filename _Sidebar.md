@@ -17,7 +17,7 @@
   * [치료](https://github.com/EtainClub/etainclub/wiki/치료)
   * [유체이탈](https://github.com/EtainClub/etainclub/wiki/유체이탈)
   * [시공간](https://github.com/EtainClub/etainclub/wiki/시공간)
-  * [환생](https://github.com/EtainClub/etainclub/wiki/환생)
+  * [전생](https://github.com/EtainClub/etainclub/wiki/전생)
   * [수면](https://github.com/EtainClub/etainclub/wiki/수면)
   * [최면](https://github.com/EtainClub/etainclub/wiki/최면)
 * [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
