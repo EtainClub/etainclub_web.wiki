@@ -13,7 +13,7 @@
 float, double 선택. 유효 정밀도를 따져라. 메모리 차이만 있지 속도 차이는 없다.
 - type casting은 대부분 속도 영향없지만, 메모리가 수정되야 하는 캐스팅. float -> double로 캐스팅하면 비용 발생.
 - 하드웨어 비트연산은 표준 매크로를 사용하라. #define SetBit( dest, position ) ... CMake options
->
+```
  -O0: 최적화 옵션 끄기. -O옵션 사용하지 않았다면 디폴트로 이 옵션이 선택된다.
  -O1: basic 최적화 옵션. 컴파일러는 faster and smaller code를 생성하도록 "노력"한다.
  -O2: -O1의 step-up 옵션으로, 컴파일러는 code performance를 증가시키도록 한다. 코드 사이즈를 상관하지 않는다.
@@ -23,8 +23,9 @@ float, double 선택. 유효 정밀도를 따져라. 메모리 차이만 있지 
  -Ofast: GCC 4.7 이상. 이옵션은 -O3 -ffast-math -fno-protect-parens, -fstack-arrays로 구성되어 있다. 추천하지 않는다.
 CMakeLists.txt에 다음과 같이 입력하여 최적화 옵션을 준다. set( CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2" )
 참고: https://wiki.gentoo.org/wiki/GCC_optimization
+```
 
- 
+## 세부 내용 
 1. 변수 구성 Specifier + Modifier + Identifier + Initializier -> 예) unsigned int * a = 100; unsigned int: specifier *: modifier a: identifier =100: initializer
 2. int *p, q; --> int *p, int q 임. modifier는 identifier에 소속됨.
 3. 변수 Type Conversion 발생
