@@ -8,6 +8,8 @@
   * [뇌마사지](https://github.com/EtainClub/etainclub/wiki/뇌마사지)
 * [소프트웨어](https://github.com/EtainClub/etainclub/wiki/소프트웨어)
   * [C/C++](https://github.com/EtainClub/etainclub/wiki/C++)
+  * [리눅스](https://github.com/EtainClub/etainclub/wiki/리눅스)
+  * [ROS](https://github.com/EtainClub/etainclub/wiki/ROS)
 * [경제](https://github.com/EtainClub/etainclub/wiki/경제)
   * [프라우트](https://github.com/EtainClub/etainclub/wiki/프라우트)
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
