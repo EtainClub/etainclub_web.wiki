@@ -1,5 +1,6 @@
 * [영성](https://github.com/EtainClub/etainclub/wiki/영성)
   * [신나이](https://github.com/EtainClub/etainclub/wiki/신나이)
+  * [사랑](https://github.com/EtainClub/etainclub/wiki/사랑)
   * [명상](https://github.com/EtainClub/etainclub/wiki/명상)
   * [최면](https://github.com/EtainClub/etainclub/wiki/최면)
   * [치료](https://github.com/EtainClub/etainclub/wiki/치료)
