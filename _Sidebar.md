@@ -8,7 +8,7 @@
   * [뇌과학](https://github.com/EtainClub/etainclub/wiki/뇌과학)
   * [뇌마사지](https://github.com/EtainClub/etainclub/wiki/뇌마사지)
 * [소프트웨어](https://github.com/EtainClub/etainclub/wiki/소프트웨어)
-  * [C/C++](https://github.com/EtainClub/etainclub/wiki/C++)
+  * [C/C++](https://github.com/EtainClub/etainclub/wiki/CPP)
   * [리눅스](https://github.com/EtainClub/etainclub/wiki/리눅스)
   * [ROS](https://github.com/EtainClub/etainclub/wiki/ROS)
 * [경제](https://github.com/EtainClub/etainclub/wiki/경제)
