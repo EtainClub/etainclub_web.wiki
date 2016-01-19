@@ -1,3 +1,4 @@
+* [이타](https://github.com/EtainClub/etainclub/wiki/이타)
 * [영성](https://github.com/EtainClub/etainclub/wiki/영성)
   * [신나이](https://github.com/EtainClub/etainclub/wiki/신나이)
   * [사랑](https://github.com/EtainClub/etainclub/wiki/사랑)
