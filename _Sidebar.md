@@ -3,6 +3,7 @@
   * [신나이](https://github.com/EtainClub/etainclub/wiki/신나이)
   * [사랑](https://github.com/EtainClub/etainclub/wiki/사랑)
   * [명상](https://github.com/EtainClub/etainclub/wiki/명상)
+  * [멀티미디어](https://github.com/EtainClub/etainclub/wiki/멀티미디어)
 * [뇌개발](https://github.com/EtainClub/etainclub/wiki/뇌개발)
   * [뇌과학](https://github.com/EtainClub/etainclub/wiki/뇌과학)
   * [뇌마사지](https://github.com/EtainClub/etainclub/wiki/뇌마사지)
