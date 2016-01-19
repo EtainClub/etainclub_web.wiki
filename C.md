@@ -22,7 +22,7 @@ float, double 선택. 유효 정밀도를 따져라. 메모리 차이만 있지 
  -Og: GCC 4.8 이상에서 일반적 최적화 레벨. 빠른 컴파일과 우수한 디버깅 정보 제공. 런타임에서 비교적 합리적 성능.
  -Ofast: GCC 4.7 이상. 이옵션은 -O3 -ffast-math -fno-protect-parens, -fstack-arrays로 구성되어 있다. 추천하지 않는다.
 CMakeLists.txt에 다음과 같이 입력하여 최적화 옵션을 준다. set( CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2" )
-참고: [](https://wiki.gentoo.org/wiki/GCC_optimization)
+[참고](https://wiki.gentoo.org/wiki/GCC_optimization)
 ```
 
 ## 세부 내용 
