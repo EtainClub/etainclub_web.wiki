@@ -6,7 +6,7 @@
     <tr>
     <td>
           <a href="웹앱_하이브리드앱">
-          <img src="http://image.yes24.com/goods/23348569/L"/ width="100px">
+          <img src="http://image.yes24.com/goods/23348569/L" width="100px">
     </td>
     <td>
          <h3><a href="웹앱_하이브리드앱">입문자도 쉽게 배우는 웹앱&하이브리드앱</a></h3>
@@ -18,7 +18,7 @@
           <img src="http://image.yes24.com/goods/15683538/L" width="100px"/>
     </td>
     <td>
-         <h3>모던 웹 디자인을 위한 HTML5+CSS3 입문/h3>
+         <h3>모던 웹 디자인을 위한 HTML5+CSS3 입문</h3>
          <p>HTML5, CSS3 기본</p>
     </td>
     </tr>
