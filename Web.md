@@ -15,11 +15,11 @@
     </tr>
     <tr>
     <td>
-          <img src="http://image.yes24.com/goods/2592781/L" width="100px"/>
+          <img src="http://image.yes24.com/goods/15683538/L" width="100px"/>
     </td>
     <td>
-         <h3>신비한 최면이야기</h3>
-         <p>일반 최면학의 기본서</p>
+         <h3>모던 웹 디자인을 위한 HTML5+CSS3 입문/h3>
+         <p>HTML5, CSS3 기본</p>
     </td>
     </tr>
     <tr>
