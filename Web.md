@@ -24,12 +24,11 @@
     </tr>
     <tr>
     <td>
-          <a href="수면혁명">
-          <img src="http://image.yes24.com/goods/12243454/L" width="100px"/>
+          <img src="http://image.yes24.com/goods/10847178/L" width="100px"/>
     </td>
     <td>
-         <h3><a href="수면혁명">하루 3분, 수면 혁명</a></h3>
-         <p>수면으로 몸을 치료하자</p>
+         <h3><a href="수면혁명">모던 웹을 위한 JavaScript + jQuery 입문</a></h3>
+         <p>JavaScript, jQuery, Node.js, Ajax</p>
     </td>
     </tr>
 </table>
