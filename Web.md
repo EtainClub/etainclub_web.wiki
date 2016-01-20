@@ -15,6 +15,15 @@
     </tr>
     <tr>
     <td>
+          <img src="http://image.yes24.com/goods/16669540/L" width="100px">
+    </td>
+    <td>
+         <h3>하이브리드 앱을 구현하는 기술</a></h3>
+         <p>코도바를 이용한 하이브리드앱 개발 노하우</p>
+    </td>
+    </tr>
+    <tr>
+    <td>
           <img src="http://image.yes24.com/goods/15683538/L" width="100px"/>
     </td>
     <td>
