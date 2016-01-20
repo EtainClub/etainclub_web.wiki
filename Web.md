@@ -27,7 +27,7 @@
           <img src="http://image.yes24.com/goods/10847178/L" width="100px"/>
     </td>
     <td>
-         <h3><a href="수면혁명">모던 웹을 위한 JavaScript + jQuery 입문</a></h3>
+         <h3>모던 웹을 위한 JavaScript + jQuery 입문</a></h3>
          <p>JavaScript, jQuery, Node.js, Ajax</p>
     </td>
     </tr>
