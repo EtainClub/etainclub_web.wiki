@@ -4,6 +4,10 @@
  - [ROS 공식 페이지](http://ros.org)
  - 표윤석씨가 한국어로 집필한 [ROS 로봇 프로그래밍](http://www.yes24.com/24/Goods/17295324?Acode=101)의 [원고](https://github.com/EtainClub/etainclub/tree/master/assets/ROS_Book_KR.pdf)를 무료로 공개하였다. 훌륭하게도 그는 저자 인세를 모두 기부한다고 밝혔다. 이타인 정신에 딱 맞는 사례가 아닐 수 없다.
 
+## 참고서적
+- [A Gentle Introduction to ROS](https://cse.sc.edu/~jokane/agitr/agitr-letter.pdf): 핵심만 설명한 책
+- 
+
 ## ROS 강좌
 ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 전체적 방향은 아래와 같은 취지로 작성된다.
 - ROS 패키지를 이용하여 자신만의 프로그램을 만들 때 쓸 수 있는 노하우.
