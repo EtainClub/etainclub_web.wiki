@@ -11,13 +11,14 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 - ROS 팁
 
 ### 강좌 1. Gazebo Mobile Robot Simulation
-1. package의 CMakeLists.txt, package.xml 설정하기
+1. [package의 CMakeLists.txt, package.xml 설정하기]
 2. Gazebo에서 Ground Truth Pose 출력하기
 3. Turtlebot에 Hokuyo Laser 붙이기
 4. Gazebo로 3d world 만들기
-5. 장애물 인식 코드
-6. Wall Following 코드
-7. Coverage 계산
-8. Map Server, Floorplan. 초기화 설정법
-9. waypoint navigation
-10. TF2 사용법
+5. Map Server, Floorplan. 초기화 설정법
+6. 장애물 인식 코드 작성하기
+7. Wall Following 코드 작성하기
+8. waypoint navigation
+9. TF2 사용법
+10. Path Converage 계산하기
+
