@@ -3,3 +3,11 @@
  - ROS는 로봇을 위한 미들웨어이다. 즉 소프트웨어이다. 세계적으로 가장 많이 사용되면, 가장 방대한 로봇 패키지가 있다.
  - [ROS 공식 페이지](http://ros.org)
  - 표윤석씨가 한국어로 집필한 [ROS 로봇 프로그래밍](http://www.yes24.com/24/Goods/17295324?Acode=101)의 [원고](https://github.com/EtainClub/etainclub/tree/master/assets/ROS_Book_KR.pdf)를 무료로 공개하였다. 훌륭하게도 그는 저자 인세를 모두 기부한다고 밝혔다. 이타인 정신에 딱 맞는 사례가 아닐 수 없다.
+
+## ROS 강좌
+ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 전체적 방향은 아래와 같은 취지로 작성된다.
+- ROS 패키지를 이용하여 자신만의 프로그램을 만들 때 쓸 수 있는 노하우.
+- ROS 응용할 수 있는 방법
+- ROS 팁
+
+### 강좌 1. Gazebo Mobile Robot Simulation
