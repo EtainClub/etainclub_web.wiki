@@ -9,7 +9,6 @@
 - [Programming Robots with ROS](http://it-ebooks.info/book/6796/): ROS 개발자가 집필한 최신 책
 - [Mastering ROS for Robotics Programming](http://it-ebooks.info/book/6685/): ROS 응용에 관한 최신 책
 - [Learning ROS for Robotics Programming](http://it-ebooks.info/book/3183/)
-- [ROS 로봇 프로그래밍]
 
 ## ROS 강좌
 ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 전체적 방향은 아래와 같은 취지로 작성된다.
