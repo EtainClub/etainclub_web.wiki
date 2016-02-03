@@ -11,6 +11,7 @@ workspace밑의 src폴더에서 아래 명령을 실행한다.
 ```
 $ catkin_create_pkg mobile_robot_sim
 ```
+***
 - 소스 파일을 생성한다. mobile_robot_sim 폴더 밑에서 아래와 같이 실행한다.
 ```
 $ roscd mobile_robot_sim
