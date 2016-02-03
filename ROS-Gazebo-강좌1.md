@@ -16,6 +16,7 @@ $ catkin_create_pkg mobile_robot_sim
 $ roscd mobile_robot_sim
 $ mkdir src
 $ touch src/mobile_robot_sim.cpp
+$ touch src/utils.hpp
 ```
 roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나지 않는다면 아래와 같이 실해한다.
 ```
@@ -50,7 +51,7 @@ catkin_package(
 ```
 그 다음으로 빌드하고자 하는 소스 파일 및 생성되는 실행 파일 이름을 설정한다.
 ```
-add_executable( mobile_robot_sim_node src/mobile_robot_sim.cpp )
+add_executable( mobile_robot_sim_node src/mobile_robot_sim.cpp src/utils.hpp )
 ```
 마지막으로 실행파일에서 링킹할 라이브러리를 설정한다.
 ```
