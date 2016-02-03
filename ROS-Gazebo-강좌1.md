@@ -19,19 +19,19 @@ $ mkdir src
 $ touch src/mobile_robot_sim.cpp
 $ touch src/utils.hpp
 ```
-roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나지 않는다면 아래와 같이 실해한다.
+roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나지 않는다면 아래와 같이 실행한다.
 ```
 $ source ~/catkin_ws/devel/setup.bash
 ```
 ***
 - package.xml 설정
 생성한 패키지의 정보가 들어있는 파일로서, 빌드할 때 필요한 의존 패키지, 실행할 때 필요한 의존 패키지등을 설정한다.
-먼저 패키지 이름이 아래와 같이 설정되어 있는지 확인한다.
+먼저 패키지 이름이 아래와 같이 설정되어 있는지 확인한다. 자세한 내용은 [설명](http://wiki.ros.org/catkin/package.xml)을 참고한다.
 ```
-<package>
+<package format="2">
   <name>mobile_robot_sim</name>
 ```
-다음으로, 빌드시에 필요한 의존 패키지를 설정한다.
+다음으로, 빌드시에 필요한 catkin 의존 패키지를 설정한다. 
 ```
   <build_depend>roscpp</build_depend>
   <build_depend>std_msgs</build_depend>
