@@ -22,7 +22,7 @@ roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나�
 $ source ~/catkin_ws/devel/setup.bash
 ```
 - CMakeLists.txt 설정
-mobile_robot_sim 패키지 밑에 CMakeLists.txt를 수정한다. 먼저, ```find_package(catkin REQUIRED)```라고 되어 있는 부분에 아래와 같이 필요한 package를 추가한다. 이 부분은 빌드를 할 때 필요한 의존 CMake 패키지들로서, 의존 패키지 각각을 찾는다. 이 때, COMPONENTS라고 선언하게 되면 의존 패키지들을 catkin의 컴포넌트들로 만들어 준다. 따라서, 의존 패키지들을 개별적으로 find_package() 하지 않아도 되므로 편리하다. CMakeLists.txt 각 부분의 보다 자세한 [설명](http://wiki.ros.org/catkin/CMakeLists.txt)을 참고하면 된다. 각 패키지가 뭘 의미하는지는 ROS 위키에서 찾아볼 수 있다. 
+mobile_robot_sim 패키지 밑에 CMakeLists.txt를 수정한다. 먼저, ```find_package(catkin REQUIRED)```라고 되어 있는 부분에 아래와 같이 필요한 package를 추가한다. 이 부분은 빌드를 할 때 필요한 의존 CMake 패키지들로서, 의존 패키지 각각을 찾는다. 이 때, COMPONENTS라고 선언하게 되면 의존 패키지들을 catkin의 컴포넌트들로 만들어 준다. 따라서, 의존 패키지들을 개별적으로 find_package() 하지 않아도 되므로 편리하다. 참고로 find_package( some_package )를 하게 되면, 해당 패키지의 include 디렉터리, library 등과 관련된 환경변수를 생성한다. 특히 COMPOENENTS로 선언하게 되면, 환경변수들이 catkin_ 접두어가 붙게 되어 모든 환경변수를 하나의 변수로 가지게 되어 편리하다. CMakeLists.txt 각 부분의 보다 자세한 [설명](http://wiki.ros.org/catkin/CMakeLists.txt)을 참고하면 된다. 각 패키지가 뭘 의미하는지는 ROS 위키에서 찾아볼 수 있다. 
 ```
 find_package( catkin REQUIRED COMPONENTS
   roscpp
@@ -35,12 +35,16 @@ find_package( catkin REQUIRED COMPONENTS
   move_base
 )
 ```
-그 다음으로 ```catkin_package( ... )``` 부분을 아래와 같이 수정한다. 이 부분은 빌드시에 include할 디렉터리, 필요한 libraries, 의존 패키지 등을 설정한다.
+그 다음으로 Boost 관련 패키지를 찾는다. 여기서는 boost의 thread를 의존 패키지로 찾는다.
+```
+find_package( Boost REQUIRED COMPONENTS thread )
+```
+그 다음으로 ```catkin_package( ... )``` 부분을 아래와 같이 수정한다. catkin_package()은 빌드에 필요한 CMake 매크로를 정의하는 것이다. 이것은 cakin이 생성하며, catkin 관련한 정보를 담고 있다. 빌드시에 include할 디렉터리, 필요한 libraries, 의존 패키지 등을 설정한다. 주의점은 이 부분은 CMakeLists.txt에서 add_library()나 add_executable() 보다 위쪽에 위치해야 한다.
 ```
 catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES rvc_sim
-  CATKIN_DEPENDS roscpp std_msgs sensor_msgs tf2 tf2_ros
-#  DEPENDS system_lib
+#  INCLUDE_DIRS include - 빌드후 생성되는 패키지의 include 경로
+#  LIBRARIES mobile_robot_sim - 빌드하고자 하는 패키지가 생성하는 library들
+  CATKIN_DEPENDS roscpp std_msgs sensor_msgs tf2 tf2_ros # 의존 catkin packages
+#  DEPENDS system_lib - caktin아닌 의존 packages
 )
 ```
