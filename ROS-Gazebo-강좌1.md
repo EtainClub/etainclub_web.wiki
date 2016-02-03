@@ -45,6 +45,16 @@ catkin_package(
 #  INCLUDE_DIRS include - 빌드후 생성되는 패키지의 include 경로
 #  LIBRARIES mobile_robot_sim - 빌드하고자 하는 패키지가 생성하는 library들
   CATKIN_DEPENDS roscpp std_msgs sensor_msgs tf2 tf2_ros # 의존 catkin packages
-#  DEPENDS system_lib - caktin아닌 의존 packages
+#  DEPENDS opencv  - caktin아닌 의존 packages
+)
+```
+그 다음으로 빌드하고자 하는 소스 파일 및 생성되는 실행 파일 이름을 설정한다.
+```
+add_executable( mobile_robot_sim_node src/mobile_robot_sim.cpp )
+```
+마지막으로 실행파일에서 링킹할 라이브러리를 설정한다.
+```
+target_link_libraries( mobile_robot_sim_node
+   ${catkin_LIBRARIES}
 )
 ```
