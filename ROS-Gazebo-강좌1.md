@@ -22,6 +22,14 @@ roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나�
 ```
 $ source ~/catkin_ws/devel/setup.bash
 ```
+- package.xml 설정
+생성한 패키지의 정보가 들어있는 파일로서, 빌드할 때 필요한 의존 패키지, 실행할 때 필요한 의존 패키지등을 설정한다.
+먼저 패키지 이름이 아래와 같이 설정되어 있는지 확인한다.
+```
+<package>
+  <name>mobile_robot_sim</name>
+```
+
 - CMakeLists.txt 설정
 mobile_robot_sim 패키지 밑에 CMakeLists.txt를 수정한다. 먼저, ```find_package(catkin REQUIRED)```라고 되어 있는 부분에 아래와 같이 필요한 package를 추가한다. 이 부분은 빌드를 할 때 필요한 의존 CMake 패키지들로서, 의존 패키지 각각을 찾는다. 이 때, COMPONENTS라고 선언하게 되면 의존 패키지들을 catkin의 컴포넌트들로 만들어 준다. 따라서, 의존 패키지들을 개별적으로 find_package() 하지 않아도 되므로 편리하다. 참고로 find_package( some_package )를 하게 되면, 해당 패키지의 include 디렉터리, library 등과 관련된 환경변수를 생성한다. 특히 COMPOENENTS로 선언하게 되면, 환경변수들이 catkin_ 접두어가 붙게 되어 모든 환경변수를 하나의 변수로 가지게 되어 편리하다. CMakeLists.txt 각 부분의 보다 자세한 [설명](http://wiki.ros.org/catkin/CMakeLists.txt)을 참고하면 된다. 각 패키지가 뭘 의미하는지는 ROS 위키에서 찾아볼 수 있다. 
 ```
