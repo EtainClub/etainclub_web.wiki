@@ -85,6 +85,7 @@ catkin_package(
 그 다음으로 빌드하고자 하는 소스 파일 및 생성되는 실행 파일 이름을 설정한다.
 ```
 add_executable( mobile_robot_sim_node src/mobile_robot_sim.cpp src/utils.hpp )
+여기서는 실행파일이름이 mobile_robot_sim_node 이다.
 ```
 마지막으로 실행파일에서 링킹할 라이브러리를 설정한다.
 ```
