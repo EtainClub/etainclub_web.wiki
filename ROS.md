@@ -16,8 +16,8 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 - ROS 응용할 수 있는 방법
 - ROS 팁
 
-### 강좌 1. Gazebo Mobile Robot Simulation
-1. [package의 CMakeLists.txt, package.xml 설정하기](ROS-Gazebo-강좌1)
+### 강좌 1. Gazebo Mobile Robot Simulation (준비중)
+1. [프로젝트 설정하기](ROS-Gazebo-강좌1)
 2. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌2)
 3. [Turtlebot에 Hokuyo Laser 붙이기](ROS-Gazebo-강좌3)
 4. [Gazebo로 3d world 만들기](ROS-Gazebo-강좌4)
