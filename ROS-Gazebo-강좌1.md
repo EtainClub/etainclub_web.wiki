@@ -29,6 +29,29 @@ $ source ~/catkin_ws/devel/setup.bash
 <package>
   <name>mobile_robot_sim</name>
 ```
+다음으로, 빌드시에 필요한 의존 패키지를 설정한다.
+```
+  <build_depend>roscpp</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>roslib</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>tf2</build_depend>
+  <build_depend>tf2_ros</build_depend>
+  <build_depend>tf2_sensor_msgs</build_depend>
+  <build_depend>actionlib</build_depend>
+  <build_depend>move_base</build_depend>
+```
+마지막으로 실행시에 필요한 의존 패키지를 설정한다.
+```
+  <run_depend>roscpp</run_depend>
+  <run_depend>std_msgs</run_depend>
+  <run_depend>actionlib</run_depend>
+  <run_depend>move_base</run_depend>
+  <run_depend>sensor_msgs</run_depend>
+  <run_depend>tf2</run_depend>
+  <run_depend>tf2_ros</run_depend>
+  <run_depend>tf2_sensor_msgs</run_depend>
+```
 
 - CMakeLists.txt 설정
 mobile_robot_sim 패키지 밑에 CMakeLists.txt를 수정한다. 먼저, ```find_package(catkin REQUIRED)```라고 되어 있는 부분에 아래와 같이 필요한 package를 추가한다. 이 부분은 빌드를 할 때 필요한 의존 CMake 패키지들로서, 의존 패키지 각각을 찾는다. 이 때, COMPONENTS라고 선언하게 되면 의존 패키지들을 catkin의 컴포넌트들로 만들어 준다. 따라서, 의존 패키지들을 개별적으로 find_package() 하지 않아도 되므로 편리하다. 참고로 find_package( some_package )를 하게 되면, 해당 패키지의 include 디렉터리, library 등과 관련된 환경변수를 생성한다. 특히 COMPOENENTS로 선언하게 되면, 환경변수들이 catkin_ 접두어가 붙게 되어 모든 환경변수를 하나의 변수로 가지게 되어 편리하다. CMakeLists.txt 각 부분의 보다 자세한 [설명](http://wiki.ros.org/catkin/CMakeLists.txt)을 참고하면 된다. 각 패키지가 뭘 의미하는지는 ROS 위키에서 찾아볼 수 있다. 
