@@ -4,7 +4,9 @@
 동영상
 
 ### 프로젝트 생성
-1. catkin workspace에 패키지를 생성한다
+프로젝트 이름은 mobile_robot_sim으로 한다.
+1. catkin workspace에 패키지를 생성한다.
 ```
 $ catkin_create_pkg mobile_robot_sim
 ```
+2. 설정
