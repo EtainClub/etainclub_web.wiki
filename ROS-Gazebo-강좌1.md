@@ -33,6 +33,13 @@ $ cmake -G"Eclipse CDT4 - Unix Makefiles" ..
 $ cp .*project ..
 ```
 이렇게 하고 Eclipse를 실행후 프로젝트를 Import하면 된다.
+catkin_make 하기전에 main함수가 있어야 하므로, 일단 mobile_robot_sim.cpp 파일에 아래와 같이 작성한다.
+```
+int main( int argc, char **argv )
+{
+  return 0;
+}
+```
 ***
 - package.xml 설정
 생성한 패키지의 정보가 들어있는 파일로서, 빌드할 때 필요한 의존 패키지, 실행할 때 필요한 의존 패키지등을 설정한다.
