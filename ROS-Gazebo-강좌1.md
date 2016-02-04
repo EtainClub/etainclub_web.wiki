@@ -1,10 +1,10 @@
-## Gazebo Mobile Robot Simulator 프로젝트 생성 및 설정
+## Gazebo Mobile Robot Simulator 패키지 생성 및 설정
 
-### 프로젝트 생성 및 설정 설명 동영상
+### 패키지 생성 및 설정 설명 동영상
 동영상
 
-### 프로젝트 생성
-프로젝트 이름은 mobile_robot_sim으로 한다. 
+### 패키지 생성
+패키지 이름은 mobile_robot_sim으로 한다. 
 
 - catkin workspace에 패키지를 생성한다. 본 강좌에서는 ~/catkin_ws가 workspace 위치이다.
 workspace밑의 src폴더에서 아래 명령을 실행한다.
