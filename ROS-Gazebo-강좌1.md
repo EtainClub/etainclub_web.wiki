@@ -73,7 +73,7 @@ find_package( catkin REQUIRED COMPONENTS
 ```
 find_package( Boost REQUIRED COMPONENTS thread )
 ```
-그 다음으로 ```catkin_package( ... )``` 부분을 아래와 같이 수정한다. catkin_package()은 빌드에 필요한 CMake 매크로를 정의하는 것이다. 이것은 cakin이 생성하며, catkin 관련한 정보를 담고 있다. 빌드시에 include할 디렉터리, 필요한 libraries, 의존 패키지 등을 설정한다. 주의점은 이 부분은 CMakeLists.txt에서 add_library()나 add_executable() 보다 위쪽에 위치해야 한다.
+그 다음으로 ```catkin_package( ... )``` 부분을 아래와 같이 수정한다. catkin_package()은 빌드에 필요한 CMake 매크로를 정의하는 것이다. 이것은 cakin이 생성하며, catkin 관련한 정보를 담고 있다. 빌드하는 패키지의 include, libraries 디렉터리, 의존 패키지 등을 설정한다. 이것들은 빌드하는 패키지의 CMake 파일들을 만드는데 사용된다. 주의점은 이 부분은 CMakeLists.txt에서 add_library()나 add_executable() 보다 위쪽에 위치해야 한다.
 ```
 catkin_package(
 #  INCLUDE_DIRS include - 빌드후 생성되는 패키지의 include 경로
