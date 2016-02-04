@@ -23,6 +23,15 @@ roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나�
 ```
 $ source ~/catkin_ws/devel/setup.bash
 ```
+코딩작업은 아무거나 사용해도 되지만, Eclipse를 추천한다. 위와 같이 패키지를 만들고, 이것을 Eclipse에서 프로젝트로 불러들이려면 다음과 같이 한다. C++용 Eclipse 설치는 ```sudo apt-get install eclipse-cdt```로 한다.
+```
+$ roscd mobile_robot_sim
+$ mkdir .build
+$ cd .build
+$ cmake -G"Eclipse CDT4 - Unix Makefiles" ..
+$ cp .*project ..
+```
+이렇게 하고 Eclipse를 실행후 프로젝트를 Import하면 된다.
 ***
 - package.xml 설정
 생성한 패키지의 정보가 들어있는 파일로서, 빌드할 때 필요한 의존 패키지, 실행할 때 필요한 의존 패키지등을 설정한다.
