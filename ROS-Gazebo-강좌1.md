@@ -18,6 +18,7 @@ $ roscd mobile_robot_sim
 $ mkdir src
 $ touch src/mobile_robot_sim.cpp
 $ touch src/utils.hpp
+$ mkdir launch
 ```
 roscd로 패키지 이동이나 탭키를 눌렀을 때 패키지가 나타나지 않는다면 아래와 같이 실행한다.
 ```
