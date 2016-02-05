@@ -34,6 +34,7 @@ gazebo의 왼쪽편을 보면 'World' 패널이 보이고 그 아래 방금 생�
 만약 보이지 않는다면, 왼쪽의 'Insert' 패널을 클릭하여 필요한 모델을 삽입하면 된다. 또한 ```http://gazebosim.org/models/``` 부분을 클릭하면 보다 많은 모델들이 있고 삽입할 수 있다.
 
 World 패널에 나타난 모델
+
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/simple_world_contents.png)
 
 끝으로, 생성한 gazebo world를 저정한다. 메뉴의 File -> Save World As 를 클릭하고, 파일 이름을 지정하는데 여기서는 sim_simple.world라고 지정한다. 일반적으로 gazebo world파일은 확장자를 .world로 하여 저장한다.
