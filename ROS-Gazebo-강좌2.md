@@ -8,6 +8,6 @@ Gazebo의 Build Editor를 이용하여 간단한 3D 환경 모델을 생성한�
 먼저 패키지 root 디렉터리 밑에 ```worlds```라는 디렉터리를 만든다.
 그런 후 gazebo를 실행한다. 만약 설치가 안되어 있다면 아래와 같이 설치 후 실행한다.
 ```
-$ sudo apt-get install ros-indigo-gazebo-ros-pkg
+$ sudo apt-get install ros-indigo-gazebo-ros-pkgs
 $ gazebo
 ```
