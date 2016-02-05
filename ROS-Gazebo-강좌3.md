@@ -1,6 +1,6 @@
-## Gazebo Mobile Robot Simulator 꾸미기
-이번 강좌는 Gazebo를 이용하여 Mobile Robot Simulation 환경을 꾸미는 부분이다.
-로봇은 Turtlebot with ASUS Xtion Pro를 사용하고, 추가적으로 Hokuyo 2D Laser Scanner를 부착한다.
+## Gazebo Mobile 로봇 모델 만들기
+이번 강좌는 Gazebo를 이용하여 Mobile 로봇을 만드는 부분이다.
+로봇 모델은 Turtlebot with ASUS Xtion Pro를 기본으로 사용하고, 추가적으로 Hokuyo 2D Laser Scanner가 부착된 형태이다.
 
 ### 설명 동영상
 
