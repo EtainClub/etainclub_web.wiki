@@ -13,9 +13,8 @@ $ sudo apt-get install ros-indigo-gazebo-ros-pkgs
 $ gazebo
 ```
 실행화면 삽입
-![](etainclub/assets/img/gazebo_empty.png)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_empty.png)
 
-![gazebo](etainclub/assets/img/gazebo_empty.png)
 
 gazebo가 처음 실행될 때 모델 정보를 다운로드 받는데 약간 시간이 걸린다. gazebo가 실행되면, 메뉴중 Edit -> Building Editor를 클릭한다.
 
