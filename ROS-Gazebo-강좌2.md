@@ -1,15 +1,13 @@
-## Gazebo Mobile Robot Simulator 꾸미기
+## Gazebo 3D Model 생성
 이번 강좌는 Gazebo를 이용하여 Mobile Robot Simulation 환경을 꾸미는 부분이다.
-로봇은 Turtlebot with ASUS Xtion Pro를 사용하고, 추가적으로 Hokuyo 2D Laser Scanner를 부착한다.
+Gazebo의 Build Editor를 이용하여 간단한 3D 환경 모델을 생성한다.
 
 ### 설명 동영상
 
-### URDF 모델
-ROS Indigo에서 제공하는 Turtlebot (Kobuki)의 urdf 파일을 사용하고, Hokuyo laser scanner urdf 파일을 생성한다.
-먼저, Turtlebot 관련 urdf 파일 (common_properties.urdf.xacro, turtlebot_gazebo.urdf.xacro, turtlebot_library.urdf.xacro, turtlebot_properties.urdf.xacro)을 복사하여 mobile_robot_sim 패키지에 복사한다. 
+### 3D Model 생성
+먼저 패키지 root 디렉터리 밑에 ```worlds```라는 디렉터리를 만든다.
+그런 후 gazebo를 실행한다. 만약 설치가 안되어 있다면 아래와 같이 설치 후 실행한다.
 ```
-$ roscd mobile_robot_sim
-$ mkdir urdf
-$ roscd turtlebot_description
-$ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
+$ sudo apt-get install ros-indigo-gazebo-ros-pkg
+$ gazebo
 ```
