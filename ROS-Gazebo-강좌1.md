@@ -1,7 +1,7 @@
 ## Gazebo Mobile Robot Simulator 패키지 생성 및 설정
 
 ### 패키지 생성 및 설정 설명 동영상
-동영상
+[![](https://www.youtube.com/watch?v=lR3tCNT-xVI)[]
 
 ### 패키지 생성
 패키지 이름은 mobile_robot_sim으로 한다. 
