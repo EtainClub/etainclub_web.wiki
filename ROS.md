@@ -18,8 +18,8 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 
 ### 강좌 1. Gazebo Mobile Robot Simulation (준비중)
 1. [프로젝트 설정하기](ROS-Gazebo-강좌1) (완료)
-2. [Gazebo로 3D World 만들기](ROS-Gazebo-강좌2)
-3. [Gazebo Simulator 꾸미기](ROS-Gazebo-강좌3)
+2. [Gazebo로 3D World 만들기](ROS-Gazebo-강좌2) (완료)
+3. [Gazebo 로봇 모델 만들기](ROS-Gazebo-강좌3)
 4. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌4)
 4. [Turtlebot에 Hokuyo Laser 붙이기](ROS-Gazebo-강좌3)
 5. [Map Server, Floorplan. 초기화 설정법](ROS-Gazebo-강좌5)
