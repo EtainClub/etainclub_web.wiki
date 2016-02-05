@@ -1,6 +1,6 @@
 ## Gazebo 3D Model 생성
 이번 강좌는 Gazebo를 이용하여 Mobile Robot Simulation 환경을 꾸미는 부분이다.
-Gazebo의 Build Editor를 이용하여 간단한 3D 환경 모델을 생성한다.
+Gazebo의 Building Editor를 이용하여 간단한 3D 환경 모델을 생성한다.
 
 ### 설명 동영상
 
@@ -12,3 +12,4 @@ ROS Indigo에서 지원하는 공식 gazebo 버전은 2.x 이다. ROS Jade에서
 $ sudo apt-get install ros-indigo-gazebo-ros-pkgs
 $ gazebo
 ```
+gazebo가 처음 실행될 때 모델 정보를 다운로드 받는데 약간 시간이 걸린다. gazebo가 실행되면, 메뉴중 Edit -> Building Editor를 클릭한다.
