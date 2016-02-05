@@ -16,4 +16,6 @@ gazebo가 처음 실행될 때 모델 정보를 다운로드 받는데 약간 �
 gazebo 실행화면
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_empty.png)
 
+
+![실행화면](gazebo 실행화면 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_empty.png))
 Model을 만들고 왼편의 Save버튼을 눌러 만든 모델을 저장하고, 꼭 왼편 버튼 중 Done을 눌러서 Building Editor를 종료한다.
