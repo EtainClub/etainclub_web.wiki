@@ -3,6 +3,7 @@
 Gazebo의 Building Editor를 이용하여 간단한 3D 환경 모델을 생성한다.
 
 ### 설명 동영상
+[![](https://img.youtube.com/vi/BVnT_hQm_ec/0.jpg)](https://www.youtube.com/watch?v=BVnT_hQm_ec)
 
 ### 3D Model 생성
 먼저 패키지 root 디렉터리 밑에 ```worlds```라는 디렉터리를 만든다.
