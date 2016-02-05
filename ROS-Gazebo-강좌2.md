@@ -32,6 +32,7 @@ Model을 만들고 왼편의 Save버튼을 눌러 만든 모델을 저장하고,
 gazebo의 왼쪽편을 보면 'World' 패널이 보이고 그 아래 방금 생성한 모델과 'Lights', 'ground_plane'이 아래 그림과 같이 보인다.
 만약 보이지 않는다면, 왼쪽의 'Insert' 패널을 클릭하여 필요한 모델을 삽입하면 된다. 또한 ```http://gazebosim.org/models/``` 부분을 클릭하면 보다 많은 모델들이 있고 삽입할 수 있다.
 
+
 World 패널에 나타난 모델
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/simple_world_contents.png)
 
