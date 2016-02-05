@@ -6,10 +6,10 @@
 
 ### URDF 모델
 ROS Indigo에서 제공하는 Turtlebot (Kobuki)의 urdf 파일을 사용하고, Hokuyo laser scanner urdf 파일을 생성한다.
-먼저, Turtlebot 관련 urdf 파일을 복사하여 mobile_robot_sim 패키지에 복사한다. 
+먼저, Turtlebot 관련 urdf 파일 (common_properties.urdf.xacro turtlebot_gazebo.urdf.xacro turtlebot_library.urdf.xacro turtlebot_properties.urdf.xacro)을 복사하여 mobile_robot_sim 패키지에 복사한다. 
 ```
 $ roscd mobile_robot_sim
 $ mkdir urdf
 $ roscd turtlebot_description
-$ cp common_properties.urdf.xacro turtlebot_gazebo.urdf.xacro turtlebot_library.urdf.xacro turtlebot_properties.urdf.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
+$ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
