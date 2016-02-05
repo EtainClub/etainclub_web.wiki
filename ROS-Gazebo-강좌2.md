@@ -19,6 +19,7 @@ gazebo 실행화면
 
 gazebo가 실행되면, 메뉴중 Edit -> Building Editor를 클릭한다.
 Building Editor에서 왼편의 ```Add Wall``` 버튼을 클릭하여 윗쪽 평면에 그려주면 아래쪽에 3D 모델이 생성된다.
+여기서는 대략 5m x 4m 크기로 1m 높이로 간략하게 만들었다.
 
 2D 모델과 3D 모델
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_building_editor.png)
@@ -31,7 +32,6 @@ Model을 만들고 왼편의 Save버튼을 눌러 만든 모델을 저장하고,
 
 gazebo의 왼쪽편을 보면 'World' 패널이 보이고 그 아래 방금 생성한 모델과 'Lights', 'ground_plane'이 아래 그림과 같이 보인다.
 만약 보이지 않는다면, 왼쪽의 'Insert' 패널을 클릭하여 필요한 모델을 삽입하면 된다. 또한 ```http://gazebosim.org/models/``` 부분을 클릭하면 보다 많은 모델들이 있고 삽입할 수 있다.
-
 
 World 패널에 나타난 모델
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/simple_world_contents.png)
