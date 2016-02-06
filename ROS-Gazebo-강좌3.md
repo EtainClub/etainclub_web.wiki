@@ -1,7 +1,7 @@
 ## Gazebo Mobile 로봇 모델 만들기
 이번 강좌는 Gazebo를 이용하여 Mobile 로봇을 만드는 부분이다.
 로봇 모델은 Turtlebot with ASUS Xtion Pro를 기본으로 사용하고, 추가적으로 Hokuyo 2D Laser Scanner가 부착된 형태이다.
-
+Hokuyo 센서를 부착하는 방법은 이 [사이트](http://amanbreakingthings.blogspot.kr/2014/11/adding-hokuyo-lidar-to-turtlebot-in-ros.html)를 참고하였다.
 ### 설명 동영상
 
 ### URDF 모델
@@ -17,3 +17,39 @@ $ mkdir urdf
 $ roscd turtlebot_description
 $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
+
+그 다음에 Hokuyo 2D Laser Description 파일을 아래와 같이 생성하여 urdf 디렉터리 밑에 둔다.
+```
+<?xml version="1.0"?>
+<robot name="sensor_hokuyo" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_gazebo.urdf.xacro"/>
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_properties.urdf.xacro"/>
+  <!-- Hokuyo 2D LIDAR -->
+  <xacro:macro name="sensor_hokuyo" params="parent">
+    <joint name="laser" type="fixed">
+      <origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />
+      <parent link="base_link" />
+      <child link="base_laser_link" />
+    </joint>
+
+    <link name="base_laser_link">
+      <visual>
+        <geometry>
+          <box size="0.00 0.03 0.03" />
+        </geometry>
+        <material name="Green" />
+      </visual>
+      <inertial>
+        <mass value="0.000001" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
+          iyy="0.0001" iyz="0.0"
+          izz="0.0001" />
+      </inertial>
+    </link>
+    <!-- Set up laser gazebo details -->
+    <hokuyo_laser />
+  </xacro:macro>
+</robot>
+```
+여기서, 센서의 위치를 <origin xyz> 태그에 넣어준다. 여기서는 ```<origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />```로 설정하였다.
