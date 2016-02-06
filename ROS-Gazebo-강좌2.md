@@ -27,8 +27,8 @@ Building Editor에서 왼편의 ```Add Wall``` 버튼을 클릭하여 윗쪽 평
 
 이때, 윗쪽 평면을 스크린 캡쳐해 두면, 나중에 mapping할 때 floorplan으로 사용할 수가 있다. 전체 화면을 캡쳐한 후 나중에 2D Model부분만 별도로 캡쳐할 수도 있고, 아니면 처음부터 2D model의 외곽선을 캡쳐하여 파일로 저장할 수도 있다. 이 이미지 파일을 사용하는 방법은 강좌 3에서 다루기로 한다.
 
-
 2D Floorplan
+
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
 
 Model을 만들고 왼편의 Save버튼을 눌러 만든 모델을 저장하고, 꼭 왼편 버튼 중 Done을 눌러서 Building Editor를 종료한다.
@@ -48,3 +48,5 @@ World 패널에 나타난 모델
 
 저장을 마친 상태에서 일단 gazebo를 종료했다가 아래와 같이 world 파일과 같이 실행시키면 world가 나타난다.
  
+***
+다음 [강좌](ROS-Gazebo-강좌3)로 이동
