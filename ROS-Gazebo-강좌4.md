@@ -4,7 +4,7 @@
 ## 설명 동영상
 
 ## Ground Truth Pose Topic Publish
-
+기존의 kobuki_description의 urdf 디렉터리 밑의 kobuki_gazebo.urdf.xacro 파일을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사를 해서 아래와 같이 <!-- Ground Truth Pose --> 아래부분을 추가한다.
 ```
 <?xml version="1.0"?>
 
@@ -199,9 +199,9 @@
 	    </plugin>
 	  </gazebo>
 
-    <!-- ground truth -->
+    <!-- Ground Truth Pose -->
     <gazebo>
-	    <plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
+        <plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
         <alwaysOn>true</alwaysOn>
         <updateRate>30.0</updateRate>
         <bodyName>base_footprint</bodyName>
