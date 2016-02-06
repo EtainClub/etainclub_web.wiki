@@ -3,6 +3,8 @@
 
 ## 설명 동영상
 
+## kobuki.urdf.xacro 수정
+
 ## Ground Truth Pose Topic 설정
 기존의 kobuki_description의 urdf 디렉터리 밑의 kobuki_gazebo.urdf.xacro 파일을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
 ```
