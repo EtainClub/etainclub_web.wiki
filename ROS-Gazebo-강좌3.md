@@ -199,9 +199,46 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 - kobuki_hokuyo.launch.xml 파일 생성
 Gazebo에서 turtlebot simulation launch 파일 (/opt/ros/indigo/share/turtlebot_gazebo/launch/turtlebot_world.launch)을 보면 아래와 같은 코드가 있다.
 ```
-  <include file="$(find turtlebot_gazebo)/launch/includes/$(arg base).launch.xml">
-    <arg name="base" value="$(arg base)"/>
-    <arg name="stacks" value="$(arg stacks)"/>
-    <arg name="3d_sensor" value="$(arg 3d_sensor)"/>
-  </include>
+<include file="$(find turtlebot_gazebo)/launch/includes/$(arg base).launch.xml">
+  <arg name="base" value="$(arg base)"/>
+  <arg name="stacks" value="$(arg stacks)"/>
+  <arg name="3d_sensor" value="$(arg 3d_sensor)"/>
+</include>
 ```
+이 코드는 kobuki.launch.xml을 인클루드 하게 되어 있는데, 이것은 hokuyo 센서가 없기 때문에 아래와 같이 새롭게 만든다.
+```
+$ roscd mobile_robot_sim
+$ mkdir -p launch/includes
+$ cd launch/includes
+$ touch kobuki_hokuyo.launch.xml
+```
+kobuki_hokuyo.launch.xml에는 다음과 같이 작성한다.
+```
+<launch>
+  <arg name="base"/>
+  <arg name="stacks"/>
+  <arg name="3d_sensor"/>
+  <arg name="2d_laser"/>
+  <arg name="x" default="0.0" />
+	<arg name="y" default="0.0" />
+  <arg name="theta" default="0.0" />
+  <arg name="urdf_file" default="$(find xacro)/xacro.py '$(find mobile_robot_sim)/urdf/$(arg base)_$(arg stacks)_$(arg 3d_sensor)_$(arg 2d_laser).urdf.xacro'" />
+  <param name="robot_description" command="$(arg urdf_file)" />
+ 
+  <!-- Gazebo model spawner -->
+  <node name="spawn_turtlebot_model" pkg="gazebo_ros" type="spawn_model"
+        args="$(optenv ROBOT_INITIAL_POSE) -unpause -urdf -param robot_description -model mobile_base -x $(arg x) -y $(arg y) -Y $(arg theta)" />  
+  
+  <!-- Velocity muxer -->
+  <node pkg="nodelet" type="nodelet" name="mobile_base_nodelet_manager" args="manager"/>
+  <node pkg="nodelet" type="nodelet" name="cmd_vel_mux"
+        args="load yocs_cmd_vel_mux/CmdVelMuxNodelet mobile_base_nodelet_manager">
+    <param name="yaml_cfg_file" value="$(find turtlebot_bringup)/param/mux.yaml" />
+    <remap from="cmd_vel_mux/output" to="mobile_base/commands/velocity"/>
+  </node>
+
+  <!-- Bumper/cliff to pointcloud (not working, as it needs sensors/core messages) -->
+  <include file="$(find turtlebot_bringup)/launch/includes/kobuki/bumper2pc.launch.xml"/>
+</launch>
+```
+원래의 kobuki.launch.xml 파일에 2d sensor 부분을 추가한 것이며, ```args="$(optenv ROBOT_INITIAL_POSE) -unpause -urdf -param robot_description -model mobile_base -x $(arg x) -y $(arg y) -Y $(arg theta)" />``` 부분에 보이듯이 로봇의 초기위치를 환경변수가 아니라 인자로 넣을 수 있게 하였다.
