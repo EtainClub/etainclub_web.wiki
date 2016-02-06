@@ -202,6 +202,9 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 위 코드에서 <!-- Hokuyo LIDAR for simulation --> 아래 부분이 새롭게 추가된 것이며, 2d 센서의 거리 측정 범위를 <min> <max> 태그에 설정하면 된다. 여기서는 최소 0.01m에 최대 5m로 하였다. 주의깊게 볼 부분은 hokuyo 센서의 scan topic 이름과 frame 이름이 ```          <topicName>/hokuyo_scan</topicName> <frameName>base_laser_link</frameName>``` 에 각각 설정되어 있다. scan topic 수신시에 필요한 부분이다.
 Gazebo에서 Laser rays를 출력하고 싶다면 <visualize> 태크값을 true로 하면 아래와 같이 laser rays를 Gazebo에 표시할 수 있다.
 
+Hokuyo 센서 Rays
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/hokuyo_rays.png)
+
 ***
 - kobuki_hokuyo.launch.xml 파일 생성
 
