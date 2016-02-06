@@ -195,7 +195,7 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 </robot>
 ```
 위 코드에서 <!-- Hokuyo LIDAR for simulation --> 아래 부분이 새롭게 추가된 것이며, 2d 센서의 거리 측정 범위를 <min> <max> 태그에 설정하면 된다. 여기서는 최소 0.01m에 최대 5m로 하였다. 주의깊게 볼 부분은 hokuyo 센서의 scan topic 이름과 frame 이름이 ```          <topicName>/hokuyo_scan</topicName> <frameName>base_laser_link</frameName>``` 에 각각 설정되어 있다. scan topic 수신시에 필요한 부분이다.
-
+***
 - kobuki_hokuyo.launch.xml 파일 생성
 
 Gazebo에서 turtlebot simulation launch 파일 (/opt/ros/indigo/share/turtlebot_gazebo/launch/turtlebot_world.launch)을 보면 아래와 같은 코드가 있다.
@@ -243,3 +243,57 @@ kobuki_hokuyo.launch.xml에는 다음과 같이 작성한다.
 </launch>
 ```
 원래의 kobuki.launch.xml 파일에 2d sensor 부분을 추가한 것이며, ```args="$(optenv ROBOT_INITIAL_POSE) -unpause -urdf -param robot_description -model mobile_base -x $(arg x) -y $(arg y) -Y $(arg theta)" />``` 부분에 보이듯이 로봇의 초기위치를 환경변수가 아니라 인자로 넣을 수 있게 하였다.
+***
+- Gazebo 실행 launch 파일 생성
+
+원래 turtlebot_gazebo 있는 launch 파일 (/opt/ros/indigo/share/turtlebot_gazebo/launch/turtlebot_world.launch)을 수정하여 위에서 생성한 로봇 모델을 Gazebo에서 불러 들이도록 한다. 다음과 같이 새롭게 launch 파일을 생성한다.
+```
+$ roscd mobile_robot_sim
+$ touch launch/turtlebot_hokuyo.launch
+```
+turtlebot_hokuyo.launch에 아래와 같이 작성한다.
+```
+<!-- 
+  gazebo mobile robot simulation: kobuki, asus, hokuyo 2d laser
+-->
+<launch>
+
+  <!-- gazebo initial pose -->
+  <arg name="init_x" default="-2.0" />  <!-- -2.0 -->
+  <arg name="init_y" default="-2.7" />  <!-- -2.7 -->
+  <arg name="init_theta" default="0.0" /> <!-- 0.0 -->
+  
+  <!-- gazebo setting for turtlbot -->
+  <arg name="base"        default="kobuki"/> <!-- create, roomba -->
+  <arg name="battery"     default="$(optenv TURTLEBOT_BATTERY /proc/acpi/battery/BAT0)"/>  <!-- /proc/acpi/battery/BAT0 --> 
+  <arg name="stacks"      default="hexagons"/>  <!-- circles, hexagons --> 
+  <arg name="3d_sensor"   value="asus"/>  <!-- asus_xtion_pro --> 
+  <arg name="2d_laser"    value="hokuyo"/> <!-- hokuyo 2d laser -->
+  <arg name="world_file"  value="$(find mobile_robot_sim)/worlds/sim_simple.world"/>  
+
+  <!-- include gazebo world -->
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="debug" value="false"/>
+    <arg name="world_name" value="$(arg world_file)"/>
+  </include>
+
+ 
+  <include file="$(find mobile_robot_sim)/launch/includes/$(arg base)_hokuyo.launch.xml">
+    <arg name="base" value="$(arg base)"/>
+    <arg name="stacks" value="$(arg stacks)"/>
+    <arg name="3d_sensor" value="$(arg 3d_sensor)"/>
+    <arg name="2d_laser" value="$(arg 2d_laser)"/>
+    <arg name="x" value="$(arg init_x)"/>
+    <arg name="y" value="$(arg init_y)"/>
+    <arg name="theta" value="$(arg init_theta)"/> 
+  </include>
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" type="double" value="30.0" />
+  </node>
+
+</launch>
+```
+강좌에서는 Hokuyo 2D Laser scanner를 사용할 것이기 때문에 기존 turtlebot_world.launch에 있는 Fake laser 부분을 삭제하였다.
