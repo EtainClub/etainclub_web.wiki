@@ -52,8 +52,10 @@ $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
   </xacro:macro>
 </robot>
 ```
+여기서 아래 부분을 보면 방금전 turtlebot_description에서 복사한 파일을 인클루드 하고 있다.
+```
+<xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_gazebo.urdf.xacro"/>
+<xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_properties.urdf.xacro"/>
+```
+그리고 센서의 위치를 <origin xyz> 태그에 넣어준다. 여기서는 ```<origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />```로 설정하였다.
 
-    <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_gazebo.urdf.xacro"/>
-    <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_properties.urdf.xacro"/>
-
-여기서, 센서의 위치를 <origin xyz> 태그에 넣어준다. 여기서는 ```<origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />```로 설정하였다.
