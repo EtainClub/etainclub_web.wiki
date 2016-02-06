@@ -297,3 +297,20 @@ turtlebot_hokuyo.launch에 아래와 같이 작성한다.
 </launch>
 ```
 강좌에서는 Hokuyo 2D Laser scanner를 사용할 것이기 때문에 기존 turtlebot_world.launch에 있는 Fake laser 부분을 삭제하였다.
+위 코드를 보면 로봇의 초기위치를 아래와 같이 설정하였다. 초기 위치는 강좌2에서 생성한 world 모델에서 로봇이 위치해야 할 곳을 설정한다. 
+```
+  <!-- gazebo initial pose -->
+  <arg name="init_x" default="-2.0" />  <!-- -2.0 -->
+  <arg name="init_y" default="-2.7" />  <!-- -2.7 -->
+  <arg name="init_theta" default="0.0" /> <!-- 0.0 -->
+```
+초기값은 ```  <include file="$(find mobile_robot_sim)/launch/includes/$(arg base)_hokuyo.launch.xml">```의 인자로 쓰인다. 
+Gazebo world 파일 설정은 아래와 같이 강좌2에서 생성한 mobile_robot_sim/worlds의 sim_simple.world로 하였다.
+```
+<arg name="world_file"  value="$(find mobile_robot_sim)/worlds/sim_simple.world"/>  
+<include file="$(find gazebo_ros)/launch/empty_world.launch">
+  <arg name="use_sim_time" value="true"/>
+  <arg name="debug" value="false"/>
+  <arg name="world_name" value="$(arg world_file)"/>
+</include>
+```
