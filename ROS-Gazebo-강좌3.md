@@ -52,4 +52,8 @@ $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
   </xacro:macro>
 </robot>
 ```
+
+    <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_gazebo.urdf.xacro"/>
+    <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_properties.urdf.xacro"/>
+
 여기서, 센서의 위치를 <origin xyz> 태그에 넣어준다. 여기서는 ```<origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />```로 설정하였다.
