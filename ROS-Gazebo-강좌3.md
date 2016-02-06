@@ -27,11 +27,11 @@ Turtlebot with Hokuyo Laser 모델
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/robot_sensors.png)
 
 위 그림에서 기존 Turtlebot과 달리, Kinect가 ASUS Xtion으로 변경되었고, stack 첫번째 단의 회색 부분의 Hokuyo 센서가 부착되었다.
-이와 같은 모델을 만들기 위해서 먼저 /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
+이와 같은 모델을 만들기 위해서 먼저 /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다. kobuki.urdf.xacro 파일은 /opt/ros/indigo/share/kobuki_description/urdf/kobuki.urdf.xacro 에 있다.
 ```
-kobuki.urdf.xacro
 hexagons.urdf.xacro
 asus_xtion_pro.urdf.xacro
+kobuki.urdf.xacro
 ```
 hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_robot_sim 패키지의 urdf 디렉터리에 생성한다. 파일이름은 ```hokuyo.urdf.xacro```로 한다.
 ```
