@@ -1,4 +1,4 @@
-# Gazebo Mobile Robot Simulator 패키지 생성
+# Gazebo Simulator 패키지 생성
 강좌에서 사용된 Ubuntu 버전 및 ROS 버전은 아래와 같다.
 - Ubuntu 14.04.3 64bit
 - ROS Indigo
