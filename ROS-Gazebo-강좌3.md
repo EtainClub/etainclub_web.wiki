@@ -1,10 +1,10 @@
-## Gazebo Mobile 로봇 모델 만들기
+# Gazebo Mobile 로봇 모델 만들기
 이번 강좌는 Gazebo를 이용하여 Mobile 로봇을 만드는 부분이다.
 로봇 모델은 Turtlebot with ASUS Xtion Pro를 기본으로 사용하고, 추가적으로 Hokuyo 2D Laser Scanner가 부착된 형태이다.
 Hokuyo 센서를 부착하는 방법은 이 [사이트](http://amanbreakingthings.blogspot.kr/2014/11/adding-hokuyo-lidar-to-turtlebot-in-ros.html)를 참고하였다.
 ## 설명 동영상
 
-### URDF 모델
+## URDF 모델 생성
 ROS Indigo에서 제공하는 Turtlebot (Kobuki)의 urdf 파일을 사용하고, Hokuyo laser scanner urdf 파일을 생성한다.
 먼저, Turtlebot 관련 패키지를 아래와 같이 모두 설치한다.
 ```
@@ -116,7 +116,7 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 위 파일에서 ```<sensor_hokuyo                  parent="base_link"/>```가 추가된 부분이며, sensor_hokuyo라는 것을 hokuyo.urdf.xacro의 robot tag 이름과 같아야 한다.
 여기까지 하면 hokuyo 센서가 추가된 turtlebot (kobuki)의 urdf 모델 생성이 완료된다.
 
-### Gazebo 설정
+## Gazebo 설정
 위에서 생성한 urdf를 gazebo에서 사용하기 위해서는 아래의 작업들이 필요하다. 
 - turtlebot_gazebo.urdf.xacro 수정
 먼저, turtlebot_gazebo.urdf.xacro 파일에 아래와 같이 hokuyo sensor 부분을 추가한다.
