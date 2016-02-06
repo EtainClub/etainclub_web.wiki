@@ -108,3 +108,9 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
   <sensor_hokuyo                  parent="base_link"/>
 </robot>
 ```
+위 파일에서 ```<sensor_hokuyo                  parent="base_link"/>```가 추가된 부분이며, sensor_hokuyo라는 것을 hokuyo.urdf.xacro의 robot tag 이름과 같아야 한다.
+여기까지 하면 hokuyo 센서가 추가된 turtlebot (kobuki)의 urdf 모델 생성이 완료된다.
+
+### Gazebo 설정
+위에서 생성한 urdf를 gazebo에서 사용하기 위해 작업이 필요하다.
+먼저, gazebo에서 로봇 모델을 불러와야 하는데, 
