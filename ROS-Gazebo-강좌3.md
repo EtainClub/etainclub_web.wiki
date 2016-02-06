@@ -23,10 +23,11 @@ $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 - 3D 센서: ASUS Xtion Pro (Kinect보다 좋다?)
 - 2D 센서: hokuyo 2d laser
 
-Turtlebot with Hokuyo Laser
+Turtlebot with Hokuyo Laser 모델
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/robot_sensors.png)
 
-따라서, /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
+위 그림에서 기존 Turtlebot과 달리, Kinect가 ASUS Xtion으로 변경되었고, stack 첫번째 단의 회색 부분의 Hokuyo 센서가 부착되었다.
+이와 같은 모델을 만들기 위해서 먼저 /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
 ```
 kobuki.urdf.xacro
 hexagons.urdf.xacro
@@ -318,3 +319,13 @@ Gazebo world 파일 설정은 아래와 같이 강좌2에서 생성한 mobile_ro
   <arg name="world_name" value="$(arg world_file)"/>
 </include>
 ```
+***
+- Gazebo 실행
+아래와 같이 위에서 생성한 launch 파일을 실행하면 Gazebo가 실행되며 world 모델과 로봇 모델이 로드된다.
+```
+$ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
+```
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/robot_and_world.png)
+
+***
+다음 [강좌](ROS-Gazebo-강좌4)로 이동
