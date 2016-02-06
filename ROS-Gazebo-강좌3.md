@@ -327,5 +327,6 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/robot_and_world.png)
 
+로봇이 world 밖에 있거나 원하는 위치에 있지 않다면, turtlebot_hokuyo.launch에서 init_x, init_y, init_theta를 수정하면 된다.
 ***
 다음 [강좌](ROS-Gazebo-강좌4)로 이동
