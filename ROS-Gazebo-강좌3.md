@@ -18,7 +18,7 @@ $ roscd turtlebot_description
 $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
 
-그 다음에 Hokuyo 2D Laser Description 파일을 아래와 같이 생성하여 urdf 디렉터리 밑에 둔다.
+그 다음에 Hokuyo 2D Laser Description 파일을 아래와 같이 생성하여 urdf 디렉터리 밑에 둔다. 파일이름은 ```hokuyo.urdf.xacro```로 한다.
 ```
 <?xml version="1.0"?>
 <robot name="sensor_hokuyo" xmlns:xacro="http://ros.org/wiki/xacro">
@@ -59,3 +59,23 @@ $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
 그리고 센서의 위치를 <origin xyz> 태그에 넣어준다. 여기서는 ```<origin xyz="0.10 0.0 0.17" rpy="3.14159 0.0 0.0" />```로 설정하였다.
 
+그 다음으로 위에서 생성한 hokuyo.urdf.xacro를 turtlebot_library.urdf.xacro에 추가한다. turtlebot_library.urdf.xacro 파일 내용은 아래와 같다.
+```
+<?xml version="1.0"?>
+<!--
+  The complete turtlebot library of xacros for easy reference
+ -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- General -->
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/common_properties.urdf.xacro"/>
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/turtlebot_properties.urdf.xacro"/>
+  <!-- Bases -->
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/kobuki.urdf.xacro" />
+  <!-- Stacks -->
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/hexagons.urdf.xacro"/>
+  <!-- 3D Sensors -->
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/asus_xtion_pro.urdf.xacro"/>
+  <!-- 2D Hokuyo Laser -->
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/hokuyo.urdf.xacro"/>
+</robot>
+```
