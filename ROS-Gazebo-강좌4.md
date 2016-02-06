@@ -4,7 +4,19 @@
 ## 설명 동영상
 
 ## kobuki.urdf.xacro 수정
-
+mobile_robot_sim 패키지의 urdf 디렉터리 밑에 있는 kobuki.urdf.xacro의 앞부분은 다음과 같다.
+```
+<robot name="kobuki" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find kobuki_description)/urdf/common_properties.urdf.xacro"/>
+  <xacro:include filename="$(find kobuki_description)/urdf/kobuki_gazebo.urdf.xacro"/>
+-->
+```
+이것을 아래와 같이 변경한다. 단순히 인클루드 하는 위치를 변경한 것이다. 나중에 kobuki_gazebo.urdf.xacro을 수정하여 Ground Truth Pose를 출력하게 할 것이다.
+```
+<robot name="kobuki" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/common_properties.urdf.xacro"/>
+  <xacro:include filename="$(find mobile_robot_sim)/urdf/kobuki_gazebo.urdf.xacro"/>
+```
 ## Ground Truth Pose Topic 설정
 기존의 kobuki_description의 urdf 디렉터리 밑의 kobuki_gazebo.urdf.xacro 파일을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
 ```
