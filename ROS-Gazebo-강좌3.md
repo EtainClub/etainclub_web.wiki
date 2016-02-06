@@ -17,6 +17,17 @@ $ mkdir urdf
 $ roscd turtlebot_description
 $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
+```turtlebot_library.urdf.xacro```파일을 보면 turtlebot을 구성하는 urdf 파일들이 나타나는데, 강좌에서 사용되는 로봇에 구성은 다음과 같다.
+- 로봇 베이스: kobuki
+- Stack: hexagons (로봇 베이스 위에 쌓는 Stack의 형태)
+- 3D 센서: ASUS Xtion Pro (Kinect보다 좋다?)
+- 2D 센서: hokuyo 2d laser
+따라서, /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
+```
+kobuki.urdf.xacro
+hexagons.urdf.xacro
+asus_xtion_pro.urdf.xacro
+```
 
 그 다음에 Hokuyo 2D Laser Description 파일을 아래와 같이 생성하여 urdf 디렉터리 밑에 둔다. 파일이름은 ```hokuyo.urdf.xacro```로 한다.
 ```
