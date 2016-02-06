@@ -89,3 +89,4 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
   <xacro:include filename="$(find mobile_robot_sim)/urdf/hokuyo.urdf.xacro"/>
 </robot>
 ```
+다음으로, turtlebot_description/urdf/robots/kobuki_hexagons_asus_xtion_pro.urdf.xacro 파일과 유사하게 hokuyo 센서가 추가된 urdf파일을 아래과 같이 mobile_robot_sim의 urdf 디렉터리에 생성한다.
