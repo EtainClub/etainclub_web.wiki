@@ -112,7 +112,9 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 여기까지 하면 hokuyo 센서가 추가된 turtlebot (kobuki)의 urdf 모델 생성이 완료된다.
 
 ### Gazebo 설정
-위에서 생성한 urdf를 gazebo에서 사용하기 위해서 먼저, turtlebot_gazebo.urdf.xacro 파일에 아래와 같이 hokuyo sensor 부분을 추가한다.
+위에서 생성한 urdf를 gazebo에서 사용하기 위해서는 아래의 작업들이 필요하다. 
+- turtlebot_gazebo.urdf.xacro 수정
+먼저, turtlebot_gazebo.urdf.xacro 파일에 아래와 같이 hokuyo sensor 부분을 추가한다.
 ```
 <?xml version="1.0"?>
 <robot name="turtlebot_gazebo" xmlns:xacro="http://ros.org/wiki/xacro">
@@ -193,3 +195,4 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
 </robot>
 ```
 위 코드에서 <!-- Hokuyo LIDAR for simulation --> 아래 부분이 새롭게 추가된 것이며, 2d 센서의 거리 측정 범위를 <min> <max> 태그에 설정하면 된다. 여기서는 최소 0.01m에 최대 5m로 하였다. 주의깊게 볼 부분은 hokuyo 센서의 scan topic 이름과 frame 이름이 ```          <topicName>/hokuyo_scan</topicName> <frameName>base_laser_link</frameName>``` 에 각각 설정되어 있다. scan topic 수신시에 필요한 부분이다.
+
