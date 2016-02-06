@@ -5,7 +5,7 @@
 
 ## Ground Truth Pose Topic Publish
 
-``
+```
 <?xml version="1.0"?>
 
 <robot name="kobuki_sim" xmlns:xacro="http://ros.org/wiki/xacro">
