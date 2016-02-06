@@ -22,6 +22,10 @@ $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 - Stack: hexagons (로봇 베이스 위에 쌓는 Stack의 형태)
 - 3D 센서: ASUS Xtion Pro (Kinect보다 좋다?)
 - 2D 센서: hokuyo 2d laser
+
+Turtlebot with Hokuyo Laser
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/robot_sensors.png)
+
 따라서, /opt/ros/indigo/share/turtlebot_description/urdf 밑에서 아래 파일들을 mobile_robot_sim 패키지의 urdf 디렉터리로 복사한다.
 ```
 kobuki.urdf.xacro
