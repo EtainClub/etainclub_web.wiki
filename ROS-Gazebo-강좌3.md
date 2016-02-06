@@ -2,7 +2,7 @@
 이번 강좌는 Gazebo를 이용하여 Mobile 로봇을 만드는 부분이다.
 로봇 모델은 Turtlebot with ASUS Xtion Pro를 기본으로 사용하고, 추가적으로 Hokuyo 2D Laser Scanner가 부착된 형태이다.
 Hokuyo 센서를 부착하는 방법은 이 [사이트](http://amanbreakingthings.blogspot.kr/2014/11/adding-hokuyo-lidar-to-turtlebot-in-ros.html)를 참고하였다.
-### 설명 동영상
+## 설명 동영상
 
 ### URDF 모델
 ROS Indigo에서 제공하는 Turtlebot (Kobuki)의 urdf 파일을 사용하고, Hokuyo laser scanner urdf 파일을 생성한다.
