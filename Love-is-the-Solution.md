@@ -1,4 +1,4 @@
-### Lyrics
+### 가사
 ```
 Love is the solution
 Love your neighbors; love your friends
