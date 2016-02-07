@@ -249,6 +249,13 @@ $ cp kobuki_gazebo.urdf.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
     }
   }
 ```
+아래와 같이 tf tree를 출력해 보면 map frame은 없다.
+```
+$ rosrun rqt_tf_tree rqt_tf_tree
+```
+
+Gazebo가 출력하는 tf tree
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_tf.png)
 
 ## Ground Truth Pose Topic 확인
 먼저 Gazebo 시뮬레이션 launch 파일을 실행시킨 후, rostopic list 명령으로 ```/ground_truth_pose``` topic이 존재하는지 확인한다. 그리고 나서 ```rostopic echo /ground_truth_pose``` 명령으로 실제 값을 출력해 본다.
