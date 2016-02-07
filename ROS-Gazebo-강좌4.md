@@ -2,6 +2,7 @@
 이번 강좌는 로봇의 실제 위치 (x, y, theta)를 ROS topic 형태로 출력하는 부분이다. 실제 위치를 Ground Truth Pose라고 하며, SLAM의 오차 계산이라던지, 로봇이 실제 움직인 궤적등에 사용된다.
 
 ## 설명 동영상
+![[](https://img.youtube.com/vi/yGcGU5Z6XDU/0.jpg)](https://www.youtube.com/watch?v=yGcGU5Z6XDU)
 
 ## kobuki.urdf.xacro 수정
 mobile_robot_sim 패키지의 urdf 디렉터리 밑에 있는 kobuki.urdf.xacro의 앞부분은 다음과 같다.
