@@ -233,6 +233,23 @@ $ cp kobuki_gazebo.urdf.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 </robot>
 ```
 위 코드에서 Ground Truth Pose를 출력하기 위해 ```<plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">``` plugin을 추가한 것을 볼 수 있다. 로봇의 여러 frame 중에서 어떤 frame을 ground truth pose로 할지 <bodyName> 태그에서 설정한다. 여기서는 로봇의 base_footprint 즉 로봇의 중심의 바닥면에 위치한 frame의 위치값이 출력된다. 이 때 기준이 되는 frame은 <frameName> 태그에서 설정한다. 여기서는 map frame 기준으로 위치값이 출력된다. 이 때 출력되는 topic 이름은 <topicName>에서 설정하며 이 경우는 ground_truth_pose 이다. 주의할 것은 odom frame은 로봇의 odometry의 기준 좌표로 고정되어 있다. 하지만 drift나 slip이 발생하여 조금씩 틀어질 수는 있다. 이 odom frame을 로봇에 붙어서 이동하는 frame과 혼동하지 않아야 한다.
+
+(주의) gazebo_ros_p3d [소스코드](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/534470d4e6375519f4508dac47d789c5b8b9acdf/gazebo_plugins/src/gazebo_ros_p3d.cpp)를 보면 아래와 같은 코드가 있는데, <frameName>으로는 아래 세가지만 허용된다. 따라서, odom으로 하면 ground truth가 publish 안된다. 따라서 여기서는 map이라고 설정하였다. 이상한 점은 tf에서 map frame이 없으는데도 제대로 publish된다는 점이다. 왜 그렇지?
+```
+ if (this->frame_name_ != "world" &&
+      this->frame_name_ != "/map" &&
+      this->frame_name_ != "map")
+  {
+    this->reference_link_ = this->model_->GetLink(this->frame_name_);
+    if (!this->reference_link_)
+    {
+      ROS_ERROR("gazebo_ros_p3d plugin: frameName: %s does not exist, will"
+                " not publish pose\n", this->frame_name_.c_str());
+      return;
+    }
+  }
+```
+
 ## Ground Truth Pose Topic 확인
 먼저 Gazebo 시뮬레이션 launch 파일을 실행시킨 후, rostopic list 명령으로 ```/ground_truth_pose``` topic이 존재하는지 확인한다. 그리고 나서 ```rostopic echo /ground_truth_pose``` 명령으로 실제 값을 출력해 본다.
 ```
