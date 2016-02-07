@@ -20,7 +20,7 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 1. [프로젝트 설정하기](ROS-Gazebo-강좌1) (완료)
 2. [Gazebo로 3D World 만들기](ROS-Gazebo-강좌2) (완료)
 3. [Gazebo 로봇 모델 만들기](ROS-Gazebo-강좌3) (완료)
-4. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌4)
+4. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌4) (완료)
 5. [Map Server, Floorplan. 초기화 설정법](ROS-Gazebo-강좌5)
 6. [장애물 인식 코드 작성하기](ROS-Gazebo-강좌6)
 7. [Wall Following 코드 작성하기](ROS-Gazebo-강좌7)
