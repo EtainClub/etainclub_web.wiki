@@ -232,3 +232,70 @@ private:
 };	// end of MRS class
 ```
 
+## Member Functions
+```
+/*
+ * Constructor
+ */
+MRS::MRS()
+{
+  obs_bits_.reset();
+  //
+  driving_state_= DRIVE;
+}
+
+/*
+ * Destructor
+ */
+MRS::~MRS()
+{
+}
+
+/*
+ * Initialize parameters
+ */
+void MRS::init( const geometry_msgs::Pose2D _init_pose )
+{
+  // initial pose
+  init_pose_= _init_pose;
+
+  //// get parameters. set default values unless the values exist
+  ros::NodeHandle ros_nh("~");
+
+  ros_nh.param<std::string>( "map_frame", map_frame_, "map" );
+  ros_nh.param<std::string>( "odom_frame", odom_frame_, "odom" );
+  ros_nh.param<std::string>( "base_frame", base_frame_, "base_link" );
+  ros_nh.param<std::string>( "scan_frame", scan_frame_, "hokuyo_frame" );
+
+  ros_nh.param<double>( "max_range", params_.max_range, 3.0 );
+  ros_nh.param<double>( "min_range", params_.min_range, 0.0 );
+  ros_nh.param<double>( "range_noise_ratio", params_.range_noise_ratio, 0.0 );
+
+  ros_nh.param<double>( "right_section_angle", params_.section_angles[RIGHT], -80.0 );
+  ros_nh.param<double>( "front_section_min_angle", params_.section_angles[FLEFT], -30.0 );
+  ros_nh.param<double>( "front_section_max_angle", params_.section_angles[FRIGHT], 30.0 );
+  ros_nh.param<double>( "left_section_angle", params_.section_angles[LEFT], 80.0 );
+  ros_nh.param<int>( "side_section_interval", params_.side_section_interval, 4 );
+
+  ros_nh.param<double>( "obs_dist_thresh_r", params_.obs_dist_threshs[RIGHT], 0.3 );
+  ros_nh.param<double>( "obs_dist_thresh_fr", params_.obs_dist_threshs[FRIGHT], 0.3 );
+  ros_nh.param<double>( "obs_dist_thresh_fl", params_.obs_dist_threshs[FLEFT], 0.3 );
+  ros_nh.param<double>( "obs_dist_thresh_l", params_.obs_dist_threshs[LEFT], 0.3 );
+  ros_nh.param<double>( "obs_dist_thresh_emerg", params_.obs_dist_threshs[OBS_SECTION_SIZE], 0.1 );
+
+  ros_nh.param<int>( "obs_count_thresh_r", params_.obs_count_threshs[RIGHT], 1 );
+  ros_nh.param<int>( "obs_count_thresh_fr", params_.obs_count_threshs[FRIGHT], 1 );
+  ros_nh.param<int>( "obs_count_thresh_fl", params_.obs_count_threshs[FLEFT], 1 );
+  ros_nh.param<int>( "obs_count_thresh_l", params_.obs_count_threshs[LEFT], 1 );
+  ros_nh.param<int>( "obs_count_thresh_emerg", params_.obs_count_threshs[OBS_SECTION_SIZE], 1 );
+
+  ros_nh.param<double>( "drive_linvel", params_.drive_linvel, 0.2 );
+  ros_nh.param<double>( "obs_approach_linvel", params_.obs_approach_linvel, 0.1 );
+  ros_nh.param<double>( "obs_avoid_angvel", params_.obs_avoid_angvel, 0.3 );
+
+  ros_nh.param<double>( "desired_wf_dist", params_.desired_wf_dist, 0.2 );
+  ros_nh.param<int>("throttle_scans", params_.throttle_scans, 1 );
+  ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
+  ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
+}
+```
