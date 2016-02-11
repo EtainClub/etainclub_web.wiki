@@ -5,8 +5,11 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 ## 설명 동영상
 
 ## map_server 설정
-아래와 같이 map_server를 실행할 launch 파일을 만든다. 
+아래와 같이 map_server를 실행할 launch 파일을 만든다. map_server 노드를 실행할 때 필요한 argument가 yaml 형태의 map 설정 파일이다. 여기서는 아래에 설명될 sim_simple.yaml이다. 또다른 argument는 "map"이란 이름을 remap하는 것이다. 여기서는 "floorplan"이라고 설정하였다.
+map_server를 실행할 때, 파라미터도 하나 설정하는데, map을 출력할 기준 frame을 설정하는 부분이다. 여기서는 odom frame으로 설정하였다. 나중에 로봇이 coverage map을 그릴 때, map frame 으로 변경할 것이다. 지금은 일단 odom frame으로 설정한다. 
+아래와 같이 설정한 후 파일을 rviz.launch로 mobile_robot_sim 패키지밑의 launch 디렉터리에 생성한다.
 ```
+<!-- rviz.launch -->
 <launch>
   <!-- floorplan -->
   <arg name="floorplan" default="$(find mobile_robot_sim)/worlds/sim_simple.yaml"/>
@@ -19,7 +22,7 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
   <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mobile_robot_sim)/launch/rviz/mobile_robot_sim.rviz"/>
 </launch>
 ```
-
+위 launch 파일을 보면 rviz 노드도 사용하고 있는 것이 보이는데, 이것은 RVIZ에 출력할 형태를 저장해 놓고 로드하는 부분이다. 아래 그림과 같이 필요한 topics을 지정하고, 색깔등을 선택하여 저장해 놓는다. 여기서 RVIZ 설정파일 이름을 mobile_robot_sim.rviz로 하였고 launch 디렉터리 밑의 rviz 디렉터리를 만들고 그 밑에 저장하였다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_displays.png)
 
 ## Floorplan 이미지
