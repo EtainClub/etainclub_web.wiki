@@ -269,3 +269,5 @@ $ rostopic echo /ground_truth_pose
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/ground_truth_topic.png)
 
 위치와 속도에 대한 Covariance값이 모두 0인 것이 확인된다. 즉 에러가 추가되지 않은 것을 알 수 있다.
+***
+다음 [강좌](ROS-Gazebo-강좌5)로 이동
