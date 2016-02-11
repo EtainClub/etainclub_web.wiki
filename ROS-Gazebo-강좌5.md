@@ -54,6 +54,14 @@ free_thresh: 0.19
 따라서, floorplan을 약간 위로 올린다. 즉 중심점을 +y 축으로 0.05정도 올린 ```origin: [ -0.4, -0.45, 0.0 ]```을 사용했을 때는 대략 scan과 floorplan과 맞게 된다. 여기서 약간 어긋나는 것은 floorplan의 두께등을 반영하지 않았기 때문이다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
 
+## 실행
+아래와 같이 차례대로 Gazebo launch 파일과 rviz launch 파일을 별도의 terminal에 실행한다.
+```
+# terminal 1
+$ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
+# terminal 2
+$ roslaunch mobile_robot_sim rviz.launch
+```
 Gazebo화면과 Floorplan을 RVIZ에 출력한 그림은 아래와 같이 된다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_rviz.png)
 ***
