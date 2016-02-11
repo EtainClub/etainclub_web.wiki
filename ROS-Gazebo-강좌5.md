@@ -4,6 +4,21 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 
 ## 설명 동영상
 
+## map_server 설정
+```
+<launch>
+  <!-- floorplan -->
+  <arg name="floorplan" default="$(find mobile_robot_sim)/worlds/sim_simple.yaml"/>
+  <arg name="remap_map" default="floorplan"/>
+  <node pkg="map_server" type="map_server" name="map_server" output="screen" args="$(arg floorplan) map:=floorplan">  
+    <param name="frame_id" value="odom" />
+  </node>
+  
+  <!-- rviz configuration -->  
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mobile_robot_sim)/launch/rviz/mobile_robot_sim.rviz"/>
+</launch>
+```
+
 ## Floorplan 이미지
 강좌2에서 Gazebo 3D 모델 생성할 때, 2D 평면을 캡쳐한 이미지를 사용한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
@@ -30,7 +45,5 @@ free_thresh: 0.01
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_1.png)
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
-
-## map_server 설정
 
 
