@@ -18,7 +18,19 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 여기서는 width가 315 pixels이고, 그 실제 거리는 약 5m이므로, resolution은 5/315=0.015923 이 된다.
 - Floorplan의 중심점 설정은 Gazebo에서 로봇의 적당한 위치를 잡은 후, RVIZ에서 로봇과 Laser 센서값을 출력해 보았을 때, Laser scan과 Floorplan이 맞도록 yaml에 설정해야 한다.
 
-## map_server 설정
+```
+image: sim_simple.png  # yaml이 있는 위치 기준 상대경로 입력가능함.
+resolution: 0.015923   # 5m/314px
+origin: [ -0.4, -0.45, 0.0 ] # map의 중심점 (x, y, theta (rad) )
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.01
+```
 
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_1.png)
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
+
+## map_server 설정
 
 
