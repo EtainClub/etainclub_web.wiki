@@ -54,3 +54,5 @@ free_thresh: 0.01
 따라서, floorplan을 약간 위로 올린다. 즉 중심점을 +y 축으로 0.5정도 올린 ```origin: [ -0.4, -0.45, 0.0 ]```을 사용했을 때는 대략 scan과 floorplan과 맞게 된다. 여기서 약간 어긋나는 것은 floorplan의 두께등을 반영하지 않았기 때문이다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
 
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_rviz.png)
