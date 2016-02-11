@@ -114,7 +114,7 @@ ADD_DEFINITIONS( -D__DEBUG__=1 )
 아래와 같이 코드상에 입력하면 해당 구문이 실행된다.
 ```
 #if __DEBUG__
-ROS_WARN( "This will be printed if the __DEBUG__ flag is set" );
+ROS_WARN( "This will not be printed unless the __DEBUG__ flag is set" );
 #endif
 ```
 
