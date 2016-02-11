@@ -16,17 +16,17 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 - ROS 응용할 수 있는 방법
 - ROS 팁
 
-### 강좌 1. Gazebo Mobile Robot Simulation (준비중)
+### 강좌 1. Gazebo Mobile Robot Simulation
 1. [프로젝트 설정하기](ROS-Gazebo-강좌1) (완료)
 2. [Gazebo로 3D World 만들기](ROS-Gazebo-강좌2) (완료)
 3. [Gazebo 로봇 모델 만들기](ROS-Gazebo-강좌3) (완료)
 4. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌4) (완료)
 5. [평면도 Floorplan RVIZ에 표시하기](ROS-Gazebo-강좌5) (완료)
-6. [장애물 인식 코드 작성하기](ROS-Gazebo-강좌6)
-7. [Wall Following 코드 작성하기](ROS-Gazebo-강좌7)
-8. [waypoint navigation](ROS-Gazebo-강좌8)
-9. [TF2 사용법](ROS-Gazebo-강좌8)
-10. [Path Converage 계산하기](ROS-Gazebo-강좌1)
+6. [주행 클래스 생성하기](ROS-Gazebo-강좌6)
+7. [장애물 인식 코드 작성하기](ROS-Gazebo-강좌7)
+8. [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)
+9. [waypoint navigation](ROS-Gazebo-강좌9)
+10. [Path Converage 계산하기](ROS-Gazebo-강좌10)
 
 ### 강좌 2. SLAM and 3D Mapping (준비중)
 1. [gmapping 파라미터 설정](ROS-SLAM-강좌1)
