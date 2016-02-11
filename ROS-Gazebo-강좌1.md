@@ -105,6 +105,19 @@ catkin_package(
 #  DEPENDS opencv  - caktin아닌 의존 packages
 )
 ```
+
+디버그용 메시지를 출력하기 위한 옵션을 설정한다. 옵션이 1이면 메시지가 출력된다.  
+```
+## set debug options
+ADD_DEFINITIONS( -D__DEBUG__=1 )
+```
+아래와 같이 코드상에 입력하면 해당 구문이 실행된다.
+```
+#if __DEBUG__
+ROS_WARN( "This will be printed if the __DEBUG__ flag is set" );
+#endif
+```
+
 그 다음으로 빌드하고자 하는 소스 파일 및 생성되는 실행 파일 이름을 설정한다.
 ```
 add_executable( mobile_robot_sim_node src/mobile_robot_sim.cpp src/utils.hpp )
