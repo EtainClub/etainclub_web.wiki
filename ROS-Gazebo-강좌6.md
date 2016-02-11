@@ -207,7 +207,7 @@ public:
   /// destructor
   ~MRS();
   /// initialize
-  void init( const geometry_msgs::Pose2D _init_pose );
+  void init();
   /// run by setting topics and publishers and subscribers
   void run();
   /// initialize scan data
@@ -312,11 +312,8 @@ MRS::~MRS()
 /*
  * Initialize parameters
  */
-void MRS::init( const geometry_msgs::Pose2D _init_pose )
+void MRS::init()
 {
-  // initial pose
-  init_pose_= _init_pose;
-
   //// get parameters. set default values unless the values exist
   ros::NodeHandle ros_nh("~");
 
