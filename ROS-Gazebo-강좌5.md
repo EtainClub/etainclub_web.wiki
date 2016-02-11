@@ -20,6 +20,8 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 </launch>
 ```
 
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_displays.png)
+
 ## Floorplan 이미지
 강좌2에서 Gazebo 3D 모델 생성할 때, 2D 평면을 캡쳐한 이미지를 사용한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
@@ -46,5 +48,4 @@ free_thresh: 0.01
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_1.png)
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
-
 
