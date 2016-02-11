@@ -56,3 +56,5 @@ free_thresh: 0.19
 
 Gazebo화면과 Floorplan을 RVIZ에 출력한 그림은 아래와 같이 된다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_rviz.png)
+***
+다음 [강좌](ROS-Gazebo-강좌6)로 이동
