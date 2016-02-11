@@ -5,12 +5,13 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 ## 설명 동영상
 
 ## map_server 설정
+아래와 같이 map_server를 실행할 launch 파일을 만든다. 
 ```
 <launch>
   <!-- floorplan -->
   <arg name="floorplan" default="$(find mobile_robot_sim)/worlds/sim_simple.yaml"/>
   <arg name="remap_map" default="floorplan"/>
-  <node pkg="map_server" type="map_server" name="map_server" output="screen" args="$(arg floorplan) map:=floorplan">  
+  <node pkg="map_server" type="map_server" name="map_server" output="screen" args="$(arg floorplan) map:=$(arg remap_map)">  
     <param name="frame_id" value="odom" />
   </node>
   
