@@ -195,7 +195,7 @@ private:
   /// tf2 listener
   boost::shared_ptr<tf2_ros::TransformListener> tf2_listener_;
   /// tf2 broadcaster
-  boost::shared_ptr<tf2_ros::TransformBroadcaster> tf2_broadcaster_;
+  tf2_ros::TransformBroadcaster *tf2_broadcaster_;
 
   /////// ground truth
   /// initial pose
@@ -231,3 +231,4 @@ private:
   double old_dist_error_;
 };	// end of MRS class
 ```
+
