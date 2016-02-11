@@ -64,7 +64,7 @@ double sampleGaussian( const double _std )
 ## Include files
 
 ```
-// utils
+// util functions
 #include "utils.hpp"
 
 //////////// ros related
