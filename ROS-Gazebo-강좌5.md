@@ -1,11 +1,24 @@
 # Floorplan Map
+ROS의 map_server 패키지를 이용하여 3D 모델의 2D 평면도 (floorplan)을 RVIZ에 출력하여, 로봇의 이동 경로 등을 확인한다.
+map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파일과 이미지 파일의 설정 파일 (yaml 형식) 이다.
 
 ## 설명 동영상
 
 ## Floorplan 이미지
 강좌2에서 Gazebo 3D 모델 생성할 때, 2D 평면을 캡쳐한 이미지를 사용한다.
-
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
+
+이 이미지의 가로x세로 픽셀수는 314x249 이다. 
+주의할 것은 이미지 저장시에 Floorplan 이외의 여분은 저장하지 않아야 한다. 여분이 포함되었다면 여분을 제외한 실제 width를 계산하여 사용한다.
+
+## Floorplan 설정 파일
+- map_server가 사용하는 설정 파일 형식은 yaml으로 크게 세가지를 설정해야 한다. 첫번째가 Floorplan 이미지 파일이고, 두번째가 이미지 resolution이고, 세번째가 Floorplan 중심점이다.
+- Floorplan 파일을 RVIZ에 출력하기 위해서는 실제 사이즈값을 입력해야 한다. 
+이 값은 이미지 resolution으로 이미지 한 픽셀의 실제 거리값이다. 실제거리(m)/pixels로 얻어진다.
+여기서는 width가 315 pixels이고, 그 실제 거리는 약 5m이므로, resolution은 5/315=0.015923 이 된다.
+- Floorplan의 중심점 설정은 Gazebo에서 로봇의 적당한 위치를 잡은 후, RVIZ에서 로봇과 Laser 센서값을 출력해 보았을 때, Laser scan과 Floorplan이 맞도록 yaml에 설정해야 한다.
+
+## map_server 설정
 
 
 
