@@ -476,7 +476,7 @@ void MRS::groundTruthCB( const nav_msgs::Odometry::ConstPtr& _odom_msg )
 
   // build ground pose message
   geometry_msgs::PoseStamped gt_pose_msg;
-  gt_pose_msg.header.frame_id= params_.map_frame;
+  gt_pose_msg.header.frame_id= params_.odom_frame;
   gt_pose_msg.header.stamp= _odom_msg->header.stamp;
   gt_pose_msg.pose.position.x= gt_pose_.x;
   gt_pose_msg.pose.position.y= gt_pose_.y;
