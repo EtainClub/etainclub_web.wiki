@@ -3,7 +3,7 @@ Gazebo 주행 시뮬레이션을 하기 위한 class를 생성한다. 편의상 
 단, class와 관련성이 떨어지는 함수는 별도의 utils.hpp 파일에 코딩한다.
 
 ## 설명 동영상
-
+[![](https://img.youtube.com/vi/W-WjKHDq_fg/0.jpg)](https://www.youtube.com/watch?v=W-WjKHDq_fg)
 ## utils.hpp
 몇 가지 편의 함수들을 정의하여 사용한다.
 ```
