@@ -170,7 +170,7 @@ hokuyo urdf 파일은 존재하지 않기 때문에, 아래와 같이 mobile_rob
       <sensor type="ray" name="laser">
         <pose>0 0 0 0 0 0</pose>
         <visualize>false</visualize>
-        <update_rate>40</update_rate>
+        <update_rate>30</update_rate>
         <ray>
           <scan>
             <horizontal>
