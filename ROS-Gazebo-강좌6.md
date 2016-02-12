@@ -156,6 +156,15 @@ enum
 // Mobile Robot Simulation Parameters
 struct MRSParameters
 {
+  /// map frame
+  std::string map_frame;
+  /// odometry frame
+  std::string odom_frame;
+  /// base frame: currently base_footprint
+  std::string base_frame;
+  /// scan frame: hokuyo sensor
+  std::string scan_frame;
+
   /// max sensing distance
   double max_range;
   /// min sensing distance
@@ -207,7 +216,7 @@ public:
   /// destructor
   ~MRS();
   /// initialize
-  void init();
+  void init( const geometry_msgs::Pose2D& _init_pose );
   /// run by setting topics and publishers and subscribers
   void run();
   /// initialize scan data
@@ -235,14 +244,6 @@ private:
   //////// ros
   /// ros node handle
   ros::NodeHandle ros_nh_;
-  /// map frame
-  std::string map_frame_;
-  /// odometry frame
-  std::string odom_frame_;
-  /// base frame: currently base_footprint
-  std::string base_frame_;
-  /// scan frame: hokuyo sensor
-  std::string scan_frame_;
 
   //////// message topics
   ros::Subscriber scan_sub_;
@@ -260,7 +261,10 @@ private:
   geometry_msgs::Pose2D init_pose_;
   /// ground truth pose topic subscriber
   ros::Subscriber gt_pose_sub_;
+  /// ground truth pose
   geometry_msgs::Pose2D gt_pose_;
+  /// transformed ground truth pose publisher
+  ros::Publisher gt_pose_pub_;
 
   /////// move base
   ros::Publisher vel_pub_;
