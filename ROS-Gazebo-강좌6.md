@@ -384,8 +384,8 @@ void MRS::run()
 
   // subscribe the ground truth pose message
   gt_pose_sub_= ros_nh_.subscribe( "ground_truth_pose", queue_size, &MRS::groundTruthCB, this );
-  // publish transformed ground truth pose
-  gt_pose_pub_= ros_nh_.advertise<geometry_msgs::PoseStamped>( "gt_pose", queue_size, true );
+  // publish transformed ground truth pose. @note "gt_pose" topic name is not working, why?
+  gt_pose_pub_= ros_nh_.advertise<geometry_msgs::PoseStamped>( "ground_truth_pose2", queue_size, true );
 
   // velocity publisher
   vel_pub_= ros_nh_.advertise<geometry_msgs::Twist>( "cmd_vel", queue_size, true );
