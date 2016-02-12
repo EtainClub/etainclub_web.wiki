@@ -27,9 +27,3 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 8. [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)
 9. [waypoint navigation](ROS-Gazebo-강좌9)
 10. [Path Converage 계산하기](ROS-Gazebo-강좌10)
-
-### 강좌 2. SLAM and 3D Mapping (준비중)
-1. [gmapping 파라미터 설정](ROS-SLAM-강좌1)
-2. [Point Cloud Library (PCL) 사용](ROS-SLAM-강좌2)
-3. [Octomap 사용](ROS-SLAM-강좌3)
-4. [Octomap에 color 정보 넣기](ROS-SLAM-강좌4)
