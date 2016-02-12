@@ -496,12 +496,14 @@ void MRS::groundTruthCB( const nav_msgs::Odometry::ConstPtr& _odom_msg )
 #endif
 }
 ```
+프로그램을 실행했을 때 아래와 같이 초기 위치값이 있을 때, ground truth pose 메시지 출력은 (0, 0, 0)이 되어야 한다.
 ```
 [ WARN] [1455280186.374946772]: initial pose x, y, th: -2.00, -2.70, 0.00
 [ INFO] [1455280195.149926468, 934.408000000]: odom_pose: 0.00, 0.00, -0.00
 [ WARN] [1455280195.155493656, 934.410000000]: ground truth pose: 0.00, 0.00, -0.00
 ```
-##
+## Odometry Pose 추출
+tf2로부터 base_frame to odom_frame 값을 추출한다. 즉, odom frame기준으로 base_frame (여기서는 base_footprint)의 pose를 추출하게 된다.
 ```
 /*
  * Get odom pose from the scan pose
@@ -542,8 +544,8 @@ bool MRS::getOdomPose( const ros::Time& _stamp, geometry_msgs::Pose2D *_odom_pos
   return true;
 }
 ```
-
-##
+## Scan 콜백 함수
+hokuyo 센서가 송신하는 scan 메시지를 수신한다. 추가적으로 수신한 센서값에 noise를 추가할 수 있게 구현되었다.
 ```
 /*
  * scan callback
@@ -588,8 +590,9 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
   }
 }	// end of scanCB
 ```
-
-## main
+## main 함수
+main 함수에서는 먼저, 로봇 초기위치에 대한 argument를 parsing한다. 이 arguments는 mobile robot sim 노드의 실행 인자로 입력받게 된다. 이 부분은 아래 launch 파일 부분에서 확인할 수 있다.
+그 다음 위에서 생성한 클래스의 인스턴스를 생성하여 init(), run() 함수를 호출하고, 제어권을 ROS에게 넘긴다.
 ```
 /*
  * main function
@@ -633,7 +636,8 @@ int main( int argc, char **argv )
 }
 ```
 
-## launch
+## launch 파일
+최상위 launch (turtlebot_hokuyo.launch) 파일으로서 로봇 초기위치 설정, gazebo 노드 실행, mobile robot sim 노드 실행 관련 설정이 포함되어 있다. 여기서 mobile robot sim 노드 실행을 위해 별도의 launch 파일을 include하고 있는데, 그 부분은 밑에 설명될 것이다. 
 ```
 <!-- 
   gazebo mobile robot simulation: kobuki, asus, hokuyo 2d laser
@@ -683,7 +687,8 @@ int main( int argc, char **argv )
 </launch>
 ```
 
-## parameter
+## mobile robot sim 노드 관련 파라미터
+mobile robot sim 노드 관련 파라미터를 별도의 파일 (mrs.launch.xml)로 만들어서 관리한다.
 ```
 <!-- 
   mobile robot simulation node and parameters
