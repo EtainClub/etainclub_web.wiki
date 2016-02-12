@@ -441,8 +441,8 @@ bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
   return true;
 }
 ```
-
-##
+## Ground Truth Pose 콜백함수
+ground_truth_pose topic을 수신한다. 여기서 메시지로부터 수신한 ground truth pose는 gazebo 좌표계로 표시되므로, 이것을 로봇의 초기 위치 기준 좌표계로 변경시켜야 한다. 즉, 로봇 초기 위치의 ground truth pose는 (0, 0, 0) 되도록 변환해야 한다.
 ```
 /*
  * Callback for ground truth pose.
