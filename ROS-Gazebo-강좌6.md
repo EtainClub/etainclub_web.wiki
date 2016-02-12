@@ -496,7 +496,11 @@ void MRS::groundTruthCB( const nav_msgs::Odometry::ConstPtr& _odom_msg )
 #endif
 }
 ```
-
+```
+[ WARN] [1455280186.374946772]: initial pose x, y, th: -2.00, -2.70, 0.00
+[ INFO] [1455280195.149926468, 934.408000000]: odom_pose: 0.00, 0.00, -0.00
+[ WARN] [1455280195.155493656, 934.410000000]: ground truth pose: 0.00, 0.00, -0.00
+```
 ##
 ```
 /*
