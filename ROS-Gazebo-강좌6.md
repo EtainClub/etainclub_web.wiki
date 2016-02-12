@@ -1,10 +1,11 @@
 # 주행 클래스 생성하기
 Gazebo 주행 시뮬레이션을 하기 위한 class를 생성한다. 편의상 cpp 파일 하나에 코딩한다.
+단, class와 관련성이 떨어지는 함수는 별도의 utils.hpp 파일에 코딩한다.
 
 ## 설명 동영상
 
 ## utils.hpp
-For convenience.
+몇 가지 편의 함수들을 정의하여 사용한다.
 ```
 #include <math.h>
 #include <cstdlib>
@@ -61,6 +62,7 @@ double sampleGaussian( const double _std )
   return( _std * x2 * sqrt(-2.0*log(w)/w) );
 }
 ```
+
 ## Include files
 
 ```
