@@ -294,7 +294,7 @@ private:
 };	// end of MRS class
 ```
 
-## Member Functions
+## 클래스 생성자, 소멸자
 ```
 /*
  * Constructor
@@ -312,23 +312,30 @@ MRS::MRS()
 MRS::~MRS()
 {
 }
+```
 
+## 파라미터 초기화 멤버함수
+```
 /*
  * Initialize parameters
  */
-void MRS::init()
+void MRS::init( const geometry_msgs::Pose2D& _init_pose )
 {
-  //// get parameters. set default values unless the values exist
+  // set the initial pose
+  init_pose_= _init_pose;
+
+  // get parameters. set default values unless the values exist
   ros::NodeHandle ros_nh("~");
 
-  ros_nh.param<std::string>( "map_frame", map_frame_, "map" );
-  ros_nh.param<std::string>( "odom_frame", odom_frame_, "odom" );
-  ros_nh.param<std::string>( "base_frame", base_frame_, "base_link" );
-  ros_nh.param<std::string>( "scan_frame", scan_frame_, "hokuyo_frame" );
+  ros_nh.param<std::string>( "map_frame", params_.map_frame, "map" );
+  ros_nh.param<std::string>( "odom_frame", params_.odom_frame, "odom" );
+  ros_nh.param<std::string>( "base_frame", params_.base_frame, "base_link" );
+  ros_nh.param<std::string>( "scan_frame", params_.scan_frame, "hokuyo_frame" );
 
   ros_nh.param<double>( "max_range", params_.max_range, 3.0 );
   ros_nh.param<double>( "min_range", params_.min_range, 0.0 );
   ros_nh.param<double>( "range_noise_ratio", params_.range_noise_ratio, 0.0 );
+  ros_nh.param<int>("throttle_scans", params_.throttle_scans, 1 );
 
   ros_nh.param<double>( "right_section_angle", params_.section_angles[RIGHT], -80.0 );
   ros_nh.param<double>( "front_section_min_angle", params_.section_angles[FLEFT], -30.0 );
@@ -353,8 +360,221 @@ void MRS::init()
   ros_nh.param<double>( "obs_avoid_angvel", params_.obs_avoid_angvel, 0.3 );
 
   ros_nh.param<double>( "desired_wf_dist", params_.desired_wf_dist, 0.2 );
-  ros_nh.param<int>("throttle_scans", params_.throttle_scans, 1 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
 }
+```
+
+## ROS Subsriber, Publisher
+```
+/*
+ * Run and set publishers and subscribers.
+ */
+void MRS::run()
+{
+  int queue_size= 50;
+
+  // subscribe the scan message
+  scan_sub_= ros_nh_.subscribe( "hokuyo_scan", queue_size, &MRS::scanCB, this );
+
+  // subscribe the ground truth pose message
+  gt_pose_sub_= ros_nh_.subscribe( "ground_truth_pose", queue_size, &MRS::groundTruthCB, this );
+  // publish transformed ground truth pose
+  gt_pose_pub_= ros_nh_.advertise<geometry_msgs::PoseStamped>( "gt_pose", queue_size, true );
+
+  // velocity publisher
+  vel_pub_= ros_nh_.advertise<geometry_msgs::Twist>( "cmd_vel", queue_size, true );
+
+  // initialize tf2
+  tf2_buffer_.reset(new tf2_ros::Buffer());
+  tf2_listener_.reset(new tf2_ros::TransformListener( *tf2_buffer_ ));
+  tf2_broadcaster_= new tf2_ros::TransformBroadcaster();
+}
+```
+
+## 
+```
+/*
+ * Publish velocity message.
+ * @param v linear velocity in m/s
+ * @param w angular velocity in rad/s
+ */
+void MRS::publishVelocity( const double _v, const double _w )
+{
+  geometry_msgs::Twist vel;
+  vel.linear.x= _v;
+  vel.angular.z = _w;
+  vel_pub_.publish( vel );
+}
+```
+
+##
+```
+/*
+ * Initialize the scan data with the fist scan data
+ * @param scan the first scan data to initialize the map
+ */
+bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
+{
+#if __DEBUG__
+  ROS_WARN( "Initializing scan..." );
+#endif
+
+  // sensor parameters
+  params_.scan_angle_min= _scan->angle_min;
+  params_.scan_angle_max= _scan->angle_max;
+  params_.scan_angle_inc= _scan->angle_increment;
+  ROS_INFO( "Scan angles top down in scan frame: min: %.3f, max: %.3f, inc: %.3f",
+      params_.scan_angle_min, params_.scan_angle_max, params_.scan_angle_inc );
+
+#if __DEBUG__
+  ROS_INFO( "Scan initialization completed" );
+#endif
+
+  // return success
+  return true;
+}
+```
+
+##
+```
+/*
+ * Callback for ground truth pose.
+ * Apply the initial pose to the ground truth pose.
+ *
+ */
+void MRS::groundTruthCB( const nav_msgs::Odometry::ConstPtr& _odom_msg )
+{
+  //// compute the frame transform. [G] to [R0]. [G] is ground truth frame. [R0] is the initial robot frame.
+  // The transform is R0_T_G.
+  static double cos_theta= cos(-init_pose_.theta);
+  static double sin_theta= sin(-init_pose_.theta);
+  // need to transform the initial translation
+  static double init_x= cos_theta*(-init_pose_.x) - sin_theta*(-init_pose_.y);
+  static double init_y= sin_theta*(-init_pose_.x) + cos_theta*(-init_pose_.y);
+  // transform the ground truth to the R
+  double x= cos_theta*_odom_msg->pose.pose.position.x - sin_theta*_odom_msg->pose.pose.position.y;
+  double y= sin_theta*_odom_msg->pose.pose.position.x + cos_theta*_odom_msg->pose.pose.position.y;
+  gt_pose_.x= x + init_x;
+  gt_pose_.y= y + init_y;
+
+  // build tf quaternion
+  tf2::Quaternion q( _odom_msg->pose.pose.orientation.x, _odom_msg->pose.pose.orientation.y, _odom_msg->pose.pose.orientation.z, _odom_msg->pose.pose.orientation.w );
+  // build tf matrix from the quaternion
+  tf2::Matrix3x3 m(q);
+  // get angles
+  double roll, pitch, yaw;
+  m.getRPY(roll, pitch, yaw);
+  // ground truth of yaw
+  gt_pose_.theta= yaw - init_pose_.theta;
+
+  // build ground pose message
+  geometry_msgs::PoseStamped gt_pose_msg;
+  gt_pose_msg.header.frame_id= params_.map_frame;
+  gt_pose_msg.header.stamp= _odom_msg->header.stamp;
+  gt_pose_msg.pose.position.x= gt_pose_.x;
+  gt_pose_msg.pose.position.y= gt_pose_.y;
+  gt_pose_msg.pose.position.z= 0.0;
+  tf2::Quaternion q2;
+  q2.setRPY( 0., 0., gt_pose_.theta );
+  gt_pose_msg.pose.orientation.x= q2.x();
+  gt_pose_msg.pose.orientation.y= q2.y();
+  gt_pose_msg.pose.orientation.z= q2.z();
+  gt_pose_msg.pose.orientation.w= q2.w();
+
+  // publish the ground truth pose message
+  gt_pose_pub_.publish( gt_pose_msg );
+
+#if __DEBUG__
+  ROS_WARN( "ground truth pose: %.2f, %.2f, %.2f", gt_pose_.x, gt_pose_.y, gt_pose_.theta );
+#endif
+}
+```
+
+##
+```
+/*
+ * Get odom pose from the scan pose
+ * @param stamp ros time of the scan
+ * @param odom_pose resulting pose
+ */
+bool MRS::getOdomPose( const ros::Time& _stamp, geometry_msgs::Pose2D *_odom_pose )
+{
+  geometry_msgs::TransformStamped odom_msg;
+  try
+  {
+    odom_msg= tf2_buffer_->lookupTransform( params_.base_frame, params_.odom_frame, _stamp );
+  }
+  catch( tf2::TransformException &ex )
+  {
+    ROS_WARN( "Failed to compute odom pose, skipping scan (%s)", ex.what() );
+    return false;
+  }
+
+  // get the odometry pose: actually it is the pose of scan frame based on the odom_frame_
+  _odom_pose->x= odom_msg.transform.translation.x;
+  _odom_pose->y= odom_msg.transform.translation.y;
+  //// get the yaw
+  // build tf2 quaternion
+  tf2::Quaternion q( odom_msg.transform.rotation.x, odom_msg.transform.rotation.y, odom_msg.transform.rotation.z, odom_msg.transform.rotation.w );
+  // build tf2 matrix
+  tf2::Matrix3x3 m(q);
+  // get angles
+  double roll, pitch, yaw;
+  m.getRPY(roll, pitch, yaw);
+  // set the yaw
+  _odom_pose->theta= yaw;
+
+#if __DEBUG__
+  ROS_INFO( "odom_pose: %.2f, %.2f, %.2f", _odom_pose->x, _odom_pose->y, _odom_pose->theta );
+#endif
+  // return true since the odom pose has been obtained
+  return true;
+}
+```
+
+##
+```
+/*
+ * scan callback
+ */
+void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
+{
+  // increase the scan count
+  scan_count_++;
+  // handle only if the throttle condition is met
+  if( scan_count_%params_.throttle_scans != 0 )
+    return;
+
+  // initialize scan data
+  if( !got_first_scan_ )
+  {
+    // initialize scan
+    initScan( _scan );
+    // now we got the first scan
+    got_first_scan_= true;
+    return;
+  }
+
+  // get odometry pose
+  geometry_msgs::Pose2D odom_pose;
+  getOdomPose( _scan->header.stamp, &odom_pose );
+
+  // filter range readings and detect obstacles
+  ScanRanges ranges;
+  for( int i=0; i<_scan->ranges.size(); i++ )
+  {
+    // filter out (set max range) shorter or farther ranges because the slam does not want them
+    if( _scan->ranges[i] < _scan->range_min || _scan->ranges[i] > params_.max_range || std::isnan(_scan->ranges[i]) )
+      ranges.push_back( params_.max_range );
+    else
+    {
+      //// add noise
+      // noise std
+      double noise_std= _scan->ranges[i]*params_.range_noise_ratio;
+      double noisy_scan= _scan->ranges[i] + sampleGaussian( noise_std );
+      ranges.push_back( noisy_scan );
+    }
+  }
+}	// end of scanCB
 ```
