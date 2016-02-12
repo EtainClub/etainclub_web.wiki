@@ -3,6 +3,7 @@ ROS의 map_server 패키지를 이용하여 3D 모델의 2D 평면도 (floorplan
 map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파일과 이미지 파일의 설정 파일 (yaml 형식) 이다.
 
 ## 설명 동영상
+[![](https://img.youtube.com/vi/zLboOUumknQ/0.jpg)](https://www.youtube.com/watch?v=zLboOUumknQ)
 
 ## map_server 설정
 아래와 같이 map_server를 실행할 launch 파일을 만든다. map_server 노드를 실행할 때 필요한 argument가 yaml 형태의 map 설정 파일이다. 여기서는 아래에 설명될 sim_simple.yaml이다. 또다른 argument는 "map"이란 이름을 remap하는 것이다. 여기서는 "floorplan"이라고 설정하였다.
