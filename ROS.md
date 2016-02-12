@@ -22,7 +22,7 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 3. [Gazebo 로봇 모델 만들기](ROS-Gazebo-강좌3) (완료)
 4. [Gazebo에서 Ground Truth Pose 출력하기](ROS-Gazebo-강좌4) (완료)
 5. [평면도 Floorplan RVIZ에 표시하기](ROS-Gazebo-강좌5) (완료)
-6. [주행 클래스 생성하기](ROS-Gazebo-강좌6)
+6. [주행 클래스 생성하기](ROS-Gazebo-강좌6) (완료)
 7. [장애물 인식 코드 작성하기](ROS-Gazebo-강좌7)
 8. [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)
 9. [waypoint navigation](ROS-Gazebo-강좌9)
