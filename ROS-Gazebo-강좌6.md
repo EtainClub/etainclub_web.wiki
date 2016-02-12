@@ -62,9 +62,9 @@ double sampleGaussian( const double _std )
   return( _std * x2 * sqrt(-2.0*log(w)/w) );
 }
 ```
-
+***
 ## Include files
-
+ROS 의존 패키지들을 인클루드 한다.
 ```
 // util functions
 #include "utils.hpp"
@@ -97,6 +97,7 @@ double sampleGaussian( const double _std )
 ```
 
 ## structs and enums
+편의를 위한 구조체와 enum 들을 선언한다. 이 중 몇가지는 장애물 회피 및 Wall Following에 사용될 것이다.
 ```
 //////// struct and enum
 // range vector of a laser scan
@@ -153,7 +154,7 @@ enum
 };
 ```
 ## MRS Paramters
-
+Mobile Robot Sim 패키지에서 사용하는 파라미터는 별도의 struct에 모아서 사용한다. 이렇게 함으로써 코드상에서 어떤 변수가 파라미터로 launch 파일에서 수정가능한지 알 수 있다.
 ```
 // Mobile Robot Simulation Parameters
 struct MRSParameters
@@ -173,12 +174,6 @@ struct MRSParameters
   double min_range;
   /// ratio to add noise to the range data
   double range_noise_ratio;
-  /// min angle of scan in radians
-  double scan_angle_min;
-  /// max angle of scan in radians
-  double scan_angle_max;
-  /// angle increment of scan in radians
-  double scan_angle_inc;
   /// regulate the scan processing frequency
   int throttle_scans;
   /// angles of rays indicating the sections in radians
@@ -203,9 +198,9 @@ struct MRSParameters
   double wf_slow_dgain;
 };
 ```
-
 ## MRS class
-
+Mobile Robot Sim 패키지의 클래스 본체이다. 여기서도 장애물 회피 및 Wall Following 관련 멤버들이 먼저 소개되고 있다.
+본 강좌에서는 ground truth pose 메세지 수신, hokuyo scan 수신, odometry pose 획득 등만 설명된다. 이 때, tf가 아니라 tf2가 사용됨을 확인할 수 있다.
 ```
 /*
  * Mobile Robot Simulation (MRS) class
@@ -271,6 +266,14 @@ private:
   /////// move base
   ros::Publisher vel_pub_;
 
+  /////// scan
+  /// min angle of scan in radians
+  double scan_angle_min_;
+  /// max angle of scan in radians
+  double scan_angle_max_;
+  /// angle increment of scan in radians
+  double scan_angle_inc_;
+
   /// count the scans
   int scan_count_;
 
@@ -315,8 +318,8 @@ MRS::~MRS()
 {
 }
 ```
-
 ## 파라미터 초기화 멤버함수
+launch 파일에서 파라미터를 읽어서 초기화 한다.
 ```
 /*
  * Initialize parameters
@@ -366,8 +369,8 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
 }
 ```
-
-## ROS Subsriber, Publisher
+## ROS Subsriber, Publisher 설정
+publisher와 subscriber를 설정한다. 또한 tf2를 초기화 하여 tf2로 부터 odometry pose를 추출할 수 있게 한다.
 ```
 /*
  * Run and set publishers and subscribers.
@@ -394,7 +397,8 @@ void MRS::run()
 }
 ```
 
-## 
+## 로봇 속도 publish
+로봇의 선속도, 각속도를 메시지로 퍼블리쉬 한다. 속도 메시지는 geometry_msgs::Twist를 사용한다.
 ```
 /*
  * Publish velocity message.
@@ -409,8 +413,8 @@ void MRS::publishVelocity( const double _v, const double _w )
   vel_pub_.publish( vel );
 }
 ```
-
-##
+## Scan 데이터 초기화
+수신한 hokuyo 스캔 데이터로 스캔 관련 변수를 초기화 한다. 
 ```
 /*
  * Initialize the scan data with the fist scan data
@@ -423,11 +427,11 @@ bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
 #endif
 
   // sensor parameters
-  params_.scan_angle_min= _scan->angle_min;
-  params_.scan_angle_max= _scan->angle_max;
-  params_.scan_angle_inc= _scan->angle_increment;
+  scan_angle_min_= _scan->angle_min;
+  scan_angle_max_= _scan->angle_max;
+  scan_angle_inc_= _scan->angle_increment;
   ROS_INFO( "Scan angles top down in scan frame: min: %.3f, max: %.3f, inc: %.3f",
-      params_.scan_angle_min, params_.scan_angle_max, params_.scan_angle_inc );
+      scan_angle_min_, scan_angle_max_, scan_angle_inc_ );
 
 #if __DEBUG__
   ROS_INFO( "Scan initialization completed" );
