@@ -578,3 +578,153 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
   }
 }	// end of scanCB
 ```
+
+## main
+```
+/*
+ * main function
+ */
+int main( int argc, char **argv )
+{
+  // ros init
+  ros::init( argc, argv, "mobile_robot_sim_node" );
+
+  // parse arguments
+  ROS_ASSERT( argc > 6 );
+  geometry_msgs::Pose2D init_pose;
+  if( std::string(argv[1]) == "-init_x" )
+    init_pose.x= atof( argv[2] );
+  if( std::string(argv[3]) == "-init_y" )
+    init_pose.y= atof( argv[4] );
+  if( std::string(argv[5]) == "-init_theta" )
+    init_pose.theta= atof( argv[6] );
+  ROS_WARN( "initial pose x, y, th: %.2f, %.2f, %.2f", init_pose.x, init_pose.y, init_pose.theta );
+
+  // create a MRS instance
+  MRS mrs;
+  // initialize mrs
+  mrs.init( init_pose );
+  // ros run
+  mrs.run();
+
+  // spin ROS
+  try
+  {
+    // ros takes all
+    ros::spin();
+  }
+  catch( std::runtime_error& e )
+  {
+    ROS_ERROR( "ros spin failed: %s", e.what() );
+    return -1;
+  }
+
+  return 0;
+}
+```
+
+## launch
+```
+<!-- 
+  gazebo mobile robot simulation: kobuki, asus, hokuyo 2d laser
+-->
+<launch>
+
+  <!-- gazebo initial pose -->
+  <arg name="init_x" default="-2.0" />  <!-- -2.0 -->
+  <arg name="init_y" default="-2.7" />  <!-- -2.7 -->
+  <arg name="init_theta" default="0.0" /> <!-- 0.0 -->
+  
+  <!-- gazebo setting for turtlebot -->
+  <arg name="base"        default="kobuki"/> <!-- create, roomba -->
+  <arg name="battery"     default="$(optenv TURTLEBOT_BATTERY /proc/acpi/battery/BAT0)"/>  <!-- /proc/acpi/battery/BAT0 --> 
+  <arg name="stacks"      default="hexagons"/>  <!-- circles, hexagons --> 
+  <arg name="3d_sensor"   value="asus"/>  <!-- asus_xtion_pro --> 
+  <arg name="2d_laser"    value="hokuyo"/> <!-- hokuyo 2d laser -->
+  <arg name="world_file"  value="$(find mobile_robot_sim)/worlds/sim_simple.world"/>  
+
+  <!-- include gazebo world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="debug" value="false"/>
+    <arg name="world_name" value="$(arg world_file)"/>
+  </include>
+
+  <include file="$(find mobile_robot_sim)/launch/includes/$(arg base)_hokuyo.launch.xml">
+    <arg name="base" value="$(arg base)"/>
+    <arg name="stacks" value="$(arg stacks)"/>
+    <arg name="3d_sensor" value="$(arg 3d_sensor)"/>
+    <arg name="2d_laser" value="$(arg 2d_laser)"/>
+    <arg name="x" value="$(arg init_x)"/>
+    <arg name="y" value="$(arg init_y)"/>
+    <arg name="theta" value="$(arg init_theta)"/> 
+  </include>
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" type="double" value="30.0" />
+  </node>
+  
+  <!-- include mobile robot sim launch file -->   
+  <include file="$(find mobile_robot_sim)/launch/includes/mrs.launch.xml"> 
+    <arg name="init_x"     value="$(arg init_x)"/>
+    <arg name="init_y"     value="$(arg init_y)"/>
+    <arg name="init_theta" value="$(arg init_theta)"/> 
+  </include>
+</launch>
+```
+
+## parameter
+```
+<!-- 
+  mobile robot simulation node and parameters
+-->
+<launch>  
+  <arg name="init_x"     default= "0.0" />
+  <arg name="init_y"     default= "0.0" />
+  <arg name="init_theta" default= "0.0" />
+  
+  <!-- mobile robot sim node -->  
+  <node pkg="mobile_robot_sim" type="mobile_robot_sim_node" name="mobile_robot_sim_node" output="screen" args="-init_x $(arg init_x) -init_y $(arg init_y) -init_theta $(arg init_theta)">
+    <remap from="scan" to="/hokuyo_scan"/>
+    <remap from="gt_pose" to="/base_link_ground_truth"/>
+    <remap from="cmd_vel" to="/cmd_vel_mux/input/teleop"/>
+    <param name="map_frame" value="map"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_footprint"/>
+    <param name="max_range" value="3.0"/>
+    <param name="min_range" value="0.0"/>
+    <param name="range_noise_ratio" value="0.0"/> <!-- scan range noise depending on the range percent/100@range default: 0.02 -->   
+    <param name="throttle_scans" value="1"/>
+    <param name="right_section_angle" value="80" /> <!-- right section angle in degrees -->
+    <param name="front_section_min_angle" value="-40" /> <!-- front section minimum angle in degrees --> 
+    <param name="front_section_max_angle" value="40" /> <!-- front section minimum angle in degrees -->
+    <param name="left_section_angle" value="-80" /> <!-- left section angle in degrees -->
+    <param name="side_section_interval" value="10" />
+    <param name="obs_dist_thresh_r" value="0.3"/>
+    <param name="obs_dist_thresh_fr" value="0.3"/>
+    <param name="obs_dist_thresh_fl" value="0.3"/>
+    <param name="obs_dist_thresh_l" value="0.3"/>
+    <param name="obs_dist_thresh_emerg" value="0.15"/> <!-- emergent distance threshold -->
+    <param name="obs_count_thresh_r" value="1"/>
+    <param name="obs_count_thresh_fr" value="1"/>
+    <param name="obs_count_thresh_fl" value="1"/>
+    <param name="obs_count_thresh_l" value="1"/>
+    <param name="obs_count_thresh_emerg" value="1"/> <!-- emergent count threshold -->
+
+    <param name="drive_linvel" value="0.3"/>        <!-- driving linear velocity -->
+    <param name="obs_approach_linvel" value="0.1"/> <!-- approaching linear velocity -->
+    <param name="obs_avoid_angvel" value="0.3"/>    <!-- avoiding angular velocity -->
+                
+    <param name="desired_wf_dist" value="0.2"/>  
+    <param name="wf_slow_pgain" value="1.0"/>     
+    <param name="wf_slow_dgain" value="0.1"/>         
+    
+    <param name="map_xmin" value="-10.0"/>
+    <param name="map_xmax" value="10.0"/>
+    <param name="map_ymin" value="-10.0"/>
+    <param name="map_ymax" value="10.0"/>
+    <param name="map_resolution" value="0.05"/>
+    <param name="robot_radius" value="0.12"/>           
+  </node>
+</launch>
+```
