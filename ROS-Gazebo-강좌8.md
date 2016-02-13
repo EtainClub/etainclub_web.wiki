@@ -276,3 +276,5 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_wall_following.png)
+***
+다음 [강좌](ROS-Gazebo-강좌9)로 이동
