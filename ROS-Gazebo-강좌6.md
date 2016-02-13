@@ -314,8 +314,9 @@ private:
  */
 MRS::MRS()
 {
+  // reset the obstacle bit set
   obs_bits_.reset();
-  //
+  // initial driving state is normal drive
   driving_state_= DRIVE;
 }
 
