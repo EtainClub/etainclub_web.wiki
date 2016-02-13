@@ -263,3 +263,5 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 ```
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_wall_following.png)
