@@ -260,12 +260,20 @@ bool MRS::determineObsState( const ScanRanges& _ranges )
 ## Scan 콜백 수정
 앞서 작성한 Scan 콜백 함수 끝부분에 아래와 같은 코드를 삽입하여 로봇이 장애물을 검색하고 장애물 상태를 판단하게 한다. 추가적으로 장애물 상태를 출력해 본다. 이 때, 장애물 판단 거리밖의 scan 데이터에 대해서는 scan의 maximum range를 대입하였다. 즉 장애물 감지 밖의 거리값은 모두 maximum range 값이 표시된다.
 ```
+/*
+ * scan callback
+ */
+void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
+{
+  ...
+
   // determine obstacle state
   bool detected= determineObsState( ranges );
 #if __DEBUG__
   ROS_INFO( "detected? %d, obstacle state= %s", detected, OBS_STRINGS[obs_state_] );
   ROS_INFO( "obs_dist left: %.2f, fleft: %.2f, fright: %.2f, right: %.2f", obs_dist_[LEFT], obs_dist_[FLEFT], obs_dist_[FRIGHT], obs_dist_[RIGHT] );
 #endif
+}
 ```
 ## 패키지 노드 실행
 아래와 같이 mobile_robot_sim 패키지의 turtlebot_hokuyo.launch 파일을 실행한다. 그리고 별도의 terminal에서 키보드 조작 노드를 실행하여 로봇을 Gazebo 환경에서 이동시키며 장애물 상태값을 확인한다.
