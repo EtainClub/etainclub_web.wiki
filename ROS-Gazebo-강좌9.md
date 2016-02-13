@@ -269,7 +269,7 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
 $ roslaunch mobile_robot_sim rviz.launch
 ```
-Gazebo와 RVIZ가 실행되면 아래와 같은 화면이 나타난다. 단, 아래와 같이 coverage map 수신 topic 및 배경 설정을 해줘야 한다.
+Gazebo와 RVIZ가 실행되면 아래와 같은 화면이 나타난다. 로봇이 지나간 영역이 검은색으로 나타난다. 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_1.png)
 
 아래 그림과 같이 RVIZ에서 Map 타입으로 "/coverage_map" topic를 수신한다. 이 때, fixed frame을 ```map```으로 선택해야 한다. 
