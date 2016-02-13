@@ -241,3 +241,22 @@ void MRS::updateCoverageMap( const geometry_msgs::Pose2D& _pose )
     got_map_= true;
 }
 ```
+***
+## mrs.launch.xml 파라미터 추가
+아래와 같이 맵 관련 파라미터를 mrs.launch.xml 파일에 추가한다.
+```
+<!-- 
+  mobile robot simulation node and parameters
+-->
+<launch> 
+    ...
+
+    <param name="map_xmin" value="-10.0"/>
+    <param name="map_xmax" value="10.0"/>
+    <param name="map_ymin" value="-10.0"/>
+    <param name="map_ymax" value="10.0"/>
+    <param name="map_resolution" value="0.05"/>
+    <param name="robot_radius" value="0.12"/>  
+  </node>
+</launch>         
+```
