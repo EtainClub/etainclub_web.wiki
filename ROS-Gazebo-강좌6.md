@@ -69,6 +69,9 @@ ROS 의존 패키지들을 인클루드 한다.
 // util functions
 #include "utils.hpp"
 
+// boost thread
+#include <boost/thread.hpp>
+
 //////////// ros related
 // ros
 #include <ros/ros.h>
@@ -161,6 +164,14 @@ enum
   WF_LEFT= -1,
   WF_RIGHT= 1,
 };
+
+// coverage grid state
+enum
+{
+  GRID_UNKNOWN= -1,
+  GRID_EMPTY= 0,
+  GRID_OCCUPIED= 100
+};
 ```
 ## MRS Paramters
 Mobile Robot Sim 패키지에서 사용하는 파라미터는 별도의 struct에 모아서 사용한다. 이렇게 함으로써 코드상에서 어떤 변수가 파라미터로 launch 파일에서 수정가능한지 알 수 있다.
@@ -216,6 +227,8 @@ struct MRSParameters
   double map_xmax;
   /// map maximum size in y axis
   double map_ymax;
+  /// time interval to update the coverage map
+  double map_update_interval;
 
   /// radius of robot baseline
   double robot_radius;
@@ -320,10 +333,6 @@ private:
   int driving_state_;
   /// old distance error
   double old_dist_error_;
-
-  /////// coverage
-  /// coverage grid map
-  nav_msgs::OccupancyGrid coverage_map_;
 };	// end of MRS class
 ```
 
@@ -333,6 +342,8 @@ private:
  * Constructor
  */
 MRS::MRS()
+: got_first_scan_(false)
+, got_map_(false)
 {
   // reset the obstacle bit set
   obs_bits_.reset();
@@ -396,13 +407,6 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
   ros_nh.param<double>( "desired_wf_dist", params_.desired_wf_dist, 0.2 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
-
-  ros_nh.param<double>( "map_xmin", params_.map_xmin, -10.0 );
-  ros_nh.param<double>( "map_ymin", params_.map_ymin, -10.0 );
-  ros_nh.param<double>( "map_xmax", params_.map_xmax, 10.0 );
-  ros_nh.param<double>( "map_ymax", params_.map_ymax, 10.0 );
-
-  ros_nh.param<double>( "robot_radius", params_.robot_radius, 0.12 );
 }
 ```
 ## ROS Subsriber, Publisher 설정
@@ -429,7 +433,7 @@ void MRS::run()
   // initialize tf2
   tf2_buffer_.reset(new tf2_ros::Buffer());
   tf2_listener_.reset(new tf2_ros::TransformListener( *tf2_buffer_ ));
-  tf2_broadcaster_= new tf2_ros::TransformBroadcaster();
+  tf2_broadcaster_= new tf2_ros::TransformBroadcaster(); 
 }
 ```
 
@@ -551,7 +555,7 @@ bool MRS::getOdomPose( const ros::Time& _stamp, geometry_msgs::Pose2D *_odom_pos
   geometry_msgs::TransformStamped odom_msg;
   try
   {
-    odom_msg= tf2_buffer_->lookupTransform( params_.base_frame, params_.odom_frame, _stamp );
+    odom_msg= tf2_buffer_->lookupTransform( params_.odom_frame, params_.base_frame, _stamp );
   }
   catch( tf2::TransformException &ex )
   {
