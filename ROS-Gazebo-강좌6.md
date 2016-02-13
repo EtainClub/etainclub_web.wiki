@@ -240,9 +240,10 @@ public:
   /// determine obstacle state based on the obstacle scan result
   bool determineObsState( const ScanRanges& _ranges );
   /// decide wall following direction
-  int decideWFDirection();
+  /// determine wall following direction based on the obstacle state
+  int determineWFDirection();
   /// do wall following
-  void wallFollowing( const int _wf_dir, const double _target_dist );
+  void doWallFollowing( const int _wf_dir, const double _target_dist );
 
 private:
   //////// ros
