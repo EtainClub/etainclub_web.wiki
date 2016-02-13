@@ -137,6 +137,13 @@ enum
   OBS_FRONT_SECT= 3,
 };
 
+// obstacle state strings
+const char *OBS_STRINGS[]=
+{
+  "OBS_CLEAR", "OBS_L", "OBS_R", "OBS_L_R", "OBS_FL", "OBS_FR", "OBS_F", "OBS_L_FL", "OBS_FR_R",
+  "OBS_L_F", "OBS_F_R", "OBS_ALL", "OBS_STATE_SIZE"
+};
+
 // driving states
 enum
 {
