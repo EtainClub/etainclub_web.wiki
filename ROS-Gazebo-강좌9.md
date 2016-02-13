@@ -2,7 +2,43 @@
 
 ## youtube
 
-## enums 
+## include files
+```
+// boost thread
+#include <boost/thread.hpp>
+// coverage grid map
+#include <nav_msgs/OccupancyGrid.h>
+```
+## structs and enums 
+```
+enum
+{
+  GRID_UNKNOWN= -1,
+  GRID_EMPTY= 0,
+  GRID_OCCUPIED= 100
+};
+
+struct MRSParameters
+{
+  ...
+
+  /// map grid resolution
+  double map_resolution;
+  /// map minimum size in x axis
+  double map_xmin;
+  /// map minimum size in y axis
+  double map_ymin;
+  /// map maximum size in x axis
+  double map_xmax;
+  /// map maximum size in y axis
+  double map_ymax;
+  /// time interval to update the coverage map
+  double map_update_interval;
+
+  /// radius of robot baseline
+  double robot_radius;
+};
+```
 
 ## modify class
 
