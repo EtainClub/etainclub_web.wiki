@@ -116,6 +116,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
     map_updated_time= _scan->header.stamp;
   }
 }	// end of scanCB
+```
 
 ## publish transform
 ```
