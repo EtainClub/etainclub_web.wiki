@@ -270,7 +270,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 } // end of scanCB()
 ```
 ## 노드 실행
-아래와 같이 Gazebo 시뮬레이션 노드를 실행하면 로봇이 스스로 앞으로 이동하며 벽을 만나면 wall following을 하게 된다. 본 강좌에서는 정밀하게 wall following구현 하지 않아서, 로봇이 벽면 모서리에서 wall following을 유지하지 않고, 앞으로 나아가게 된다. wall following 모션이 제대로 동작 안한다면 ```mrs.launch.xml``` 파일에서 P, D 파라미터값 변경과 desired distance 변경등을 해본다.
+아래와 같이 Gazebo 시뮬레이션 노드를 실행하면 로봇이 스스로 앞으로 이동하며 벽을 만나면 wall following을 하게 된다. 본 강좌에서는 정밀하게 wall following구현 하지 않아서, 로봇이 벽면 모서리에서 wall following을 유지하지 않고, 앞으로 나아가게 된다. wall following 모션이 제대로 동작 안한다면 ```mrs.launch.xml``` 파일에서 P, D gain 파라미터값 변경과 desired distance 변경 등을 해본다.
 ```
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
