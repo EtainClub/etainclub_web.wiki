@@ -1,4 +1,4 @@
-# 주행 Coverage 표시하기
+# Coverage Map 생성하기
 로봇이 주행한 면적을 Grid Map으로 표시한다. Coverage 맵은 Floorplan 면적 대비 cover한 영역 계산에 이용 될 수 있다.
 
 ## 설명 동영상
@@ -261,7 +261,15 @@ void MRS::updateCoverageMap( const geometry_msgs::Pose2D& _pose )
 </launch>         
 ```
 
-## run
+## 노드 실행
+아래와 같이 별도의 terminal에 turtlebot_hokuyo.launch와 rviz.launch를 실행한다.
+```
+# terminal 1
+$ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
+# terminal 2
+$ roslaunch mobile_robot_sim rviz.launch
+```
+아래 그림과 같이 RVIZ에서 Map 타입으로 "/coverage_map" topic를 수신한다. 이 때, fixed frame을 ```map```으로 선택해야 한다. 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_1.png)
-
+또한 다음 강좌에서 coverage ratio를 계산하기 위해, Display 메뉴에서 Grid를 off 시킨다(uncheck). 또한, coverage 계산을 위해 불필요한 로봇 Axes도 off 시켜 아래와 같이 floorplan과 coverage 영역(검은색)만 나타나게 한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_2.png)
