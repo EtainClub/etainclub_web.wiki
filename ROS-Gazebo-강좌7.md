@@ -1,8 +1,11 @@
 # 장애물 인식 코드 작성하기
+로봇 주변에 장애물이 있는지 없는지 검색하고, 장애물 상태를 판단하는 부분이다. Laser scan 데이터 갯수가 많기 때문에, 여기서는 간단히 4영역으로 나누고, 각 영역에 장애물이 있는지 없는지 판단하여 장애물 상태를 결정하기로 한다.
 
 ## 설명 동영상
 
-##
+## 로봇 주변 장애물 검색
+로봇이 주행할 때 장애물이 있으면 회피해야 한다. 이 때, 모든 Laser scan 데이터를 검사하지 않고, 로봇 주변 영역을 4가지로 나눠서 검색한다. 4가지 영역은 로봇의 오른쪽, 전방 오른쪽, 전방 왼쪽, 왼쪽 영역이다. 영역을 구분짓는 scan 각도는 launch 파일의 파라미터로 설정하였다. 그리고 각 영역에 대해 장애물이라 판단하는 거리값도 파라미터로 설정하였다. 이 두 파라미터를 잘 조정해야 적절한 장애물 회피 동작이 가능하다.
+아래 코드에서는 각 영역에 장애물이 감지되면, 즉 거리값이 파라미터의 threshold보다 작으면 해당 영역에 비트를 셋한다. 이 때 std:: bitset을 사용한다. 이렇게 하면 비트단위로 관리하기 편한다.
 ```
 /*
  * Scan four obstacle sections for detecting obstacles.
@@ -154,7 +157,9 @@ void MRS::scanObsSections( const ScanRanges& _ranges )
 }
 ```
 
-## determine
+## 로봇 주변 장애물 상태 판단
+장애물 검색 함수(scanObsSections)의 결과를 가지고, 로봇 주변의 장애물 상태를 판단한다.
+아래 코드에서는 장애물이 검색된 횟수를 파라미터의 threshold와 비교하여 장애물 상태를 최종 결정한다. 즉, 파라미터 값에 따라 장애물이 연속적으로 몇 번 검색되어야 장애물로 인식하여 상태를 결정하게 된다. 장애물 상태는 4 영역에 장애물이 존재하는지에 따라 분리하였다. 주의깊게 볼 점은 아래 코드에서 전방 왼쪽이나 전방 오른쪽이 한쪽만 감지되어도 전방에 장애물이 감지된 것으로 처리했다. 왜냐하면 두 전방 영역중 하나라도 장애물이 있다면 로봇은 전방으로 나아갈 수 없기 때문이다.
 ```
 /*
  * Determine obstacle state based on the obstacle scan result.
@@ -252,8 +257,8 @@ bool MRS::determineObsState( const ScanRanges& _ranges )
   return true;
 }
 ```
-
-## scan callback
+## Scan 콜백 수정
+앞서 작성한 Scan 콜백 함수 끝부분에 아래와 같은 코드를 삽입하여 로봇이 장애물을 검색하고 장애물 상태를 판단하게 한다. 추가적으로 장애물 상태를 출력해 본다. 이 때, 장애물 판단 거리밖의 scan 데이터에 대해서는 scan의 maximum range를 대입하였다. 즉 장애물 감지 밖의 거리값은 모두 maximum range 값이 표시된다.
 ```
   // determine obstacle state
   bool detected= determineObsState( ranges );
@@ -262,19 +267,17 @@ bool MRS::determineObsState( const ScanRanges& _ranges )
   ROS_INFO( "obs_dist left: %.2f, fleft: %.2f, fright: %.2f, right: %.2f", obs_dist_[LEFT], obs_dist_[FLEFT], obs_dist_[FRIGHT], obs_dist_[RIGHT] );
 #endif
 ```
-
-## 실행
+## 패키지 노드 실행
+아래와 같이 mobile_robot_sim 패키지의 turtlebot_hokuyo.launch 파일을 실행한다. 그리고 별도의 terminal에서 키보드 조작 노드를 실행하여 로봇을 Gazebo 환경에서 이동시키며 장애물 상태값을 확인한다.
 ```
 # terminal 1
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
 $ roslaunch turtlebot_teleop keyboard_teleop.launch
 ```
-
-## result
+아래 그림은 왼쪽 영역에 장애물이 감지된 상태로써, 왼쪽 거리값은 0.3m이며, 장애물 상태는 왼쪽 영역에만 장애물이 존재하는 OBS_L 가 표시된다.
 ```
 [ INFO] [1455330420.257113111, 992.286000000]: obs_dist left: 0.30, fleft: 3.00, fright: 3.00, right: 3.00
 [ INFO] [1455330420.312715293, 992.324000000]: detected? 1, obstacle state= OBS_L
 ```
-
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_obstacle_detection.png)
