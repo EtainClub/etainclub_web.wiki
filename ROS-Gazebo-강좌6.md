@@ -94,6 +94,8 @@ ROS 의존 패키지들을 인클루드 한다.
 #include <geometry_msgs/Pose2D.h>
 // ground truth pose message
 #include <nav_msgs/Odometry.h>
+// coverage grid map
+#include <nav_msgs/OccupancyGrid.h>
 ```
 
 ## structs and enums
@@ -203,6 +205,20 @@ struct MRSParameters
   double wf_slow_pgain;
   /// wall following control d gain
   double wf_slow_dgain;
+
+  /// map grid resolution
+  double map_resolution;
+  /// map minimum size in x axis
+  double map_xmin;
+  /// map minimum size in y axis
+  double map_ymin;
+  /// map maximum size in x axis
+  double map_xmax;
+  /// map maximum size in y axis
+  double map_ymax;
+
+  /// radius of robot baseline
+  double robot_radius;
 };
 ```
 ## MRS class
@@ -304,6 +320,10 @@ private:
   int driving_state_;
   /// old distance error
   double old_dist_error_;
+
+  /////// coverage
+  /// coverage grid map
+  nav_msgs::OccupancyGrid coverage_map_;
 };	// end of MRS class
 ```
 
