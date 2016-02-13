@@ -25,5 +25,5 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 6. [주행 클래스 생성하기](ROS-Gazebo-강좌6) (완료)
 7. [장애물 인식 코드 작성하기](ROS-Gazebo-강좌7) (완료)
 8. [Wall Following 코드 작성하기](ROS-Gazebo-강좌8) (완료)
-9. [Path Converage 표시하기](ROS-Gazebo-강좌9)
+9. [Converage Map 생성하기](ROS-Gazebo-강좌9)
 10. [waypoint navigation](ROS-Gazebo-강좌10)
