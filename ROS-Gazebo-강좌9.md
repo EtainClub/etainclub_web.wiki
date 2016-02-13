@@ -1,15 +1,18 @@
-# Coverage
+# 주행 Coverage 표시하기
+로봇이 주행한 면적을 Grid Map으로 표시한다. Coverage 맵은 Floorplan 면적 대비 cover한 영역 계산에 이용 될 수 있다.
 
-## youtube
+## 설명 동영상
 
-## include files
+## include files 추가
+mobile_robot_sim 패키지의 src 디렉터리의 mobile_robot_sim.cpp 파일에 boot thread와 grid map 메시지 관련 파일을 추가한다.
 ```
 // boost thread
 #include <boost/thread.hpp>
 // coverage grid map
 #include <nav_msgs/OccupancyGrid.h>
 ```
-## structs and enums 
+## structs and enums 추가
+coverage map관련 enum과 parameters를 추가한다. map frame을 추가하고, map size, resolution 파라미터를 추가한다.
 ```
 enum
 {
@@ -22,6 +25,8 @@ struct MRSParameters
 {
   ...
 
+  /// map frame
+  std::string map_frame;
   /// map grid resolution
   double map_resolution;
   /// map minimum size in x axis
@@ -39,9 +44,8 @@ struct MRSParameters
   double robot_radius;
 };
 ```
-
-## modify class
-
+## MRS 클래스에 멤버 추가
+coverage map 관련 멤버 변수와 함수를 추가한다. map_frame은 현재 SLAM 부분이 구현되어 있지 않기 때문에 odom_frame과 같은 frame으로 설정한다. map frame이 rviz의 fixed frame으로 사용될 것이다.
 ```
 class MRS
 {
@@ -69,7 +73,8 @@ private:
 };
 ```
 
-## init
+## init함수 추가
+coverage 맵관련 파라미터를 초기화 한다. 또한, coverage를 표시하기 위한 robot 반지름 파라미터도 추가한다.
 ```
 void MRS::init( const geometry_msgs::Pose2D& _init_pose )
 {
@@ -85,7 +90,8 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
 }
 ```
 
-## run
+## run함수 수정
+map frame과 odom frame간의 관계를 나타내는 transform을 publish하기 위해 boost thread를 사용한다. 그리고 coverage map을 메시지 형태로 출력하기 위한 publisher도 생성한다.
 ```
 void MRS::run()
 {
@@ -99,7 +105,8 @@ void MRS::run()
 }
 ```
 
-## initScan
+## initScan함수 추가
+입력받은 맵 관련 파라미터값으로 coverage map을 초기화 한다. 여기서 coverage map의 origin 설정에 눈여겨 본다. 로봇이 놓이 방향에 따라 로봇은 맵의 음의 영역으로 갈 수 있기 때문에, 맵의 origin을 (0, 0, 0)으로 하지 않고, 맵의 최소 x, 최소 y로 설정한다. 여기서는 map_xmin= -10m, map_ymin= -10m로 설정하였다. 
 ```
 bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
 {
@@ -123,7 +130,8 @@ bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
 }
 ```
 
-## scan callback
+## scanCB함수 추가
+먼저 함수 초반부에 아래와 같이 map update 관련 변수를 추가한다. 그리고 후반부에 아래와 같이 coverage map을 update하는 부분과 맵 메시지를 publish하는 부분을 추가한다.
 ```
 void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 {
@@ -154,7 +162,8 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 }	// end of scanCB
 ```
 
-## publish transform
+## tf publish 함수 생성
+아래와 같이 odom frame과 동일하게 map frame을 생성하고, map frame과 odom frame의 관계를 publish 한다. 나중에 SLAM 부분이 구현되면, SLAM 결과로 map frame과 odom frame이 달라지게 되며, map frame으로 로봇의 위치를 표시하게 된다.
 ```
 /*
  * Publish transform: odom_frame based on the map frame
@@ -189,7 +198,8 @@ void MRS::publishTransform()
 } // end of publishTransform()
 ```
 
-## update coverage map
+## coverage map update 함수 생성
+아래와 같이 로봇이 지나간 영역을 coverage map에 새기는 부분을 구현한다. 편의상 로봇의 형태를 정사각형으로 단순화 하여 계산하였다.
 ```
 /*
  * Update the coverage map.
