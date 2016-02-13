@@ -1,8 +1,11 @@
-# Wall Following
+# Wall Following 코드 작성하기
+본 강좌에서는 wall following을 흉내내는 정도로 구현한다. wall following의 핵심은 로봇의 측면 거리를 벽과 유지하면서 주행하는 것이다. 이 때, 간단히 측면 거리를 일정 거리로 유지하도록 PD 제어를 하면 된다. P, D gain은 적절히 선택한다. 
+여기서는 장애물 상태에 따라 wall following 방향을 정하는 부분, PD 제어로 wall following 하는 부분, 장애물 상태에 따라 일반 주행에서 wall following 주행 상태 변이에 대해서 다룬다.
 
-## youtube
+## 설명 동영상
 
-## wf direction
+## Wall Following 방향 정하기
+장애물 상태에 따라 wall following 할 방향을 정한다. 예를 들어 로봇 오른쪽에 장애물이 있다면 로봇 오른쪽 면으로 wall following하고, 왼쪽에 장애물이 있다면 왼쪽 면으로 wall following 한다. wall following 방향 정하는 것은 주행전략에 따라 변경될 수 있다. 예를 들어 모든 영역이 막혀있다면 사용자가 적절히 선택해 주어야 한다. 여기서는 단순히 장애물 상태에 따라 방향을 정하는 코드를 구현하였다.
 ```
 /*
  * Determine wall following direction based on the obstacle state.
@@ -38,7 +41,9 @@ int MRS::determineWFDirection()
   return wf_dir;
 }
 ```
-## wall following
+
+## Wall Following 제어하기
+아래 구현된 wall following은 단순히 벽과의 거리가 desired distance가 되도록 PD 제어하는 부분이다. 즉, 센서로부터 획득한 벽면과의 거리값과 desired distance의 차이, 즉 오차를 계산하여 desired distance를 추종하도록 P, D gain을 곱한다. 여기서는 선속도는 일정한 값을 사용하고, 각속도만 오차를 줄이도록 변경시켰다.
 ```
 /*
  * Do wall following.
@@ -106,7 +111,12 @@ void MRS::doWallFollowing( const int _wf_dir, const double _desired_dist )
 }
 ```
 
-## sacn callback
+## Scan 콜백 함수 수정
+이미 작성된 scanCB 함수 끝부분에 아래의 내용을 추가한다. 아래 구현된 부분은 로봇이 일반주행하다가 장애물을 만났을 때, wall following으로 주행을 변경하는 부분에 대한 것이다. 대략적인 주행 변이는 아래와 같다.
+- 일반 주행(drive)중 전방에 장애물 만나면 감속하며 접근(approach) 한다.
+- 일반 주행(drive)중 측면에 장애물 감지되면 wall following 한다.
+- 접근(approach)중에 로봇 전방에 장애물 감지되면 회피(avoid) 한다.
+- wall following 중에 장애물 감지 안되면 일반 주행(drive)로 변경한다.
 ```
 /*
  * scan callback
@@ -259,7 +269,8 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
   }  // end of switch( driving_state_ )
 } // end of scanCB()
 ```
-## run
+## 노드 실행
+아래와 같이 Gazebo 시뮬레이션 노드를 실행하면 로봇이 스스로 앞으로 이동하며 벽을 만나면 wall following을 하게 된다. 본 강좌에서는 정밀하게 wall following구현 하지 않아서, 로봇이 벽면 모서리에서 wall following을 유지하지 않고, 앞으로 나아가게 된다. wall following 모션이 제대로 동작 안한다면 ```mrs.launch.xml``` 파일에서 P, D 파라미터값 변경과 desired distance 변경등을 해본다.
 ```
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
