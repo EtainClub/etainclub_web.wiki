@@ -69,9 +69,6 @@ ROS 의존 패키지들을 인클루드 한다.
 // util functions
 #include "utils.hpp"
 
-// boost thread
-#include <boost/thread.hpp>
-
 //////////// ros related
 // ros
 #include <ros/ros.h>
@@ -97,8 +94,6 @@ ROS 의존 패키지들을 인클루드 한다.
 #include <geometry_msgs/Pose2D.h>
 // ground truth pose message
 #include <nav_msgs/Odometry.h>
-// coverage grid map
-#include <nav_msgs/OccupancyGrid.h>
 ```
 
 ## structs and enums
@@ -164,14 +159,6 @@ enum
   WF_LEFT= -1,
   WF_RIGHT= 1,
 };
-
-// coverage grid state
-enum
-{
-  GRID_UNKNOWN= -1,
-  GRID_EMPTY= 0,
-  GRID_OCCUPIED= 100
-};
 ```
 ## MRS Paramters
 Mobile Robot Sim 패키지에서 사용하는 파라미터는 별도의 struct에 모아서 사용한다. 이렇게 함으로써 코드상에서 어떤 변수가 파라미터로 launch 파일에서 수정가능한지 알 수 있다.
@@ -179,8 +166,6 @@ Mobile Robot Sim 패키지에서 사용하는 파라미터는 별도의 struct�
 // Mobile Robot Simulation Parameters
 struct MRSParameters
 {
-  /// map frame
-  std::string map_frame;
   /// odometry frame
   std::string odom_frame;
   /// base frame: currently base_footprint
@@ -216,22 +201,6 @@ struct MRSParameters
   double wf_slow_pgain;
   /// wall following control d gain
   double wf_slow_dgain;
-
-  /// map grid resolution
-  double map_resolution;
-  /// map minimum size in x axis
-  double map_xmin;
-  /// map minimum size in y axis
-  double map_ymin;
-  /// map maximum size in x axis
-  double map_xmax;
-  /// map maximum size in y axis
-  double map_ymax;
-  /// time interval to update the coverage map
-  double map_update_interval;
-
-  /// radius of robot baseline
-  double robot_radius;
 };
 ```
 ## MRS class
@@ -772,14 +741,7 @@ mobile robot sim 노드 관련 파라미터를 별도의 파일 (mrs.launch.xml)
                 
     <param name="desired_wf_dist" value="0.2"/>  
     <param name="wf_slow_pgain" value="1.0"/>     
-    <param name="wf_slow_dgain" value="0.1"/>         
-    
-    <param name="map_xmin" value="-10.0"/>
-    <param name="map_xmax" value="10.0"/>
-    <param name="map_ymin" value="-10.0"/>
-    <param name="map_ymax" value="10.0"/>
-    <param name="map_resolution" value="0.05"/>
-    <param name="robot_radius" value="0.12"/>           
+    <param name="wf_slow_dgain" value="0.1"/>             
   </node>
 </launch>
 ```
