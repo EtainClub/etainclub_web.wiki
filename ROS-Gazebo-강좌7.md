@@ -290,3 +290,5 @@ $ roslaunch turtlebot_teleop keyboard_teleop.launch
 [ INFO] [1455330420.312715293, 992.324000000]: detected? 1, obstacle state= OBS_L
 ```
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_obstacle_detection.png)
+***
+다음 [강좌](ROS-Gazebo-강좌8)로 이동
