@@ -260,3 +260,8 @@ void MRS::updateCoverageMap( const geometry_msgs::Pose2D& _pose )
   </node>
 </launch>         
 ```
+
+## run
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_1.png)
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_2.png)
