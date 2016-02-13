@@ -11,7 +11,7 @@ mobile_robot_sim 패키지의 src 디렉터리의 mobile_robot_sim.cpp 파일에
 // coverage grid map
 #include <nav_msgs/OccupancyGrid.h>
 ```
-## struct and enum 추가
+## struct, enum 추가
 coverage map관련 enum과 parameters를 추가한다. map frame을 추가하고, map size, resolution 파라미터를 추가한다.
 ```
 enum
