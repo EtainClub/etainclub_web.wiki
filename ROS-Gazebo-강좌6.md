@@ -230,8 +230,8 @@ public:
   void publishVelocity( const double _v, const double _w );
   /// scan obstacle sections
   void scanObsSections( const ScanRanges &_ranges );
-  /// detect obstacles
-  bool detectObstacles( const ScanRanges &_ranges );
+  /// determine obstacle state based on the obstacle scan result
+  bool determineObsState( const ScanRanges& _ranges );
   /// decide wall following direction
   int decideWFDirection();
   /// do wall following
