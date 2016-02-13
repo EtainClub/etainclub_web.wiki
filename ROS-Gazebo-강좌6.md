@@ -758,7 +758,7 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
 $ roslaunch mobile_robot_sim rviz.launch
 ```
-RVIZ에서 ground_truth_pose2 topic을 추가하고, Axes 타입으로 설정한다. 또 tf에서 base_footprint를 Axex형태로 설정하여 odometry pose를 표시한다. 로봇을 ```$ roslaunch turtlebot_teleop keyboard.launch```와 같은 키보드 조작 패키지를 실행하여 로봇을 고의적으로 벽으로 부딪치게 해서 슬립을 발생시키면 아래 그림처럼 ground truth pose와 odom pose가 차이가 나게 된다. 여기서 두꺼운 Axes가 ground truth pose이고 얇은 것이 odom pose이다.  
+RVIZ에서 ground_truth_pose2 topic을 추가하고, Axes 타입으로 설정한다. 또 tf에서 base_footprint를 Axex형태로 설정하여 odometry pose를 표시한다. 로봇을 ```$ roslaunch turtlebot_teleop keyboard_teleop.launch```와 같은 키보드 조작 패키지를 실행하여 로봇을 고의적으로 벽으로 부딪치게 해서 슬립을 발생시키면 아래 그림처럼 ground truth pose와 odom pose가 차이가 나게 된다. 여기서 두꺼운 Axes가 ground truth pose이고 얇은 것이 odom pose이다.  
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/ground_truth_and_odom.png)
 ***
 다음 [강좌](ROS-Gazebo-강좌7)로 이동
