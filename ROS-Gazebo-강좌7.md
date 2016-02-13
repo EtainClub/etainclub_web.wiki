@@ -276,3 +276,5 @@ $ roslaunch turtlebot_teleop keyboard_teleop.launch
 [ INFO] [1455330420.257113111, 992.286000000]: obs_dist left: 0.30, fleft: 3.00, fright: 3.00, right: 3.00
 [ INFO] [1455330420.312715293, 992.324000000]: detected? 1, obstacle state= OBS_L
 ```
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_obstacle_detection.png)
