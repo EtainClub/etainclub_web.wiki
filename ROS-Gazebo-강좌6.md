@@ -396,6 +396,13 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
   ros_nh.param<double>( "desired_wf_dist", params_.desired_wf_dist, 0.2 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
   ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
+
+  ros_nh.param<double>( "map_xmin", params_.map_xmin, -10.0 );
+  ros_nh.param<double>( "map_ymin", params_.map_ymin, -10.0 );
+  ros_nh.param<double>( "map_xmax", params_.map_xmax, 10.0 );
+  ros_nh.param<double>( "map_ymax", params_.map_ymax, 10.0 );
+
+  ros_nh.param<double>( "robot_radius", params_.robot_radius, 0.12 );
 }
 ```
 ## ROS Subsriber, Publisher 설정
