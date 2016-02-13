@@ -269,7 +269,10 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
 $ roslaunch mobile_robot_sim rviz.launch
 ```
-아래 그림과 같이 RVIZ에서 Map 타입으로 "/coverage_map" topic를 수신한다. 이 때, fixed frame을 ```map```으로 선택해야 한다. 
+Gazebo와 RVIZ가 실행되면 아래와 같은 화면이 나타난다. 단, 아래와 같이 coverage map 수신 topic 및 배경 설정을 해줘야 한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_1.png)
+
+아래 그림과 같이 RVIZ에서 Map 타입으로 "/coverage_map" topic를 수신한다. 이 때, fixed frame을 ```map```으로 선택해야 한다. 
 또한 다음 강좌에서 coverage ratio를 계산하기 위해, Display 메뉴에서 Grid를 off 시킨다(uncheck). 또한, coverage 계산을 위해 불필요한 로봇 Axes도 off 시켜 아래와 같이 floorplan과 coverage 영역(검은색)만 나타나게 한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gazebo_coverage_2.png)
+참고로, 위와 같이 RVIZ 환경을 만들어 놓고 RVIZ 메뉴의 File -> Save Config As 를 선택하여 config를 저장해 놓고 쓰면 유용하다.
