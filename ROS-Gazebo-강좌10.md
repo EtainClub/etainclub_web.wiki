@@ -212,6 +212,7 @@ void CoverageProc::calculateCoverage()
 ```
 
 ## main
+```
 /*
  * main function
  */
