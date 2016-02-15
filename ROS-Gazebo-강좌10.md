@@ -3,6 +3,7 @@
 참고로, 강좌9에서 캡쳐한 이미지를 mobile_robot_sim/output/coverage/input.png에 넣는다. 이 경로 및 이름은 파라미터로 launch파일에서 변경가능하다.
 
 ## 설명 동영상
+[![](https://img.youtube.com/vi/ftbhp_c7v2w/0.jpg)](https://www.youtube.com/watch?v=ftbhp_c7v2w)
 
 ## include files
 소스 파일은 mobile_robot_sim/src/coverage_proc.cpp로 정하였다. 소스 파일의 제일 첫 부분은 관련 헤더 파일을 인클루드 하는 것이다. 먼저 ROS 패키지 경로를 얻기 위한 <ros/package.h> 인클루드 한다. 그다음 OpenCV의 이미지 처리를 위한 헤더 파일을 인클루드 한다.
