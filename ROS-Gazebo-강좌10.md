@@ -281,6 +281,18 @@ input 이미지 파일 이름과 장애물 영역 RGB thresholds를 파라미터
 
 ## CMakeLists.txt 추가 및 빌드
 새로운 소스 파일이 추가되어 새로운 노드 파일을 생성하므로, CMakeLists.txt 파일을 아래와 같이 추가한다.
+```
+# find opencv for cmake
+find_package( OpenCV REQUIRED )
+
+## coverage proc node
+add_executable( coverage_proc_node src/coverage_proc.cpp )
+
+## Specify libraries to link a library or executable target against
+target_link_libraries( coverage_proc_node
+  ${catkin_LIBRARIES}
+  ${OpenCV_LIBRARIES}
+```
 
 ## 노드 실행
 새로운 
