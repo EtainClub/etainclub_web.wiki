@@ -118,6 +118,7 @@ void CoverageProc::run()
 
 ## Coverage Ratio 계산 함수
 Coverage Ration 계산 방법은 다음과 같다.
+
 1. input 이미지를 color로 연다.
 2. input 이미지에서 장애물 영역을 찾는다. 이 때, OpenCV의 inRange 함수를 사용한다.
 3. 장애물 영역만 나타난 이미지에서 pixel count하여 장애물 영역을 계산한다.
