@@ -280,7 +280,7 @@ input 이미지 파일 이름과 장애물 영역 RGB thresholds를 파라미터
 ```
 
 ## CMakeLists.txt 추가 및 빌드
-새로운 소스 파일이 추가되어 새로운 노드 파일을 생성하므로, CMakeLists.txt 파일을 아래와 같이 추가한다.
+새로운 소스 파일이 추가되어 새로운 노드 파일을 생성하므로, CMakeLists.txt 파일에 아래와 같이 추가한다.
 ```
 # find opencv for cmake
 find_package( OpenCV REQUIRED )
@@ -293,13 +293,18 @@ target_link_libraries( coverage_proc_node
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
 ```
+이렇게 수정후에 아래와 같이 catkin_make 한다.
+```
+$ cd ~/catkin_ws
+$ catkin_make
+```
 
 ## 노드 실행
-새로운 
+아래와 같이 launch 파일을 이용하여 coverage 계산 노드를 실행한다.
 ```
 $ roslaunch mobile_robot_sim coverage_proc.launch
 ```
-
+위와 같이 실행하면 터미널에 아래와 같이 장애물 영역, 전체 면적, covered 면적등이 표시되고, 아래와 같은 이미지가 표시된다. 이미지는 왼쪽 위부터 시계방향으로 각각 input 이미지, 장애물 이미지, contour 이미지, coverage 이미지를 나타낸다. 장애물 이미지를 보면, 내부가 비어있는 장애물이 있어서, 정확한 장애물 영역 계산은 계산되지 않았다.
 ```
 [ INFO] [1455443854.597659375]: obstacle area: 45831
 [ INFO] [1455443854.676854431]: max area: 211152.00
