@@ -5,7 +5,7 @@
 ## 설명 동영상
 
 ## include files
-소스 파일은 mobile_robot_sim/src/coverage_proc.cpp로 정하였다. 소스 파일의 제일 첫 부분은 관련 헤더 파일을 인클루드 하는 것이다. 먼저 ROS
+소스 파일은 mobile_robot_sim/src/coverage_proc.cpp로 정하였다. 소스 파일의 제일 첫 부분은 관련 헤더 파일을 인클루드 하는 것이다. 먼저 ROS 패키지 경로를 얻기 위한 <ros/package.h> 인클루드 한다. 그다음 OpenCV의 이미지 처리를 위한 헤더 파일을 인클루드 한다.
 ```
 //////////// ros related
 // ros
@@ -19,23 +19,24 @@
 ```
 
 ## struct
+여기서도 파라미터를 별도의 struct를 만들어서 다른 변수와 구별한다. 파라미터로는 input 이미지 이름과 장애물 영역을 계산하기 위한 RGB color threshold 값들이 있다.
 ```
 // parameter struct
 struct CoverageParam
 {
-  //
+  // input image filename
   std::string input_filename;
-  //
+  // low and high blue values for obstacle areas
   int obs_lb, obs_hb;
-  //
+  // low and high green values for obstacle areas
   int obs_lg, obs_hg;
-  //
+  // low and high red values for obstacle areas
   int obs_lr, obs_hr;
-
 };
 ```
 
-## class
+## class 선언
+클래스 이름은 CoverageProc으로 한다. ROS의 역할은 파라미터를 읽는 정도이지만, 제대로 동작하기 위해서는 반드시 ```ros::NodeHandle``` 멤버를 선언하고, 초기화 해야 한다. NodeHandle을 선언하지 않으면 프로그램이 제대로 동작하지 않는다.
 ```
 /*
  * Coverage Calculation Process  class
@@ -64,7 +65,8 @@ private:
 };
 ```
 
-## init()
+## init 함수
+파라미터를 읽어서 구조체 변수를 초기화 한다. 주요 파라미터 변수는 장애물 영역을 계산하는데 필요한 RGB low, high threshold 값이다. 이것은 input 이미지에서 장애물 pixels의 color값을 분석하여 얻는다. 이 때, 우분투에서는 [gpick](https://apps.ubuntu.com/cat/applications/precise/gpick/)과 같은 툴을 사용할 수 있다.
 ```
 /*
  * Initialize parameters
@@ -102,7 +104,8 @@ void CoverageProc::init()
 }
 ```
 
-## run
+## run 함수
+여기서는 단순히 coverage ratio를 계산하는 함수를 호출한다.
 ```
 /*
  * Run coverage calculation.
@@ -112,7 +115,16 @@ void CoverageProc::run()
   calculateCoverage();
 }
 ```
-## calculate coverage
+
+## Coverage Ratio 계산 함수
+Coverage Ration 계산 방법은 다음과 같다.
+1. input 이미지를 color로 연다.
+2. input 이미지에서 장애물 영역을 찾는다. 이 때, OpenCV의 inRange 함수를 사용한다.
+3. 장애물 영역만 나타난 이미지에서 pixel count하여 장애물 영역을 계산한다.
+4. 장애물 영역 이미지에서 contours 찾기를 하여 가장 큰 면적을 갖는 contour를 선택하고, 그 면적을 전체 면적으로 한다.
+5. input 이미지에서 coverage areas를 inRange 함수로 찾는다. coverage areas의 경우는 검은색으로 고정되어 있으므로 별도의 파라미터를 설정하지 않았다.
+6. coverage areas의 pixel count 하여 covered 영역을 계산한다.
+7. 전체 면적에서 장애물 뺀 면적 대비 covered 영역의 비율을 계산한다. 참고로, 내부가 비어있는 장애물이 있다면 장애물 영역 계산에 오차가 발생한다.
 ```
 /*
  * Calculate the coverage ratio.
@@ -214,7 +226,8 @@ void CoverageProc::calculateCoverage()
 }
 ```
 
-## main
+## main 함수
+위에서 선언한 클래스의 객체를 만들고, init함수 호출 후, run함수를 호출한다.
 ```
 /*
  * main function
@@ -247,8 +260,8 @@ int main( int argc, char **argv )
 }
 ```
 
-## launch file
-launch/coverage_proc.launch
+## launch file 생성
+input 이미지 파일 이름과 장애물 영역 RGB thresholds를 파라미터로 정의하여 사용한다. 파일 이름은 ```launch/coverage_proc.launch```
 ```
 <!-- 
   Coverage ratio calculation
@@ -256,7 +269,7 @@ launch/coverage_proc.launch
 <launch>
   <node pkg="mobile_robot_sim" type="coverage_proc_node" name="coverage_proc_node" output="screen" >
     <param name="input_image" value="output/coverage/input.png" />
-    <param name="obs_lb" value="30" />  <!-- RGB value is (227,227,227). -->
+    <param name="obs_lb" value="30" />  
     <param name="obs_hb" value="100" />
     <param name="obs_lg" value="200" />
     <param name="obs_hg" value="255" />
@@ -266,7 +279,14 @@ launch/coverage_proc.launch
 </launch>
 ```
 
-## Run
+## CMakeLists.txt 추가 및 빌드
+새로운 소스 파일이 추가되어 새로운 노드 파일을 생성하므로, CMakeLists.txt 파일을 아래와 같이 추가한다.
+
+## 노드 실행
+새로운 
+```
+$ roslaunch mobile_robot_sim coverage_proc.launch
+```
 
 ```
 [ INFO] [1455443854.597659375]: obstacle area: 45831
