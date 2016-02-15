@@ -1,9 +1,11 @@
 # Coverage 비율 계산하기
-강좌9에서 생성한 Coverage map을 이용하여 로봇이 cover한 영역의 비율을 계산한다. 
+강좌9에서 생성한 Coverage map을 이용하여 로봇이 cover한 영역의 비율을 계산한다. Floorplan의 영역을 알 수 없기 때문에, 영상처리 방식으로 Coverage 비율을 계산한다. 따라서, 실시간으로 비율을 계산하지 않고, coverage 후에 floorplan과 coverage map을 포함하는 이미지를 캡쳐하여 별도의 ROS 노드를 만들어서 계산하는 방식을 택한다. 영상처리를 위해 OpenCV를 사용한다. 노드의 주요 부분은 영상처리 부분으로써, ROS가 필요하진 않지만 파라미터 사용 등의 편의를 위해 ROS의 노드 형태로 코딩한다.
+참고로, 강좌9에서 캡쳐한 이미지를 mobile_robot_sim/output/coverage/input.png에 넣는다. 이 경로 및 이름은 파라미터로 launch파일에서 변경가능하다.
 
-## youtube
+## 설명 동영상
 
 ## include files
+소스 파일은 mobile_robot_sim/src/coverage_proc.cpp로 정하였다. 소스 파일의 제일 첫 부분은 관련 헤더 파일을 인클루드 하는 것이다. 먼저 ROS
 ```
 //////////// ros related
 // ros
