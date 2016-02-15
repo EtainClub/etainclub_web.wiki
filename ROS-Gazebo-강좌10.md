@@ -1,4 +1,5 @@
-# explanation
+# Coverage 비율 계산하기
+강좌9에서 생성한 Coverage map을 이용하여 로봇이 cover한 영역의 비율을 계산한다. 
 
 ## youtube
 
