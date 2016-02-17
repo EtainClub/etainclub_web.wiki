@@ -109,6 +109,20 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 </launch>
 ```
 
+## mrs.launch.xml
+<launch>  
+  <arg name="waypoint_nav" default="false" />
+  <arg name="scan_topic" default="/scan" />
+  ...
+  <!-- mobile robot sim node -->  
+  <node pkg="mobile_robot_sim" type="mobile_robot_sim_node" name="mobile_robot_sim_node" output="screen" args="-init_x $(arg init_x) -init_y $(arg init_y) -init_theta $(arg init_theta)">
+    <remap from="scan" to="$(arg scan_topic)"/> 
+
+    ...
+
+  </node>
+</launch>
+
 ## waypoint_nav.cpp
 
 ```
