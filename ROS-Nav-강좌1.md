@@ -402,3 +402,5 @@ waypoints:
       y  : 1.0
       th : 0.0   
 ```
+
+## turtlebot_navigation/param/costmap_common_params.yaml
