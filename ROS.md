@@ -27,4 +27,6 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 8. [Wall Following 코드 작성하기](ROS-Gazebo-강좌8) (완료)
 9. [Coverage Map 생성하기](ROS-Gazebo-강좌9) (완료)
 10. [Coverage Ratio 계산하기](ROS-Gazebo-강좌10) (완료)
-11. [waypoint navigation](ROS-Gazebo-강좌11)
+
+### 강좌 2. Navigation, Localization, and Mapping
+1. [waypoint navigation](ROS-Nav-강좌1)
