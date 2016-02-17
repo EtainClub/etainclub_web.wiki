@@ -3,6 +3,9 @@
 [이타인클럽](http://etain.club)에 방문하시면 이타인클럽에 대한 자세한 내용을 보실 수 있습니다.
 이타인클럽의 공개자료는 옆의 메뉴에서 접근하실 수 있습니다.
 
+## 새소식
+심열을 기울인 [ROS Gazebo Simulation 강좌](https://github.com/EtainClub/etainclub/wiki/ROS)가 완료되었습니다.
+
 ## 공개 도움 요청하는 방법
 공개 도움 요청은 상단 메뉴중 [Issues](https://github.com/EtainClub/etainclub/issues)를 누르고 내용을 작성하시면 됩니다.
 보다 자세한 사용법은 [튜토리얼 동영상](https://youtu.be/6Oeq_mIWY5A)을 참고해 주세요.
