@@ -1,17 +1,22 @@
 # Waypoint Navigation
+강좌1에서는 wall following 주행에 대한 내용을 다뤘는데, 이번에는 waypoints, 즉 목표점들로 순차적으로 주행하게 하는 방법에 대해서 알아본다. 여기서는 강좌1의 코드 기반으로 하되 ```#if __WAYPOINT_NAV__ #endif``` 구문을 이용하여 waypoint navigation을 위한 실행코드와 비실행 코드로 구분하였다. 또한, 강좌1의 코드는 coverage 관련기능을 사용하고, waypoint navigation을 위해서 별도의 ROS node를 생성한다. 또한, 장애물 회피 및 위치 인식을 위해 다음과 같은 ROS 패키지를 사용한다.
+- gmapping: 위치 인식
+- move_base: 경로 계획, 장애물 회피, 로봇 주행 제어 등 
 
-## explanation
+## 설명 동영상
 
-## CMakeLists.txt
+## CMakeLists.txt 추가
+waypoints를 yaml 파일에 저장하고 사용할 것이기 때문에 아래와 같이 yaml-cpp를 추가한다.
 ```
 find_package(PkgConfig)
 pkg_search_module(yaml-cpp REQUIRED yaml-cpp)
 ```
+그 다음 코드상에서 __WAYPOINT_NAV__로 실행코드와 주석코드 설정을 위해 아래와 같이 추가한다.
 ```
 ## set waypoint navigation
 ADD_DEFINITIONS( -D__WAYPOINT_NAV__=1 )
 ```
-
+waypoint navigation을 위한 ROS node를 추가한다. 노드 이름은 waypoint_nav_node 이다. linking 라이브러리에 yaml-cpp가 사용되고 있다.
 ```
 ## waypoint nav node
 add_executable( waypoint_nav_node src/waypoint_nav.cpp )
@@ -23,15 +28,14 @@ target_link_libraries( waypoint_nav_node
 )
 ```
 
-## mobile_robot_sim.cpp
-
+## mobile_robot_sim.cpp 수정
+강좌1에서 구현된 소스 코드를 아래와 같이 수정, 추가한다. 강좌1의 코드에서는 로봇이 wall following 주행하므로 관련 코드를 주석처리한다.
 ```
 void MRS::run()
 {
   int queue_size= 1000; //50;
 
   // subscribe the scan message. use remap tag for the scan topic name
-//  scan_sub_= ros_nh_.subscribe( "hokuyo_scan", queue_size, &MRS::scanCB, this );
   scan_sub_= ros_nh_.subscribe( "scan", queue_size, &MRS::scanCB, this );
 
   ...
@@ -74,7 +78,9 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 }
 ```
 
-## turtlebot_hokuyo.launch
+## turtlebot_hokuyo.launch 추가
+강좌1에서 사용된 launch 파일을 기반으로 새롭게 ```waypoint_nav``` argument를 생성하여 실행부분과 비실행 부분을 구분한다.
+gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 argument를 추가하고 각 패키지에 argument로 전달한다. gmapping, move_base 패키지는 /opt/ros 밑에 있는 패키지및 파일을 그대로 사용한다. 이것은 두 패키지는 사용자가 수정할 것이 별로 없기 때문이다. 그러나 move_base의 장애물 인식 및 경로 계획과 관련하여 몇 가지 파라미터는 변경해야 한다.
 ```
 <launch>
   <!-- waypoint navigation option -->
@@ -109,7 +115,9 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 </launch>
 ```
 
-## mrs.launch.xml
+## mrs.launch.xml 수정
+강좌1에서 사용된 launch 파일을 아래와 같이 수정한다. 여기서는 scan topic 이름을 mobile_robot_sim에서 요구하는 이름으로 remapping 하는 부분이 추가가 되었다. 또한 필요에 따라 waypoint_nav 인자값에 따라 실행 부분과 비실행 부분으로 나뉘게 할 수 있다.
+```
 <launch>  
   <arg name="waypoint_nav" default="false" />
   <arg name="scan_topic" default="/scan" />
@@ -122,11 +130,12 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 
   </node>
 </launch>
-
-## waypoint_nav.cpp
-
 ```
 
+## waypoint_nav.cpp 구현
+waypoint navigation을 위한 소스 파일을 아래와 같이 구현한다. 구현은 ROS의 [sending simple goals](http://wiki.ros.org/navigation/Tutorials/SendingSimpleGoals) 부분을 참고하여 구현되었다. waypoints가 적힌 yaml파일을 읽어서 목표점 하나씩 move_base 패키지에 전달하여 해당 목표점까지 로봇이 이동하게 된다.
+```
+# waypoint_nav.cpp
 //////////// ros related
 // ros
 #include <ros/ros.h>
@@ -372,7 +381,8 @@ int main( int argc, char **argv )
 }
 ```
 
-## waypoint_nav.launch
+## waypoint_nav.launch.xml 생성
+아래와 같이 waypoint_nav 노드 실행을 위한 launch파일을 xml 확장자로 하여 만든다. 여기서 xml 확장자로 한 것은 아래 launch 파일이 직접 호출되는 것이 아니라 다른 launch파일에서 include하여 사용되기 때문에 mobile_robot_sim 패키지의 includes 폴더 및에 넣고 사용한다. 
 ```
 <!-- waypoints navigation -->
 <launch>
@@ -385,7 +395,9 @@ int main( int argc, char **argv )
   </node>
 </launch>
 ```
-## waypoints.yaml
+
+## waypoints.yaml 생성
+아래와 같이 로봇이 방문해야 할 지점과 자세를 하나의 point로 하여 기입한다. 이 때, 시작 위치는 로봇이 놓여 있는 pose가 (0, 0, 0)이다. 아래 예에서는 로봇이 (0,0,0) -> (2.0, 0.0, 0.0 ) -> (2.0, 1.0, 90) -> (3.0, 1.0, 0.0) 으로 이동하도록 설정하였다.
 ```
 # note that the initial pose is (0, 0, 0)
 waypoints:
@@ -403,4 +415,5 @@ waypoints:
       th : 0.0   
 ```
 
-## turtlebot_navigation/param/costmap_common_params.yaml
+## costmap_common_params.yaml
+/opt/ros/indigo/share/turtlebot_navigation/param 폴더 밑에 있는 costmap 파라미터를 필요하다면 변경한다.
