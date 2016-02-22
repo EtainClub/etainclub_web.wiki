@@ -431,9 +431,12 @@ waypoints:
 ## costmap_common_params.yaml
 /opt/ros/indigo/share/turtlebot_navigation/param 폴더 밑에 있는 costmap 파라미터를 필요하다면 변경한다.
 
+- obstacle_range: 0.2 #2.5
+- min_obstacle_height: -0.3 #0.25
+- max_obstacle_height: 0.8 #0.35
+
 ## 노드 실행
 먼저 ```catkin_make```를 하여 소스를 빌드후 아래와 같이 노드를 실행한다.
 ```
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 ```
-
