@@ -341,7 +341,6 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
   // get parameters. set default values unless the values exist
   ros::NodeHandle ros_nh("~");
 
-  ros_nh.param<std::string>( "map_frame", params_.map_frame, "map" );
   ros_nh.param<std::string>( "odom_frame", params_.odom_frame, "odom" );
   ros_nh.param<std::string>( "base_frame", params_.base_frame, "base_link" );
   ros_nh.param<std::string>( "scan_frame", params_.scan_frame, "hokuyo_frame" );
@@ -716,7 +715,6 @@ mobile robot sim 노드 관련 파라미터를 별도의 파일 (mrs.launch.xml)
     <remap from="scan" to="/hokuyo_scan"/>
     <remap from="gt_pose" to="/base_link_ground_truth"/>
     <remap from="cmd_vel" to="/cmd_vel_mux/input/teleop"/>
-    <param name="map_frame" value="map"/>
     <param name="odom_frame" value="odom"/>
     <param name="base_frame" value="base_footprint"/>
     <param name="max_range" value="3.0"/>
