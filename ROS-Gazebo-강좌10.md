@@ -65,6 +65,23 @@ private:
   std::string input_filename_;
 };
 ```
+## 생성자, 소멸자
+별다른 역할은 없다.
+```
+/*
+ * Constructor
+ */
+CoverageProc::CoverageProc()
+{
+}
+
+/*
+ * Destructor
+ */
+CoverageProc::~CoverageProc()
+{
+}
+```
 
 ## init() 함수 생성
 파라미터를 읽어서 구조체 변수를 초기화 한다. 주요 파라미터 변수는 장애물 영역을 계산하는데 필요한 RGB low, high threshold 값이다. 이것은 input 이미지에서 장애물 pixels의 color값을 분석하여 얻는다. 이 때, 우분투에서는 [gpick](https://apps.ubuntu.com/cat/applications/precise/gpick/)과 같은 툴을 사용할 수 있다.
