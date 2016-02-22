@@ -390,7 +390,7 @@ void MRS::run()
   int queue_size= 50;
 
   // subscribe the scan message
-  scan_sub_= ros_nh_.subscribe( "hokuyo_scan", queue_size, &MRS::scanCB, this );
+  scan_sub_= ros_nh_.subscribe( "scan", queue_size, &MRS::scanCB, this );
 
   // subscribe the ground truth pose message
   gt_pose_sub_= ros_nh_.subscribe( "ground_truth_pose", queue_size, &MRS::groundTruthCB, this );
@@ -654,6 +654,9 @@ int main( int argc, char **argv )
 -->
 <launch>
 
+  <!-- scan topic name -->
+  <arg name="scan_topic" default="/hokuyo_scan" />
+
   <!-- gazebo initial pose -->
   <arg name="init_x" default="-2.0" />  <!-- -2.0 -->
   <arg name="init_y" default="-2.7" />  <!-- -2.7 -->
@@ -690,6 +693,7 @@ int main( int argc, char **argv )
   
   <!-- include mobile robot sim launch file -->   
   <include file="$(find mobile_robot_sim)/launch/includes/mrs.launch.xml"> 
+    <arg name="scan_topic" value="$(arg scan_topic)" />
     <arg name="init_x"     value="$(arg init_x)"/>
     <arg name="init_y"     value="$(arg init_y)"/>
     <arg name="init_theta" value="$(arg init_theta)"/> 
