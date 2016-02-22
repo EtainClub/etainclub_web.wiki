@@ -6,7 +6,7 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 [![](https://img.youtube.com/vi/zLboOUumknQ/0.jpg)](https://www.youtube.com/watch?v=zLboOUumknQ)
 
 ## Floorplan 이미지
-강좌2에서 Gazebo 3D 모델 생성할 때, 2D 평면을 캡쳐한 이미지를 사용한다.
+RVIZ에 2D 평면도(floorplan)를 표시하기 위해, 강좌2에서 Gazebo 3D 모델 생성할 때 2D 평면을 캡쳐한 이미지를 사용한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
 
 이 이미지의 가로x세로 픽셀수는 314x249 이다. 
