@@ -66,7 +66,7 @@ private:
 };
 ```
 
-## init 함수
+## init() 함수 생성
 파라미터를 읽어서 구조체 변수를 초기화 한다. 주요 파라미터 변수는 장애물 영역을 계산하는데 필요한 RGB low, high threshold 값이다. 이것은 input 이미지에서 장애물 pixels의 color값을 분석하여 얻는다. 이 때, 우분투에서는 [gpick](https://apps.ubuntu.com/cat/applications/precise/gpick/)과 같은 툴을 사용할 수 있다.
 ```
 /*
@@ -105,7 +105,7 @@ void CoverageProc::init()
 }
 ```
 
-## run 함수
+## run() 함수 생성
 여기서는 단순히 coverage ratio를 계산하는 함수를 호출한다.
 ```
 /*
@@ -117,7 +117,7 @@ void CoverageProc::run()
 }
 ```
 
-## Coverage Ratio 계산 함수
+## Coverage Ratio 계산 함수 생성
 Coverage Ration 계산 방법은 다음과 같다.
 
 1. input 이미지를 color로 연다.
