@@ -706,13 +706,15 @@ mobile robot sim 노드 관련 파라미터를 별도의 파일 (mrs.launch.xml)
   mobile robot simulation node and parameters
 -->
 <launch>  
+  <arg name="scan_topic" default="/scan" />
+
   <arg name="init_x"     default= "0.0" />
   <arg name="init_y"     default= "0.0" />
   <arg name="init_theta" default= "0.0" />
   
   <!-- mobile robot sim node -->  
   <node pkg="mobile_robot_sim" type="mobile_robot_sim_node" name="mobile_robot_sim_node" output="screen" args="-init_x $(arg init_x) -init_y $(arg init_y) -init_theta $(arg init_theta)">
-    <remap from="scan" to="/hokuyo_scan"/>
+    <remap from="scan" to="$(arg scan_topic)"/> 
     <remap from="gt_pose" to="/base_link_ground_truth"/>
     <remap from="cmd_vel" to="/cmd_vel_mux/input/teleop"/>
     <param name="odom_frame" value="odom"/>
