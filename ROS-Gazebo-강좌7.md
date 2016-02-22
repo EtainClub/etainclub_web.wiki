@@ -258,7 +258,7 @@ bool MRS::determineObsState( const ScanRanges& _ranges )
   return true;
 }
 ```
-## Scan 콜백 수정
+## ScanCB() 함수 수정
 앞서 작성한 Scan 콜백 함수 끝부분에 아래와 같은 코드를 삽입하여 로봇이 장애물을 검색하고 장애물 상태를 판단하게 한다. 추가적으로 장애물 상태를 출력해 본다. 이 때, 장애물 판단 거리밖의 scan 데이터에 대해서는 scan의 maximum range를 대입하였다. 즉 장애물 감지 밖의 거리값은 모두 maximum range 값이 표시된다.
 ```
 /*
