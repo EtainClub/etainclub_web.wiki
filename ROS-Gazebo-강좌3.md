@@ -15,7 +15,7 @@ $ sudo apt-get install ros-indigo-turtlebot-*
 ```
 $ roscd mobile_robot_sim
 $ mkdir urdf
-$ roscd turtlebot_description
+$ roscd turtlebot_description/urdf
 $ cp *.xacro ~/catkin_ws/src/mobile_robot_sim/urdf
 ```
 ```turtlebot_library.urdf.xacro```파일을 보면 turtlebot을 구성하는 urdf 파일들이 나타나는데, 강좌에서 사용되는 로봇에 구성은 다음과 같다.
