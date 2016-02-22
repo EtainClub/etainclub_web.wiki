@@ -73,7 +73,7 @@ private:
 };
 ```
 
-## init함수 추가
+## init() 함수 수정
 coverage 맵관련 파라미터를 초기화 한다. 또한, coverage를 표시하기 위한 robot 반지름 파라미터도 추가한다.
 ```
 void MRS::init( const geometry_msgs::Pose2D& _init_pose )
@@ -90,7 +90,7 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
 }
 ```
 
-## run함수 수정
+## run() 함수 수정
 map frame과 odom frame간의 관계를 나타내는 transform을 publish하기 위해 boost thread를 사용한다. 그리고 coverage map을 메시지 형태로 출력하기 위한 publisher도 생성한다.
 ```
 void MRS::run()
@@ -105,7 +105,7 @@ void MRS::run()
 }
 ```
 
-## initScan함수 추가
+## initScan() 함수 수정
 입력받은 맵 관련 파라미터값으로 coverage map을 초기화 한다. 여기서 coverage map의 origin 설정에 눈여겨 본다. 로봇이 놓이 방향에 따라 로봇은 맵의 음의 영역으로 갈 수 있기 때문에, 맵의 origin을 (0, 0, 0)으로 하지 않고, 맵의 최소 x, 최소 y로 설정한다. 여기서는 map_xmin= -10m, map_ymin= -10m로 설정하였다. 
 ```
 bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
@@ -130,7 +130,7 @@ bool MRS::initScan( const sensor_msgs::LaserScanConstPtr& _scan )
 }
 ```
 
-## scanCB함수 추가
+## scanCB() 함수 수정
 먼저 함수 초반부에 아래와 같이 map update 관련 변수를 추가한다. 그리고 후반부에 아래와 같이 coverage map을 update하는 부분과 맵 메시지를 publish하는 부분을 추가한다.
 ```
 void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
@@ -262,6 +262,7 @@ void MRS::updateCoverageMap( const geometry_msgs::Pose2D& _pose )
 ```
 
 ## 노드 실행
+노드를 실행하기전에 ```catkin_make```하여 소스를 빌드한다.
 아래와 같이 별도의 terminal에 turtlebot_hokuyo.launch와 rviz.launch를 실행한다.
 ```
 # terminal 1
