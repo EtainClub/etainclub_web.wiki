@@ -131,11 +131,11 @@ gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 ar
   </node>
 </launch>
 ```
-
+***
 ## waypoint_nav.cpp 구현
 waypoint navigation을 위한 소스 파일을 아래와 같이 구현한다. 구현은 ROS의 [sending simple goals](http://wiki.ros.org/navigation/Tutorials/SendingSimpleGoals) 부분을 참고하여 구현되었다. waypoints가 적힌 yaml파일을 읽어서 목표점 하나씩 move_base 패키지에 전달하여 해당 목표점까지 로봇이 이동하게 된다.
+## Include files
 ```
-# waypoint_nav.cpp
 //////////// ros related
 // ros
 #include <ros/ros.h>
@@ -155,11 +155,13 @@ waypoint navigation을 위한 소스 파일을 아래와 같이 구현한다. �
 #include <yaml-cpp/yaml.h>
 //
 #include <fstream>
-
+```
+## struct
+```
 // typedef
 typedef actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> MoveBaseClient;
 
-// parameter struct
+// parameter struct and typedef
 struct WaypointNavParam
 {
   // waypoint filename
@@ -176,7 +178,10 @@ void operator >> ( const YAML::Node& node, T& i )
 {
     i= node.as<T>();
 }
+```
 
+## Waypoint Navigation 클래스
+```
 /*
  * Waypoint Navigation class
  */
@@ -204,13 +209,14 @@ private:
   /// array of waypoint
   std::vector<geometry_msgs::PointStamped> waypoints_;
 };
-
+```
+## 생성자, 소멸자
+```
 /*
  * Constructor
  */
 WaypointNav::WaypointNav()
 {
-
 }
 
 /*
@@ -218,9 +224,10 @@ WaypointNav::WaypointNav()
  */
 WaypointNav::~WaypointNav()
 {
-
 }
-
+```
+## init() 함수 생성
+```
 /*
  * Initialize parameters
  */
@@ -245,60 +252,9 @@ void WaypointNav::init()
   ROS_INFO( "waypoints filename: %s", waypoints_filename_.c_str() );
 #endif
 }
-
-/*
- * Run coverage calculation.
- */
-void WaypointNav::run()
-{
-  bool built= buildWaypointsFromFile();
-  if( !built )
-  {
-    ROS_FATAL( "building waypoints from a file failed" );
-    return;
-  }
-  // tell the action client that we want to spin a thread by default
-  MoveBaseClient action_client( "move_base", true );
-
-  // wait for the action server to come up
-  while( !action_client.waitForServer( ros::Duration(5.0) ) )
-  {
-    ROS_INFO("Waiting for the move_base action server to come up");
-  }
-
-  for( int i=0; i<params_.num_runs; i++ )
-  {
-    for( int j=0; j<waypoints_.size(); j++ )
-    {
-      move_base_msgs::MoveBaseGoal goal;
-      // send a goal to the robot
-      goal.target_pose.header.frame_id= params_.ref_frame;
-      goal.target_pose.header.stamp= ros::Time::now();
-      goal.target_pose.pose.position.x= waypoints_[j].point.x;
-      goal.target_pose.pose.position.y= waypoints_[j].point.y;
-      goal.target_pose.pose.position.z= 0.0;
-
-      // convert the degrees to quaternion
-      double yaw= waypoints_[j].point.z*M_PI/180.;
-      tf2::Quaternion q;
-      q.setRPY( 0., 0., yaw );
-      goal.target_pose.pose.orientation.x= q.x();
-      goal.target_pose.pose.orientation.y= q.y();
-      goal.target_pose.pose.orientation.z= q.z();
-      goal.target_pose.pose.orientation.w= q.w();
-
-      ROS_INFO("Sending goal: (%.2f, %.2f, %.2f)", goal.target_pose.pose.position.x, goal.target_pose.pose.position.y, goal.target_pose.pose.orientation.z );
-      action_client.sendGoal( goal );
-      action_client.waitForResult();
-      if(action_client.getState() == actionlib::SimpleClientGoalState::SUCCEEDED)
-        ROS_INFO("The base moved");
-      else
-        ROS_INFO("The base failed to move");
-      ros::Duration(0.5).sleep();
-    }
-  }
-}
-
+```
+## waypoint list 만드는 함수 생성
+```
 /*
  * Build waypoints from file
  */
@@ -349,7 +305,64 @@ bool WaypointNav::buildWaypointsFromFile()
 
   return true;
 }
+```
+## run() 함수 생성
+```
+/*
+ * Run waypoint navigation.
+ */
+void WaypointNav::run()
+{
+  bool built= buildWaypointsFromFile();
+  if( !built )
+  {
+    ROS_FATAL( "building waypoints from a file failed" );
+    return;
+  }
+  // tell the action client that we want to spin a thread by default
+  MoveBaseClient action_client( "move_base", true );
 
+  // wait for the action server to come up
+  while( !action_client.waitForServer( ros::Duration(5.0) ) )
+  {
+    ROS_INFO("Waiting for the move_base action server to come up");
+  }
+
+  for( int i=0; i<params_.num_runs; i++ )
+  {
+    for( int j=0; j<waypoints_.size(); j++ )
+    {
+      move_base_msgs::MoveBaseGoal goal;
+      // send a goal to the robot
+      goal.target_pose.header.frame_id= params_.ref_frame;
+      goal.target_pose.header.stamp= ros::Time::now();
+      goal.target_pose.pose.position.x= waypoints_[j].point.x;
+      goal.target_pose.pose.position.y= waypoints_[j].point.y;
+      goal.target_pose.pose.position.z= 0.0;
+
+      // convert the degrees to quaternion
+      double yaw= waypoints_[j].point.z*M_PI/180.;
+      tf2::Quaternion q;
+      q.setRPY( 0., 0., yaw );
+      goal.target_pose.pose.orientation.x= q.x();
+      goal.target_pose.pose.orientation.y= q.y();
+      goal.target_pose.pose.orientation.z= q.z();
+      goal.target_pose.pose.orientation.w= q.w();
+
+      ROS_INFO("Sending goal: (%.2f, %.2f, %.2f)", goal.target_pose.pose.position.x, goal.target_pose.pose.position.y, goal.target_pose.pose.orientation.z );
+      action_client.sendGoal( goal );
+      action_client.waitForResult();
+      if(action_client.getState() == actionlib::SimpleClientGoalState::SUCCEEDED)
+        ROS_INFO("The base moved");
+      else
+        ROS_INFO("The base failed to move");
+      ros::Duration(0.5).sleep();
+    }
+  }
+}
+```
+## main 함수
+```
 /*
  * main function
  */
