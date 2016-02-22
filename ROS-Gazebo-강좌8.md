@@ -3,6 +3,7 @@
 여기서는 장애물 상태에 따라 wall following 방향을 정하는 부분, PD 제어로 wall following 하는 부분, 장애물 상태에 따라 일반 주행에서 wall following 주행 상태 변이에 대해서 다룬다.
 
 ## 설명 동영상
+[![](https://img.youtube.com/vi/rrMtaUlA6Lc/0.jpg)](https://www.youtube.com/watch?v=rrMtaUlA6Lc)
 
 ## Wall Following 방향 정하기
 장애물 상태에 따라 wall following 할 방향을 정한다. 예를 들어 로봇 오른쪽에 장애물이 있다면 로봇 오른쪽 면으로 wall following하고, 왼쪽에 장애물이 있다면 왼쪽 면으로 wall following 한다. wall following 방향 정하는 것은 주행전략에 따라 변경될 수 있다. 예를 들어 모든 영역이 막혀있다면 사용자가 적절히 선택해 주어야 한다. 여기서는 단순히 장애물 상태에 따라 방향을 정하는 코드를 구현하였다.
