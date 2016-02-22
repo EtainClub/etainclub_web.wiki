@@ -44,7 +44,9 @@ int main( int argc, char **argv )
 ```
 <package>
   <name>mobile_robot_sim</name>
+  <version>0.1.0</version>
 ```
+위에서 version을 0.1로 하면 빌드할 때, version convention 위배라는 에러 메시지가 발생할 수 있다. 위 처럼 x.x.x 형식을 따른다.
 다음으로, 빌드시에 필요한 catkin 의존 패키지를 설정한다. 
 ```
   <build_depend>roscpp</build_depend>
