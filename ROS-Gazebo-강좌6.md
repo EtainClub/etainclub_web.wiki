@@ -748,6 +748,7 @@ mobile robot sim 노드 관련 파라미터를 별도의 파일 (mrs.launch.xml)
 </launch>
 ```
 ## 실행
+노드를 실행하기 전에 먼저 ```catkin_make```하여 소스를 빌드한다.
 각각의 터미널에 아래 명령을 입력하여 실행한다.
 ```
 # terminal 1
