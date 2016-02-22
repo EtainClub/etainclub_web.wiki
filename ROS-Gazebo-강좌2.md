@@ -51,6 +51,10 @@ World 패널에 나타난 모델
 끝으로, 생성한 gazebo world를 저정한다. 메뉴의 File -> Save World As 를 클릭하고, 파일 이름을 지정하는데 여기서는 sim_simple.world라고 지정한다. 일반적으로 gazebo world파일은 확장자를 .world로 하여 저장한다.
 
 저장을 마친 상태에서 일단 gazebo를 종료했다가 아래와 같이 world 파일과 같이 실행시키면 world가 나타난다.
+```
+$ roscd mobile_robot_sim/worlds
+$ gazebo sim_simple.world
+```
  
 ***
 다음 [강좌](ROS-Gazebo-강좌3)로 이동
