@@ -63,6 +63,7 @@ double sampleGaussian( const double _std )
 }
 ```
 ***
+mobile_robot_sim.cpp 파일을 아래와 같이 작성한다.
 ## Include files
 ROS 의존 패키지들을 인클루드 한다.
 ```
