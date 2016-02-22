@@ -277,6 +277,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 }
 ```
 ## 노드 실행
+노드를 실행하기 전에 먼저 ```catkin_make```하여 소스를 빌드한다.
 아래와 같이 mobile_robot_sim 패키지의 turtlebot_hokuyo.launch 파일을 실행한다. 그리고 별도의 terminal에서 키보드 조작 노드를 실행하여 로봇을 Gazebo 환경에서 이동시키며 장애물 상태값을 확인한다.
 ```
 # terminal 1
