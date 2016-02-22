@@ -294,6 +294,7 @@ add_executable( coverage_proc_node src/coverage_proc.cpp )
 target_link_libraries( coverage_proc_node
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
+)
 ```
 이렇게 수정후에 아래와 같이 catkin_make 한다.
 ```
