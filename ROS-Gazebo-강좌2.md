@@ -35,7 +35,7 @@ Building Editor에서 왼편의 ```Add Wall``` 버튼을 클릭하여 윗쪽 평
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
 
-Model을 만들고 왼편의 Save버튼을 눌러 만든 모델을 저장하고, 꼭 왼편 버튼 중 Done을 눌러서 Building Editor를 종료한다.
+Model을 만들고 왼편의 Save As버튼을 눌러 만든 모델을 저장하고 (저장위치는 패키지 밑의 worlds, 이름은 sim_simple), 꼭 왼편 버튼 중 Done을 눌러서 Building Editor를 종료한다.
 그러면, 방금 생성한 모델이 gazebo 화면에 나타나게 된다.
 
 3D 모델 World
