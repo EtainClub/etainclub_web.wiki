@@ -74,12 +74,12 @@ private:
 ```
 
 ## init() 함수 수정
-coverage 맵관련 파라미터를 초기화 한다. 또한, coverage를 표시하기 위한 robot 반지름 파라미터도 추가한다.
+map frame과 coverage 맵관련 파라미터를 초기화 한다. 또한, coverage를 표시하기 위한 robot 반지름 파라미터도 추가한다.
 ```
 void MRS::init( const geometry_msgs::Pose2D& _init_pose )
 {
   ...
-
+  ros_nh.param<std::string>( "map_frame", params_.map_frame, "map" );
   ros_nh.param<double>( "map_xmin", params_.map_xmin, -10.0 );
   ros_nh.param<double>( "map_ymin", params_.map_ymin, -10.0 );
   ros_nh.param<double>( "map_xmax", params_.map_xmax, 10.0 );
@@ -250,7 +250,7 @@ void MRS::updateCoverageMap( const geometry_msgs::Pose2D& _pose )
 -->
 <launch> 
     ...
-
+    <param name="map_frame" value="map"/>
     <param name="map_xmin" value="-10.0"/>
     <param name="map_xmax" value="10.0"/>
     <param name="map_ymin" value="-10.0"/>
