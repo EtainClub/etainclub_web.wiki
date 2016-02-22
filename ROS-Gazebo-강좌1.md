@@ -132,6 +132,39 @@ $ cmake -G"Eclipse CDT4 - Unix Makefiles" ..
 $ cp .*project ..
 ```
 이렇게 하고 Eclipse를 실행후 프로젝트를 Import하면 된다.
+참고로, eclipse 사용중 ```Heap Space 에러``` 메시지 나올 때, 아래와 같이 eclipse.ini 파일을 수정하여 메모리 사이즈를 키워준다.
+```$ locate eclipse.ini``` 했을 때의 결과 위치로 가서 파일을 수정한다.
+```
+$ sudo vi /usr/lib/eclipse/eclipse.ini
+```
+파일을 아래와 같이 수정한다.
+```
+-startup
+
+plugins/org.eclipse.equinox.launcher_1.3.0.v20120522-1813.jar
+
+--launcher.library
+
+plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.200.v20120913-144807
+
+-showsplash
+
+org.eclipse.platform
+
+--launcher.XXMaxPermSize
+
+256m
+
+--launcher.defaultAction
+
+openFile
+
+-vmargs
+
+-Xms40m      --> 이부분을 512m  으로 변경
+
+-Xmx384m     --> 이부분을 1024m 으로 변경
+```
 
 ***
 다음 [강좌](ROS-Gazebo-강좌2)로 이동
