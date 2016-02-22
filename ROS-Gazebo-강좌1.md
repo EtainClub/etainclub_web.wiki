@@ -140,29 +140,17 @@ $ sudo vi /usr/lib/eclipse/eclipse.ini
 파일을 아래와 같이 수정한다.
 ```
 -startup
-
 plugins/org.eclipse.equinox.launcher_1.3.0.v20120522-1813.jar
-
 --launcher.library
-
 plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.200.v20120913-144807
-
 -showsplash
-
 org.eclipse.platform
-
 --launcher.XXMaxPermSize
-
 256m
-
 --launcher.defaultAction
-
 openFile
-
 -vmargs
-
 -Xms40m      --> 이부분을 512m  으로 변경
-
 -Xmx384m     --> 이부분을 1024m 으로 변경
 ```
 
