@@ -282,7 +282,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 ```
 # terminal 1
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
-# terminal 2
+# terminal 2 (주의: 로봇을 조종할 때 터미널에 마우스 포커스를 맞추고 key를 눌러야 한다)
 $ roslaunch turtlebot_teleop keyboard_teleop.launch
 ```
 아래 그림은 왼쪽 영역에 장애물이 감지된 상태로써, 왼쪽 거리값은 0.3m이며, 장애물 상태는 왼쪽 영역에만 장애물이 존재하는 OBS_L 가 표시된다.
