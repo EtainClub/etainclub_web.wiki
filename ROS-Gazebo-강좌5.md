@@ -5,28 +5,6 @@ map_server에 필요한 파일이 2개 있는데, 먼저 평면도 이미지 파
 ## 설명 동영상
 [![](https://img.youtube.com/vi/zLboOUumknQ/0.jpg)](https://www.youtube.com/watch?v=zLboOUumknQ)
 
-## map_server 설정
-아래와 같이 map_server를 실행할 launch 파일을 만든다. map_server 노드를 실행할 때 필요한 argument가 yaml 형태의 map 설정 파일이다. 여기서는 아래에 설명될 sim_simple.yaml이다. 또다른 argument는 "map"이란 이름을 remap하는 것이다. 여기서는 "floorplan"이라고 설정하였다.
-map_server를 실행할 때, 파라미터도 하나 설정하는데, map을 출력할 기준 frame을 설정하는 부분이다. 여기서는 odom frame으로 설정하였다. 나중에 로봇이 coverage map을 그릴 때, map frame 으로 변경할 것이다. 지금은 일단 odom frame으로 설정한다. 
-아래와 같이 설정한 후 파일을 rviz.launch로 mobile_robot_sim 패키지밑의 launch 디렉터리에 생성한다.
-```
-<!-- rviz.launch -->
-<launch>
-  <!-- floorplan -->
-  <arg name="floorplan" default="$(find mobile_robot_sim)/worlds/sim_simple.yaml"/>
-  <arg name="remap_map" default="floorplan"/>
-  <node pkg="map_server" type="map_server" name="map_server" output="screen" args="$(arg floorplan) map:=$(arg remap_map)">  
-    <param name="frame_id" value="odom" />
-  </node>
-  
-  <!-- rviz configuration -->  
-  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mobile_robot_sim)/launch/rviz/mobile_robot_sim.rviz"/>
-</launch>
-```
-위 launch 파일을 보면 rviz 노드도 사용하고 있는 것이 보이는데, 이것은 RVIZ에 출력할 형태를 저장해 놓고 로드하는 부분이다. 아래 그림과 같이 필요한 topics을 지정하고, 색깔등을 선택하여 저장해 놓는다. 여기서 RVIZ 설정파일 이름을 mobile_robot_sim.rviz로 하였고 launch 디렉터리 밑의 rviz 디렉터리를 만들고 그 밑에 저장하였다.
-
-![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_displays.png)
-
 ## Floorplan 이미지
 강좌2에서 Gazebo 3D 모델 생성할 때, 2D 평면을 캡쳐한 이미지를 사용한다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/sim_simple.png)
@@ -54,6 +32,28 @@ free_thresh: 0.19
 
 따라서, floorplan을 약간 위로 올린다. 즉 중심점을 +y 축으로 0.05정도 올린 ```origin: [ -0.4, -0.45, 0.0 ]```을 사용했을 때는 대략 scan과 floorplan과 맞게 된다. 여기서 약간 어긋나는 것은 floorplan의 두께등을 반영하지 않았기 때문이다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_scan_2.png)
+
+## map_server 설정
+아래와 같이 map_server를 실행할 launch 파일을 만든다. map_server 노드를 실행할 때 필요한 argument가 yaml 형태의 map 설정 파일이다. 여기서는 아래에 설명될 sim_simple.yaml이다. 또다른 argument는 "map"이란 이름을 remap하는 것이다. 여기서는 "floorplan"이라고 설정하였다.
+map_server를 실행할 때, 파라미터도 하나 설정하는데, map을 출력할 기준 frame을 설정하는 부분이다. 여기서는 odom frame으로 설정하였다. 나중에 로봇이 coverage map을 그릴 때, map frame 으로 변경할 것이다. 지금은 일단 odom frame으로 설정한다. 
+아래와 같이 설정한 후 파일을 rviz.launch로 mobile_robot_sim 패키지밑의 launch 디렉터리에 생성한다.
+```
+<!-- rviz.launch -->
+<launch>
+  <!-- floorplan -->
+  <arg name="floorplan" default="$(find mobile_robot_sim)/worlds/sim_simple.yaml"/>
+  <arg name="remap_map" default="floorplan"/>
+  <node pkg="map_server" type="map_server" name="map_server" output="screen" args="$(arg floorplan) map:=$(arg remap_map)">  
+    <param name="frame_id" value="odom" />
+  </node>
+  
+  <!-- rviz configuration -->  
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mobile_robot_sim)/launch/rviz/mobile_robot_sim.rviz"/>
+</launch>
+```
+위 launch 파일을 보면 rviz 노드도 사용하고 있는 것이 보이는데, 이것은 RVIZ에 출력할 형태를 저장해 놓고 로드하는 부분이다. 아래 그림과 같이 필요한 topics을 지정하고, 색깔등을 선택하여 저장해 놓는다. 여기서 RVIZ 설정파일 이름을 mobile_robot_sim.rviz로 하였고 launch 디렉터리 밑의 rviz 디렉터리를 만들고 그 밑에 저장하였다.
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/rviz_displays.png)
 
 ## 실행
 아래와 같이 차례대로 Gazebo launch 파일과 rviz launch 파일을 별도의 terminal에 실행한다.
