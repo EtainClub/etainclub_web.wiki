@@ -313,7 +313,6 @@ private:
  */
 MRS::MRS()
 : got_first_scan_(false)
-, got_map_(false)
 {
   // reset the obstacle bit set
   obs_bits_.reset();
