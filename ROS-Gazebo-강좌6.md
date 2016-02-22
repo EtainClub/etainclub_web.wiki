@@ -375,8 +375,8 @@ void MRS::init( const geometry_msgs::Pose2D& _init_pose )
   ros_nh.param<double>( "obs_avoid_angvel", params_.obs_avoid_angvel, 0.3 );
 
   ros_nh.param<double>( "desired_wf_dist", params_.desired_wf_dist, 0.2 );
-  ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
-  ros_nh.param<double>("wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
+  ros_nh.param<double>( "wf_slow_pgain", params_.wf_slow_pgain, 1.0 );
+  ros_nh.param<double>( "wf_slow_pgain", params_.wf_slow_dgain, 1.0 );
 }
 ```
 ## ROS Subsriber, Publisher 설정
