@@ -112,7 +112,7 @@ void MRS::doWallFollowing( const int _wf_dir, const double _desired_dist )
 }
 ```
 
-## Scan 콜백 함수 수정
+## ScanCB() 함수 수정
 이미 작성된 scanCB 함수 끝부분에 아래의 내용을 추가한다. 아래 구현된 부분은 로봇이 일반주행하다가 장애물을 만났을 때, wall following으로 주행을 변경하는 부분에 대한 것이다. 대략적인 주행 변이는 아래와 같다.
 - 일반 주행(drive)중 전방에 장애물 만나면 감속하며 접근(approach) 한다.
 - 일반 주행(drive)중 측면에 장애물 감지되면 wall following 한다.
