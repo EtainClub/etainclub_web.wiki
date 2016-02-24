@@ -109,6 +109,31 @@ gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 ar
 </launch>
 ```
 
+## waypoint_nav.launch 
+```
+<!-- waypoint navigation -->
+
+<launch>
+
+  <!-- scan topic name -->
+  <arg name="scan_topic" default="/hokuyo_scan" />
+  <arg name="num_runs"     default="1"/>
+
+  <!-- Move base -->
+  <include file="$(find turtlebot_navigation)/launch/includes/move_base.launch.xml"> 
+    <arg name="laser_topic" value="$(arg scan_topic)" />
+  </include>     
+
+  <!-- waypoint navigation -->
+<!--  <include file="$(find mobile_robot_sim)/launch/includes/waypoint_nav.launch.xml" /> -->
+  <node pkg="mobile_robot_sim" type="waypoint_nav_node" name="waypoint_nav_node" output="screen" >
+    <param name="waypoints_filename" value="launch/waypoints/waypoints.yaml" />
+    <param name="ref_frame" value="map" />
+    <param name="num_runs"    value="$(arg num_runs)"/>
+  </node>
+</launch>
+```
+
 ## mrs.launch.xml 수정
 강좌1에서 사용된 launch 파일을 아래와 같이 수정한다. 여기서는 scan topic 이름을 mobile_robot_sim에서 요구하는 이름으로 remapping 하는 부분이 추가가 되었다. 또한 필요에 따라 waypoint_nav 인자값에 따라 실행 부분과 비실행 부분으로 나뉘게 할 수 있다.
 ```
