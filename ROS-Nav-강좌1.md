@@ -452,3 +452,14 @@ $ roslaunch mobile_robot_sim waypoint_nav.launch
 ```
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/waypoint_nav.png)
+
+## Failure
+turtlebot_gazebo.urdf.xacro
+```
+<!-- Hokuyo LIDAR for simulation -->
+  <xacro:macro name="hokuyo_laser">
+  ...    
+       <range>
+            <min>0.01</min>
+            <max>5.0</max>
+```
