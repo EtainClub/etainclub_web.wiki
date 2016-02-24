@@ -4,6 +4,7 @@
 - move_base: 경로 계획, 장애물 회피, 로봇 주행 제어 등 
 
 ## 설명 동영상
+[![](https://img.youtube.com/vi/mFvWsgcSrlI/0.jpg)](https://www.youtube.com/watch?v=mFvWsgcSrlI)
 
 ## CMakeLists.txt 추가
 waypoints를 yaml 파일에 저장하고 사용할 것이기 때문에 아래와 같이 yaml-cpp를 추가한다.
