@@ -81,6 +81,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 ## turtlebot_hokuyo.launch 추가
 강좌1에서 사용된 launch 파일을 기반으로 새롭게 ```waypoint_nav``` argument를 생성하여 실행부분과 비실행 부분을 구분한다.
 gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 argument를 추가하고 각 패키지에 argument로 전달한다. gmapping, move_base 패키지는 /opt/ros/indigo/share 밑에 있는 패키지 및 파일을 그대로 사용한다. 이것은 두 패키지는 사용자가 수정할 것이 별로 없기 때문이다. 그러나 move_base의 장애물 인식 및 경로 계획과 관련하여 몇 가지 파라미터는 변경해야 한다.
+waypoint navigation을 위해 별도의 launch 파일을 만들고, move_base 노드 실행을 하게 하여, gmapping과 move_base의 실행 시간 차이를 두게 한다. 시간 차이를 두지 않았을 때, local costmap 생성이 제대로 안된다. 따라서, turtlebot_hokuyo.launch 파일에서는 gmapping 노드만 실행시키고, move_base와 waypoint_nav 노드는 waypoint_nav.launch 파일에서 실행시킨다.
 ```
 <launch>
   <!-- waypoint navigation option -->
@@ -99,7 +100,7 @@ gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 ar
     <arg name="init_theta" value="$(arg init_theta)"/> 
   </include>
 
-  <!-- waypoint navigation -->
+  <!-- gmapping -->
   <group if="$(arg waypoint_nav)" >    
     <!-- gmapping -->
     <include file="$(find turtlebot_navigation)/launch/includes/gmapping.launch.xml">
@@ -108,32 +109,6 @@ gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 ar
   </group>
 </launch>
 ```
-
-## waypoint_nav.launch 
-```
-<!-- waypoint navigation -->
-
-<launch>
-
-  <!-- scan topic name -->
-  <arg name="scan_topic" default="/hokuyo_scan" />
-  <arg name="num_runs"     default="1"/>
-
-  <!-- Move base -->
-  <include file="$(find turtlebot_navigation)/launch/includes/move_base.launch.xml"> 
-    <arg name="laser_topic" value="$(arg scan_topic)" />
-  </include>     
-
-  <!-- waypoint navigation -->
-<!--  <include file="$(find mobile_robot_sim)/launch/includes/waypoint_nav.launch.xml" /> -->
-  <node pkg="mobile_robot_sim" type="waypoint_nav_node" name="waypoint_nav_node" output="screen" >
-    <param name="waypoints_filename" value="launch/waypoints/waypoints.yaml" />
-    <param name="ref_frame" value="map" />
-    <param name="num_runs"    value="$(arg num_runs)"/>
-  </node>
-</launch>
-```
-
 ## mrs.launch.xml 수정
 강좌1에서 사용된 launch 파일을 아래와 같이 수정한다. 여기서는 scan topic 이름을 mobile_robot_sim에서 요구하는 이름으로 remapping 하는 부분이 추가가 되었다. 또한 필요에 따라 waypoint_nav 인자값에 따라 실행 부분과 비실행 부분으로 나뉘게 할 수 있다.
 ```
@@ -413,49 +388,63 @@ int main( int argc, char **argv )
 }
 ```
 
-## waypoint_nav.launch.xml 생성
-아래와 같이 waypoint_nav 노드 실행을 위한 launch파일을 xml 확장자로 하여 만든다. 여기서 xml 확장자로 한 것은 아래 launch 파일이 직접 호출되는 것이 아니라 다른 launch파일에서 include하여 사용되기 때문에 mobile_robot_sim 패키지의 includes 폴더 및에 넣고 사용한다. 
+## waypoint_nav.launch 생성
+move_base와 waypoint navigation 실행을 담당하는 launch 파일을 새롭게 만든다. launch 파일을 분리한 이유는 gmapping과 move_base의 실행 시간 차이를 두게 하여 local costmap이 제대로 그려지게 하기 위함이다.
 ```
-<!-- waypoints navigation -->
+<!-- waypoint navigation -->
 <launch>
+  <!-- scan topic name -->
+  <arg name="scan_topic" default="/hokuyo_scan" />
   <arg name="num_runs"     default="1"/>
-  
+
+  <!-- Move base -->
+  <include file="$(find turtlebot_navigation)/launch/includes/move_base.launch.xml"> 
+    <arg name="laser_topic" value="$(arg scan_topic)" />
+  </include>     
+
+  <!-- waypoint navigation -->
   <node pkg="mobile_robot_sim" type="waypoint_nav_node" name="waypoint_nav_node" output="screen" >
     <param name="waypoints_filename" value="launch/waypoints/waypoints.yaml" />
-    <param name="ref_frame" value="base_link" />
+    <param name="ref_frame" value="map" />
     <param name="num_runs"    value="$(arg num_runs)"/>
   </node>
 </launch>
 ```
 
 ## waypoints.yaml 생성
-아래와 같이 로봇이 방문해야 할 지점과 자세를 하나의 point로 하여 기입한다. 이 때, 시작 위치는 로봇이 놓여 있는 pose가 (0, 0, 0)이다. 아래 예에서는 로봇이 (0,0,0) -> (2.0, 0.0, 0.0 ) -> (2.0, 1.0, 90) -> (3.0, 1.0, 0.0) 으로 이동하도록 설정하였다. 여기서는 파일 이름을 패키지 밑의 launch/waypoints/waypoints.yaml로 하였다.
+아래와 같이 로봇이 방문해야 할 지점과 자세를 하나의 point로 하여 기입한다. 이 때, 시작 위치는 로봇이 놓여 있는 pose가 (0, 0, 0)이다. 아래 예에서는 로봇이 (0,0,0) -> (2.0, 1.0, 0.0 ) -> (2.3, 2.0, 90) -> (0.5, 2.0, 180.0) 으로 이동하도록 설정하였다. Point의 기준 좌표계는 파라미터 ref_frame으로 정하게 되는데, 여기서는 map을 했기 때문에 map frame에 대한 Point 값이다. 만약 로봇 위치 상대적인 값으로 Point을 설정하려면, ref_frame을 base_footprint으로 하면 된다. 파일 이름을 패키지 밑의 launch/waypoints/waypoints.yaml로 하였다.
 ```
 # note that the initial pose is (0, 0, 0)
 waypoints:
   - point: #1
       x  : 2.0
-      y  : 0.0
-      th : 0.0
-  - point: #2
-      x  : 2.0
       y  : 1.0
+      th : 0.0 # degrees
+  - point: #2
+      x  : 2.3
+      y  : 2.0
       th : 90.0      
   - point: #3
-      x  : 3.0
-      y  : 1.0
-      th : 0.0   
+      x  : 0.5
+      y  : 2.0
+      th : 180.0   
 ```
 
 ## costmap_common_params.yaml
-/opt/ros/indigo/share/turtlebot_navigation/param 폴더 밑에 있는 costmap 파라미터를 필요하다면 변경한다.
-
-- obstacle_range: 0.2 #2.5
-- min_obstacle_height: -0.3 #0.25
-- max_obstacle_height: 0.8 #0.35
+/opt/ros/indigo/share/turtlebot_navigation/param 폴더 밑에 있는 costmap_common_params.yaml 파일을 필요하다면 수정한다.
+주요 파라미터는 아래와 같다.
+- obstacle_range: 0.2 #2.5 -> 로봇과 장애물간의 거리가 이 거리 이내라면 장애물로 처리. 작게 할수록 좁은 영역 통과가 가능하다.
+- scan # scan 부분의 파라미터이다. bump 부분이 아님을 주의한다.
+ - min_obstacle_height: 0.17 #0.25 -> 장애물 센서의 센싱 최소 높이. 센서가 부착된 높이를 기준으로 해야 한다.
+ - max_obstacle_height: 0.27 #0.35 -> 장애물 센서의 센싱 최고 높이.
+- inflation layer
+ - inflation_radius: 0.2 # 0.5 -> 장애물 주위 얼마까지를 장애물 cost를 할당할지 결정. 작게 할수록 좁은 영역 통과가 가능하다. 
 
 ## 노드 실행
-먼저 ```catkin_make```를 하여 소스를 빌드후 아래와 같이 노드를 실행한다.
+먼저 ```catkin_make```를 하여 소스를 빌드후 아래와 같이 별도의 terminal에 각각의 노드를 실행한다.
 ```
+# terminal 1
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
+# terminal 2
+$ roslaunch mobile_robot_sim waypoint_nav.launch
 ```
