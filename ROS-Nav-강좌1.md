@@ -448,3 +448,5 @@ $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
 $ roslaunch mobile_robot_sim waypoint_nav.launch
 ```
+
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/waypoint_nav.png)
