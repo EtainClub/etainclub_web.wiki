@@ -453,8 +453,8 @@ $ roslaunch mobile_robot_sim waypoint_nav.launch
 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/waypoint_nav.png)
 
-## Failure
-turtlebot_gazebo.urdf.xacro
+## Waypoint 이동 실패시
+패키지의 urdf 디렉터리 밑의 turtlebot_gazebo.urdf.xacro 파일에서 아래와 같은 부분에서 max 값을 5.0 정도로 변경한 후 다시 실행한다. max range가 짧으면 max range 부근은 장애물로 인식하여 waypoint 까지의 경로 생성이 안될 수 있다. 따라서 max range를 크게 하여 waypoint 주변에 장애물 생성이 안되도록 한다. 
 ```
 <!-- Hokuyo LIDAR for simulation -->
   <xacro:macro name="hokuyo_laser">
