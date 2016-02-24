@@ -446,6 +446,8 @@ waypoints:
 # terminal 1
 $ roslaunch mobile_robot_sim turtlebot_hokuyo.launch
 # terminal 2
+$ roslaunch mobile_robot_sim rviz.launch
+# terminal 3
 $ roslaunch mobile_robot_sim waypoint_nav.launch
 ```
 
