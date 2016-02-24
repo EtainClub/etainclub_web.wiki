@@ -29,7 +29,7 @@ target_link_libraries( waypoint_nav_node
 ```
 
 ## mobile_robot_sim.cpp 수정
-강좌1에서 구현된 소스 코드를 아래와 같이 수정, 추가한다. 먼저 map frame을 odom frame과 동일하게 tf 출력하는 부분을 비실행처리 한다. 그다음으로 강좌1의 코드에서는 로봇이 wall following 주행하므로 관련 코드를 주석처리한다. 
+강좌1에서 구현된 소스 코드를 아래와 같이 수정, 추가한다. 먼저 map frame을 odom frame과 동일하게 tf 출력하는 부분을 비실행처리 한다. 이것은 map frame이 gmapping 노드에서 생성되기 때문이다. 그 다음으로 강좌1의 코드에서는 로봇이 wall following 주행하므로 관련 코드를 주석처리한다. 
 ```
 void MRS::run()
 {
