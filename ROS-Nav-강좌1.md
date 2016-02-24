@@ -1,5 +1,5 @@
 # Waypoint Navigation
-강좌1에서는 wall following 주행에 대한 내용을 다뤘는데, 이번에는 waypoints, 즉 목표점들로 순차적으로 주행하게 하는 방법에 대해서 알아본다. 여기서는 강좌1의 코드 기반으로 하되 ```#if __WAYPOINT_NAV__ #endif``` 구문을 이용하여 waypoint navigation을 위한 실행코드와 비실행 코드로 구분하였다. 또한, 강좌1의 코드는 coverage 관련기능을 사용하고, waypoint navigation을 위해서 별도의 ROS node를 생성한다. 또한, 장애물 회피 및 위치 인식을 위해 다음과 같은 ROS 패키지를 사용한다.
+강좌1에서는 wall following 주행에 대한 내용을 다뤘는데, 이번에는 waypoints, 즉 목표점들로 순차적으로 주행하게 하는 방법에 대해서 알아본다. 여기서는 강좌1의 코드 기반으로 하되 ```#if __WAYPOINT_NAV__ #endif``` 구문을 이용하여 waypoint navigation을 위한 실행코드와 비실행 코드로 구분하였다. 또한, 강좌1의 코드는 coverage 관련기능을 사용하고, waypoint navigation을 위해서 별도의 ROS noded와 launch 파일을 생성한다. 또한, 장애물 회피 및 위치 인식을 위해 다음과 같은 ROS 패키지를 사용한다.
 - gmapping: 위치 인식
 - move_base: 경로 계획, 장애물 회피, 로봇 주행 제어 등 
 
@@ -80,7 +80,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
 
 ## turtlebot_hokuyo.launch 추가
 강좌1에서 사용된 launch 파일을 기반으로 새롭게 ```waypoint_nav``` argument를 생성하여 실행부분과 비실행 부분을 구분한다.
-gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 argument를 추가하고 각 패키지에 argument로 전달한다. gmapping, move_base 패키지는 /opt/ros 밑에 있는 패키지및 파일을 그대로 사용한다. 이것은 두 패키지는 사용자가 수정할 것이 별로 없기 때문이다. 그러나 move_base의 장애물 인식 및 경로 계획과 관련하여 몇 가지 파라미터는 변경해야 한다.
+gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 argument를 추가하고 각 패키지에 argument로 전달한다. gmapping, move_base 패키지는 /opt/ros/indigo/share 밑에 있는 패키지 및 파일을 그대로 사용한다. 이것은 두 패키지는 사용자가 수정할 것이 별로 없기 때문이다. 그러나 move_base의 장애물 인식 및 경로 계획과 관련하여 몇 가지 파라미터는 변경해야 한다.
 ```
 <launch>
   <!-- waypoint navigation option -->
@@ -99,18 +99,12 @@ gmapping 패키지나 move_base 패키지에서도 scan topic이 필요하여 ar
     <arg name="init_theta" value="$(arg init_theta)"/> 
   </include>
 
-<!-- waypoint navigation -->
+  <!-- waypoint navigation -->
   <group if="$(arg waypoint_nav)" >    
     <!-- gmapping -->
     <include file="$(find turtlebot_navigation)/launch/includes/gmapping.launch.xml">
       <arg name="scan_topic" value="$(arg scan_topic)" /> 
     </include>
-    <!-- Move base -->
-    <include file="$(find turtlebot_navigation)/launch/includes/move_base.launch.xml"> 
-      <arg name="laser_topic" value="$(arg scan_topic)" />
-    </include>     
-    <!-- waypoint navigation -->
-    <include file="$(find mobile_robot_sim)/launch/includes/waypoint_nav.launch.xml" />
   </group>
 </launch>
 ```
