@@ -29,4 +29,4 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 10. [Coverage Ratio 계산하기](ROS-Gazebo-강좌10) (완료)
 
 ### 강좌 2. Navigation, Localization, and Mapping
-1. [waypoint navigation](ROS-Nav-강좌1) (완료)
+1. [Waypoint Navigation](ROS-Nav-강좌1) (완료)
