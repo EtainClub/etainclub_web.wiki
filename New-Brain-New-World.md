@@ -1,5 +1,5 @@
 ## 저자의 홈페이지 (Erik Hoffman)
-저자의 홈페이지 [New Brain New World](http://www.newbrainnewworld.com)를 방문하면 40년간의 뇌와 영적 현상을 연구한 결과를 볼 수 
+저자의 홈페이지 [New Brain New World](http://www.newbrainnewworld.com)를 방문하면 40년간의 뇌와 영적 현상을 연구한 결과를 볼 수 있다.
 
 ### 요약
 - 저자: 에릭 호프만은 40년 넘게 인간의 뇌와 의식을 과학적으로 분석했다. 저자는 Neuro-Feedback과 EEG (Electro-Encephalography)를 주로 사용하여 뇌와 의식을 분석했다.
