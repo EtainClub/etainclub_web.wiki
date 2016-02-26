@@ -1,9 +1,8 @@
-## Authors' Homepage
+## 저자의 홈페이지 (Erik Hoffman)
 
-Visit [New Brain New World](http://www.newbrainnewworld.com) to read 40 years research work by Erik Hoffmann, PhD.
-He has been researching the relationships between brain and spiritual phenomena, especially using Electro-Encephalograpy (EEG).
+저자의 홈페이지 [New Brain New World](http://www.newbrainnewworld.com)를 방문하면 40년간의 뇌와 영적 현상을 연구한 결과를 볼 수 저자는 특히 EEG (Electro-Encephalograpy)를 이용한 실험을 했다.
 
-## Hypotheses
+## 가정
 * The communication ability between the two brains is immature. 
 * If we make the right brain reincarnated and the two brain fully communicate each other, then we will become new humans.
 * Finally, we feel our souls.
