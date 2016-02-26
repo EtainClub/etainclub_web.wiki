@@ -29,6 +29,6 @@
 * [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
   * [영어](https://github.com/EtainClub/etainclub/wiki/영어)
   * [일본어](https://github.com/EtainClub/etainclub/wiki/일본어)
-
+  * [프랑스어](https://github.com/EtainClub/etainclub/wiki/프랑스어)
 
 
