@@ -1,16 +1,6 @@
 ## 저자의 홈페이지 (Erik Hoffman)
+저자의 홈페이지 [New Brain New World](http://www.newbrainnewworld.com)를 방문하면 40년간의 뇌와 영적 현상을 연구한 결과를 볼 수 
 
-저자의 홈페이지 [New Brain New World](http://www.newbrainnewworld.com)를 방문하면 40년간의 뇌와 영적 현상을 연구한 결과를 볼 수 저자는 특히 EEG (Electro-Encephalograpy)를 이용한 실험을 했다.
-
-## 가정
-* The communication ability between the two brains is immature. 
-* If we make the right brain reincarnated and the two brain fully communicate each other, then we will become new humans.
-* Finally, we feel our souls.
-
-The hypotheses are almost the same as ones by Hoffmann, but the big difference is that we are beings of soul. 
-We are all gods, and we are one.
-
-***
 ### 요약
 - 저자: 에릭 호프만은 40년 넘게 인간의 뇌와 의식을 과학적으로 분석했다. 저자는 Neuro-Feedback과 EEG (Electro-Encephalography)를 주로 사용하여 뇌와 의식을 분석했다.
 - 요약: 우리의 뇌는 위대하며, 잠자고 있는 우뇌를 좌뇌와 조화롭게 개발하면, 온 인류가 하나가 될 수 있고, 세계평화도 반드시 이룰 수 있다. 
@@ -114,3 +104,8 @@ We are all gods, and we are one.
  뇌가 바뀌면 세게도 변한다.
 - **새로운 세상은 바로 우리의 새로운 뇌에 달려있다!**
 
+***
+## 개인적 결론
+- 좌뇌와 우뇌는 충분히 연결되지 않았다. 즉 뇌관을 통한 정보 전달이 성숙하지 않았다. 
+- 우뇌를 다시 깨우고, 우뇌에게 주도권을 주고, 좌뇌와 충분히 연결도를 높이면, 우리는 "새로운 사람"이 될 수 있다.
+- 그렇게 되면 우리는 영혼을 느낄 수 있다.
