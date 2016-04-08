@@ -4,7 +4,7 @@
 이타인클럽의 공개자료는 옆의 메뉴에서 접근하실 수 있습니다.
 
 ## 새소식
-- 파동으로 풀어낸 삶의 비밀 "우주의 홀로그래피" 리뷰가 업로드 되었습니다.
+- 파동으로 풀어낸 삶의 비밀 "[우주의 홀로그래피](우주의-홀로그래피)" 리뷰가 업로드 되었습니다.
 - 정성들인 [ROS Gazebo Simulation 강좌](https://github.com/EtainClub/etainclub/wiki/ROS#%EA%B0%95%EC%A2%8C-1-gazebo-mobile-robot-simulation)가 완료되었습니다.
 
 ## 공개 도움 요청하는 방법
