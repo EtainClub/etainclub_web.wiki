@@ -28,9 +28,3 @@
   * [최면](https://github.com/EtainClub/etainclub/wiki/최면)
   * [사주](https://github.com/EtainClub/etainclub/wiki/사주)
 * [Lab](https://github.com/EtainClub/etainclub/wiki/Lab)
-* [외국어](https://github.com/EtainClub/etainclub/wiki/외국어)
-  * [영어](https://github.com/EtainClub/etainclub/wiki/영어)
-  * [일본어](https://github.com/EtainClub/etainclub/wiki/일본어)
-  * [프랑스어](https://github.com/EtainClub/etainclub/wiki/프랑스어)
-
-
