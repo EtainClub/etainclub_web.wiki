@@ -27,4 +27,4 @@
   * [수면](https://github.com/EtainClub/etainclub/wiki/수면)
   * [최면](https://github.com/EtainClub/etainclub/wiki/최면)
   * [사주](https://github.com/EtainClub/etainclub/wiki/사주)
-* [이타인Lab](https://github.com/EtainClub/etainclub/wiki/Lab)
+* [이타인 Lab](https://github.com/EtainClub/etainclub/wiki/Lab)
