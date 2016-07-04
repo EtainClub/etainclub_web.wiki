@@ -30,3 +30,4 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 
 ### 강좌 2. Navigation, Localization, and Mapping
 1. [Waypoint Navigation](ROS-Nav-강좌1) (완료)
+2. [Colored 3D Mapping](ROS-Nav-강좌2) (예정)
