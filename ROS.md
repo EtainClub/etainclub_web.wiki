@@ -16,7 +16,7 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 - ROS 응용할 수 있는 방법
 - ROS 팁
 
-### 강좌 1. Gazebo Mobile Robot Simulation
+### 강좌 1. Gazebo Mobile Robot Simulation (Indigo)
 1. [프로젝트 설정하기](ROS-Gazebo-강좌1) (완료)
 2. [Gazebo로 3D World 만들기](ROS-Gazebo-강좌2) (완료)
 3. [Gazebo 로봇 모델 만들기](ROS-Gazebo-강좌3) (완료)
@@ -31,3 +31,6 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 ### 강좌 2. Navigation, Localization, and Mapping
 1. [Waypoint Navigation](ROS-Nav-강좌1) (완료)
 2. [Colored 3D Mapping](ROS-Nav-강좌2) (예정)
+
+### 강좌 3. MISC (Kinetic)
+1. [Kobuki에 RPLIDAR 모델 추가하기](ROS-Kinectic-강좌1)
