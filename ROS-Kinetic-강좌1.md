@@ -1,4 +1,5 @@
 # Kobuki 모델에 Hokuyo 센서 모델 추가하기
+현 시점에서 Indigo에서 지원되던 turtlebot gazebo가 Kinetic에서는 지원이 원활하지 않아서 Kinetic 버전의 강좌를 추가한다.
 이번 강좌는 ROS Indigo에서 했던 내용을 Kinectic 버전으로 수정한다.
 
 ## 준비 사항
