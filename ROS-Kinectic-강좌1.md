@@ -28,7 +28,8 @@ $ cp * ~/catkin_ws/src/kobuki_hokuyo/urdf
 ```
 
 ## Hokuyo 모델 생성
-[참고 사이트](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example)
+생성에 [이곳](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example)를 참고하였다.
+
 Hokuyo URDF 모델을 hokuyo.urdf.xacro이라는 이름으로 아래와 같이 생성한다.
 ```
 <?xml version="1.0"?>
