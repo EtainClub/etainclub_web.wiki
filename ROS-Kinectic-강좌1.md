@@ -130,6 +130,21 @@ kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들�
 </robot>
 ```
 
+## gazebo world 파일 생성
+gazebo를 실행시켜서 Edit -> Building Editor를 클릭하여 world 모델을 만든다.
+```
+$ gazebo
+```
+아래와 같이 간단한 모델을 만든다. 만들 때 한가지 팁은 wall의 시작 위치들을 직접 입력하여 모델의 위치를 잡는 것이다.
+나중에 kobuki 초기 위치 설정등에 유용하게 쓸 수 있다.
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/kinetic/simple.png)
+
+## gazebo 파일 준비
+kobuki_gazebo 패키지에서 아래와 같이 robot.launch.xml 파일을 복사한다.
+```
+$ roscd kobuki_hokuyo/launch/includes
+$ roscp kobuki_gazebo robot.launch.xml .
+```
 
 
 
