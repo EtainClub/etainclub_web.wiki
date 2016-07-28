@@ -33,4 +33,4 @@ ROS 사용에 있어서 노하우가 담긴 강좌를 공개한다. 강좌의 �
 2. [Colored 3D Mapping](ROS-Nav-강좌2) (예정)
 
 ### 강좌 3. MISC (Kinetic)
-1. [Kobuki에 RPLIDAR 모델 추가하기](ROS-Kinectic-강좌1)
+1. [Kobuki 모델에 Hokuyo 센서 모델 추가하기](ROS-Kinectic-강좌1)
