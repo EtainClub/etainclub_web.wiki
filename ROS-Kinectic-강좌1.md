@@ -58,7 +58,7 @@ Hokuyo URDF 모델을 hokuyo.urdf.xacro이라는 이름으로 아래와 같이 �
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
-          <mesh filename="package://dqn_sim/urdf/meshes/hokuyo.dae"/>
+          <mesh filename="package://kobuki_hokuyo/urdf/meshes/hokuyo.dae"/>
         </geometry>
       </visual>
 
