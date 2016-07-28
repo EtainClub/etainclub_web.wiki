@@ -84,10 +84,10 @@ Hokuyo URDF 모델을 hokuyo.urdf.xacro이라는 이름으로 아래와 같이 �
       <ray>
         <scan>
           <horizontal>
-            <samples>360</samples>
+            <samples>720</samples>
             <resolution>1</resolution>
-            <min_angle>-3.1415926</min_angle>
-            <max_angle>3.1415926</max_angle>
+            <min_angle>-1.570796</min_angle>
+            <max_angle>1.570796</max_angle>
           </horizontal>
         </scan>
         <range>
@@ -137,10 +137,10 @@ kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들�
 ```
 
 ## gazebo world 파일 생성
-gazebo를 실행시켜서 Edit -> Building Editor를 클릭하여 world 모델을 만든다.
 ```
 $ gazebo
 ```
+gazebo를 실행시켜서 Edit -> Building Editor를 클릭하여 world 모델을 만든다. 여기서 world 파일명은 simple.world로 하였다.
 아래와 같이 간단한 모델을 만든다. 만들 때 한가지 팁은 wall의 시작 위치들을 직접 입력하여 모델의 위치를 잡는 것이다.
 나중에 kobuki 초기 위치 설정등에 유용하게 쓸 수 있다. 참고로 본 강좌에서는 world의 시작점을 (0,0)으로 설정하였다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/kinetic/simple.png)
@@ -193,4 +193,11 @@ $ touch kobuki_hokuyo.launch
   <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml"/>
 </launch>
 ```
+
+위 launch 파일을 실행한다.
+```
+$ roslaunch kobuki_hokuyo kobuki_hokuyo.launch
+```
+그러면 아래와 같이 kobuki base에 hokuyo 센서 모델이 추가된 것을 확인할 수 있다. 파란색 rays는 visualize 옵션을 false하면 사라진다.
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/kinetic/kobuki_hokuyo.png)
 
