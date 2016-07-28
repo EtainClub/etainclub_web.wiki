@@ -1,4 +1,4 @@
-# Kobuki 모델에 Hokuyo 센서 모델 추가하기서
+# Kobuki 모델에 Hokuyo 센서 모델 추가하기
 이번 강좌는 ROS Indigo에서 했던 내용을 Kinectic 버전으로 수정한다.
 
 ## 준비 사항
@@ -113,6 +113,12 @@ Hokuyo URDF 모델을 hokuyo.urdf.xacro이라는 이름으로 아래와 같이 �
   </gazebo>
   </xacro:macro>
 </robot>
+```
+kobuki.urdf.xacro를 열어서 아래와 같은 세 곳에서 meshes 파일의 위치만 변경하고 저장한다.
+```
+<mesh filename="package://kobuki_hokuyo/urdf/meshes/main_body.dae" />
+<mesh filename="package://kobuki_hokuyo/urdf/meshes/wheel.dae"/>
+<mesh filename="package://kobuki_hokuyo/urdf/meshes/wheel.dae"/>
 ```
 
 kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들고 아래와 같이 수정하여 위에서 생성한 Hokuyo 모델을 include한다. 이 때 사용되는 urdf 파일들은 새로 생성한 패키지의 파일들이다.
