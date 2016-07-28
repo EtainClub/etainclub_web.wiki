@@ -26,6 +26,7 @@ Kobuki의 URDF를 변경할 것이므로, 변경할 URDF 파일을 자신의 pac
 $ roscd kobuki_description/urdf
 $ cp * ~/catkin_ws/src/kobuki_hokuyo/urdf
 ```
+hokuyo 센서 모델의 mesh파일을 [이곳](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example/meshes)에서 복사하여 urdf/meshes 디렉터리 밑에 저장한다.
 
 ## Hokuyo 모델 생성
 생성에 [이곳](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example)를 참고하였다.
@@ -136,7 +137,7 @@ gazebo를 실행시켜서 Edit -> Building Editor를 클릭하여 world 모델�
 $ gazebo
 ```
 아래와 같이 간단한 모델을 만든다. 만들 때 한가지 팁은 wall의 시작 위치들을 직접 입력하여 모델의 위치를 잡는 것이다.
-나중에 kobuki 초기 위치 설정등에 유용하게 쓸 수 있다.
+나중에 kobuki 초기 위치 설정등에 유용하게 쓸 수 있다. 참고로 본 강좌에서는 world의 시작점을 (0,0)으로 설정하였다.
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/kinetic/simple.png)
 
 ## gazebo 파일 준비
@@ -145,6 +146,46 @@ kobuki_gazebo 패키지에서 아래와 같이 robot.launch.xml 파일을 복사
 $ roscd kobuki_hokuyo/launch/includes
 $ roscp kobuki_gazebo robot.launch.xml .
 ```
+robot.launch.xml 파일을 열어서 아래와 같이 새로 생성한 패키지를 사용하고 kobuki_standalone.urdf.xacro를 위에서 생성한 kobuki_hokuyo.urdf.xacro로 변경한다.
+또한, kobuki의 시작점을 설정한다. 여기서는 1.5, 1.5, 0.0 으로 하였다.
+```
+<!--
+  Spawns Kobuki inside a Gazebo simulation
+  -->
+<launch>
+  <arg name="robot_name" value="mobile_base"/>
+  <param name="robot_description"
+        command="$(find xacro)/xacro.py '$(find kobuki_hokuyo)/urdf/kobuki_hokuyo.urdf.xacro'"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_$(arg robot_name)" 
+        args="-x 1.5 -y 1.5 -z 0 -unpause -urdf -param robot_description -model $(arg robot_name)" respawn="false">
+  </node>
+  
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" type="double" value="30.0" />
+  </node>
+  
+  <node pkg="nodelet" type="nodelet" name="$(arg robot_name)_nodelet_manager" args="manager"/>
+</launch>
+```
 
-
+마지막으로, 위에서 생성한 gazebo world로 hokuyo가 부착된 kobuki 모델을 gazebo에서 spawn하는 launch 파일을 만든다.
+```
+$ roscd kobuki_hokuyo/launch
+$ touch kobuki_hokuyo.launch
+```
+그 다음 kobuki_hokuyo.launch 파일에 다음과 같이 내용을 입력한다.
+```
+<!-- Launches Kobuki Gazebo simulation in an empty world -->
+<launch>
+  <!-- start Gazebo with an empty world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="debug" value="false"/>
+    <arg name="world_name" value="$(find kobuki_hokuyo)/worlds/simple.world"/>
+  </include>
+  
+  <!-- spawn the robot -->
+  <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml"/>
+</launch>
+```
 
