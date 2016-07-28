@@ -108,7 +108,7 @@ Hokuyo URDF 모델을 hokuyo.urdf.xacro이라는 이름으로 아래와 같이 �
 </robot>
 ```
 
-kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들고 아래와 같이 수정하여 위에서 생성한 Hokuyo 모델을 include한다.
+kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들고 아래와 같이 수정하여 위에서 생성한 Hokuyo 모델을 include한다. 이 때 사용되는 urdf 파일들은 새로 생성한 패키지의 파일들이다.
 ```
 <!-- kobuki_hokuyo.urdf.xacro -->
 <?xml version="1.0"?>
@@ -119,9 +119,9 @@ kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들�
        xmlns:xacro="http://ros.org/wiki/xacro">
 
   <!-- Defines the kobuki component tag. -->
-  <xacro:include filename="$(find kobuki_description)/urdf/kobuki.urdf.xacro" />
+  <xacro:include filename="$(find kobuki_hokuyo)/urdf/kobuki.urdf.xacro" />
   <!-- include hokuyo model and set its pose -->
-  <xacro:include filename="$(find dqn_sim)/urdf/rplidar.urdf.xacro"/>
+  <xacro:include filename="$(find kobuki_hokuyo)/urdf/hokuyo.urdf.xacro"/>
 		<xacro:sensor_hokuyo name="laser" parent="base_link">
         <origin xyz="0 0 0.12" rpy="0 0 0"/>
     </xacro:sensor_hokuyo>
