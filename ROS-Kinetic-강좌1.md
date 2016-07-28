@@ -27,10 +27,10 @@ Kobuki의 URDF를 변경할 것이므로, 변경할 URDF 파일을 자신의 pac
 $ roscd kobuki_description/urdf
 $ cp * ~/catkin_ws/src/kobuki_hokuyo/urdf
 ```
-kobuki_description에서 kobuki mesh 파일들을 복사한다.
+kobuki_description에서 kobuki meshes 파일 및 images 파일을 복사한다.
 ```
-$ roscd kobuki_description/meshes
-$ cp *.dae ~/catkin_ws/src/kobuki_hokuyo/urdf/meshes/
+$ roscd kobuki_description
+$ cp -r meshes/ ~/catkin_ws/src/kobuki_hokuyo/urdf/meshes/
 ```
 hokuyo 센서 모델의 mesh파일을 [이곳](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example/meshes)에서 복사하여 urdf/meshes 디렉터리 밑에 저장한다.
 
