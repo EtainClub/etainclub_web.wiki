@@ -127,7 +127,6 @@ kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들�
         <origin xyz="0 0 0.12" rpy="0 0 0"/>
     </xacro:sensor_hokuyo>
   <kobuki/>
-  <kobuki/>
 </robot>
 ```
 
