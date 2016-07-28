@@ -112,7 +112,7 @@ kobuki_standalone.urdf.xacro를 복사하여 kobuki_hokuyo.urdf.xacro을 만들�
 ```
 <!-- kobuki_hokuyo.urdf.xacro -->
 <?xml version="1.0"?>
-<robot name="kobuki_standalone"
+<robot name="kobuki_hokuyo"
        xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor"
        xmlns:controller="http://playerstage.sourceforge.net/gazebo/xmlschema/#controller"
        xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
