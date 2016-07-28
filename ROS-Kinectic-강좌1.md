@@ -1,4 +1,4 @@
-# Kobuki 모델에 Laser 모델 추가하기
+# Kobuki 모델에 Hokuyo 센서 모델 추가하기서
 이번 강좌는 ROS Indigo에서 했던 내용을 Kinectic 버전으로 수정한다.
 [참고 사이트](https://github.com/DaikiMaekawa/sandbox/tree/master/robot_model_example)
 
@@ -13,7 +13,7 @@ $ git checkout kinetic
 이번 강좌를 위해서 package를 하나 만든다.
 ```
 $ cd ~/cakin_ws/src
-$ catkin_create_pkg kobuki_rplidar
+$ catkin_create_pkg kobuki_hokuyo
 ```
 
 ## Kobuki URDF 준비
