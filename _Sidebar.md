@@ -11,7 +11,7 @@
 * [소프트웨어](https://github.com/EtainClub/etainclub/wiki/소프트웨어)
   * [ROS](https://github.com/EtainClub/etainclub/wiki/ROS)
   * [Web](https://github.com/EtainClub/etainclub/wiki/Web)
-  * [C/C++](https://github.com/EtainClub/etainclub/wiki/CPP)
+  * [C](https://github.com/EtainClub/etainclub/wiki/C_opt)
   * [리눅스](https://github.com/EtainClub/etainclub/wiki/리눅스)
   * [안드로이드](https://github.com/EtainClub/etainclub/wiki/안드로이드)
   * [HTM](https://github.com/EtainClub/etainclub/wiki/HTM)
