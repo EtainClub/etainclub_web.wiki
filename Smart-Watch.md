@@ -45,6 +45,10 @@ First, you can check the result of the rooting here:
 - Copy the zip file in the sd card of your watch where you want. e.g. Downloads
 
 ### 7. Install the zip in the TWRP recovery
+- Run the ADB and reboot with recovery mode. In Windows, you can run 'cmd', and then type the following command:
+```
+adb reboot recovery 
+```
 
 
 
