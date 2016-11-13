@@ -35,8 +35,12 @@ First, you can check the result of the rooting here:
 - Run SP Flash Tool (flash_tool.exe)
 - Set Options as follows:
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/SP_Flash_Tool1.PNG)
+- Select the "MT6580_Android_scatter-Zeblaze-Blitz.txt" file for the Scatter-loading File under the twrp-3021-Blitz folder
+- Make sure that the 'Download Only" option in the SP Flash Tool as follows 
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/SP_Flash_Tool2.jpg)
-- 
+- Click the "Download" icon
+- Power off your watch and connect the watch to PC using the charger
+- Wait until the process completes and a "Download ok" box will appear with green tick
 - Refer to [this site](https://plus.google.com/108572789085188517079/posts/1tXuV2fQy2p) for dowloading
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041) for installation
 
@@ -57,7 +61,7 @@ First, you can check the result of the rooting here:
 ```
 adb reboot recovery 
 ```
-- Then the watch will be in TWRP recovery mode
+- Then the watch will be in TWRP recovery mode. If not, try again the "adb reboot recovery"
 - In the TWRP recovery mode, select Install -> Install Zip and select the zip file where you copied
 - Make sure that the "Zip signature verification" is unchecked
 - Finally confirm the installation
