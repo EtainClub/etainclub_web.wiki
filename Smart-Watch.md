@@ -38,6 +38,7 @@ First, you can check the result of the rooting here:
 ### 5. Download and Install ADB and Fastboot tools
 - You can download the tool program [here](http://downloadmirror.co/29Xn/adb-setup-1.4.3.exe)
 - Refer to [this site](http://www.theandroidsoul.com/how-to-install-adb-and-fastboot-with-drivers-on-windows-quickest-setup) for installing the program
+- Enable USB debugging on the developer setting of your watch
 
 ### 6. Copy the rooted rom to your watch
 - You can download the [rooted rom](https://mega.nz/#!949HwbaR!QZcyrsgsZv2XCqedCQKllYJRUyxIV66_5y_m5rWfrMw). It is created on 13-10-2016.
@@ -45,10 +46,13 @@ First, you can check the result of the rooting here:
 - Copy the zip file in the sd card of your watch where you want. e.g. Downloads
 
 ### 7. Install the zip in the TWRP recovery
+- Power off your watch
+- Connect your watch to PC using the charger
 - Run the ADB and reboot with recovery mode. In Windows, you can run 'cmd', and then type the following command:
 ```
 adb reboot recovery 
 ```
+- Then the watch will be in TWRP recovery mode
 
 
 
