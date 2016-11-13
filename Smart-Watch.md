@@ -15,7 +15,9 @@ First, you can check the result of the rooting here:
 2. Download and Install "Blitz USB Driver"
 3. Install SP Flash tool
 4. Download and Install the custom rom with TWRP
-5. 
+5. Download and Install ADB and Fastboot tools
+6. Copy the rooted rom to your watch
+7. Install the zip in the TWRP recovery
 
 ### 1. Backup your device or Download the Stock Rom
 - In my case, I just downloaded the stock rom from [here](https://drive.google.com/file/d/0B_aePGrdzmzXTkJCd05tU0ZiWEE/view)
@@ -25,10 +27,24 @@ First, you can check the result of the rooting here:
 - The usb driver is included in the zip file.
 
 ### 3. Install SP Flash tool. 
-- I downloaded the newest version (here)[http://xiaomitips.com/download/sp-flash-tool]
+- You can download the newest version (here)[http://xiaomitips.com/download/sp-flash-tool]
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041)
 
 ### 4. Download and Install the custom rom with TWRP
 - You can download the (TWRP 3.0.2-1)[https://mega.nz/#!y801DZhZ!teikMCuzLBU65kGZMMhNQ1ZC7jftge3KorNML2GDOxA]
 - Refer to [this site](https://plus.google.com/108572789085188517079/posts/1tXuV2fQy2p) for dowloading
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041) for installation
+
+### 5. Download and Install ADB and Fastboot tools
+- You can download the tool program [here](http://downloadmirror.co/29Xn/adb-setup-1.4.3.exe)
+- Refer to [this site](http://www.theandroidsoul.com/how-to-install-adb-and-fastboot-with-drivers-on-windows-quickest-setup) for installing the program
+
+### 6. Copy the rooted rom to your watch
+- You can download the [rooted rom](https://mega.nz/#!949HwbaR!QZcyrsgsZv2XCqedCQKllYJRUyxIV66_5y_m5rWfrMw). It is created on 13-10-2016.
+- You should have enough sd card space in your watch to copy the file. It is about 445MB. In my case, I had to uninstall apps and uninstall the updates of the default apps such as Google Play Service.
+- Copy the zip file in the sd card of your watch where you want. e.g. Downloads
+
+### 7. Install the zip in the TWRP recovery
+
+
+
