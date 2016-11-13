@@ -78,6 +78,4 @@ adb reboot recovery
 
 ### Troubleshootings
 - If your watch became bricked, please do the following (refer to [this](http://forum.xda-developers.com/smartwatch/other-smartwatches/unofficial-zeblaze-blitz-3g-users-thread-t3425017/page36)):
-```
-Hold power botton for a while, when your phone give balck screen release power botton, your blitz back to charger mode, now you need flash a rom.
-```
+> Hold power botton for a while, when your phone give balck screen release power botton, your blitz back to charger mode, now you need flash a rom.
