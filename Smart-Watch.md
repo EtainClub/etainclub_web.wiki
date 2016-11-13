@@ -23,7 +23,7 @@ First, you can check the result of the rooting here:
 - In my case, I just downloaded the stock rom from [here](https://drive.google.com/file/d/0B_aePGrdzmzXTkJCd05tU0ZiWEE/view)
 
 ### 2. Download and Install "Blitz USB Driver"
-- You can download the driver (here)[https://drive.google.com/file/d/0B_aePGrdzmzXTkJCd05tU0ZiWEE/view]
+- You can download the driver [here](https://drive.google.com/file/d/0B_aePGrdzmzXTkJCd05tU0ZiWEE/view)
 - The usb driver is included in the zip file.
 
 ### 3. Install SP Flash tool. 
