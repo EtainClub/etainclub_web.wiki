@@ -32,6 +32,11 @@ First, you can check the result of the rooting here:
 
 ### 4. Download and Install the custom rom with TWRP
 - You can download the (TWRP 3.0.2-1)[https://mega.nz/#!y801DZhZ!teikMCuzLBU65kGZMMhNQ1ZC7jftge3KorNML2GDOxA]
+- Run SP Flash Tool (flash_tool.exe)
+- Set Options as follows:
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/SP_Flash_Tool1.PNG)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/SP_Flash_Tool2.jpg)
+- 
 - Refer to [this site](https://plus.google.com/108572789085188517079/posts/1tXuV2fQy2p) for dowloading
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041) for installation
 
@@ -46,16 +51,24 @@ First, you can check the result of the rooting here:
 - Copy the zip file in the sd card of your watch where you want. e.g. Downloads
 
 ### 7. Install the zip in the TWRP recovery
-- Power off your watch
+- Make sure that your watch is on
 - Connect your watch to PC using the charger
 - Run the ADB and reboot with recovery mode. In Windows, you can run 'cmd', and then type the following command:
 ```
 adb reboot recovery 
 ```
 - Then the watch will be in TWRP recovery mode
+- In the TWRP recovery mode, select Install -> Install Zip and select the zip file where you copied
+- Make sure that the "Zip signature verification" is unchecked
+- Finally confirm the installation
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/TWRP1.jpg)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/TWRP2.jpg)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/TWRP3.jpg)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/TWRP4.jpg)
+![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/TWRP5.jpg)
 
 ### Cautions
-- After rooting, Do not change icon setting
-- After rooting, calling from history does not work
+- After rooting, Do not change the "App List Style" in the setting. When I did, the watch became dead. So, I had to re-install the rooted rom.
+- After rooting, calling from history does not work. But calling from contact list seems working.
 
 
