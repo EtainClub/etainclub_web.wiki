@@ -43,6 +43,7 @@ First, you can check the result of the rooting here:
 - Wait until the process completes and a "Download ok" box will appear with green tick
 - Refer to [this site](https://plus.google.com/108572789085188517079/posts/1tXuV2fQy2p) for dowloading
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041) for installation
+- You might want to use [Android One Toolkit](http://forum.xda-developers.com/crossdevice-dev/android-one-general/toolbox-android-one-toolkit-one-click-t3030165)
 
 ### 5. Download and Install ADB and Fastboot tools
 - You can download the tool program [here](http://downloadmirror.co/29Xn/adb-setup-1.4.3.exe)
@@ -76,7 +77,7 @@ adb reboot recovery
 - After rooting, calling from history does not work. But calling from contact list seems working.
 
 ### Troubleshootings
-- If your watch became bricked, please do the following (refer to [this](http://forum.xda-developers.com/smartwatch/other-smartwatches/unofficial-zeblaze-blitz-3g-users-thread-t3425017/page36):
+- If your watch became bricked, please do the following (refer to [this](http://forum.xda-developers.com/smartwatch/other-smartwatches/unofficial-zeblaze-blitz-3g-users-thread-t3425017/page36)):
 ```
 Hold power botton for a while, when your phone give balck screen release power botton, your blitz back to charger mode, now you need flash a rom.
 ```
