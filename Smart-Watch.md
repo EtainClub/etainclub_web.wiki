@@ -54,5 +54,8 @@ adb reboot recovery
 ```
 - Then the watch will be in TWRP recovery mode
 
+### Cautions
+- After rooting, Do not change icon setting
+- After rooting, calling from history does not work
 
 
