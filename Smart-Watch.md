@@ -27,11 +27,11 @@ First, you can check the result of the rooting here:
 - The usb driver is included in the zip file under the "com_v1.12.50.0" folder.
 
 ### 3. Install SP Flash tool. 
-- You can download the newest version (here)[http://xiaomitips.com/download/sp-flash-tool]
+- You can download the newest version [here](http://xiaomitips.com/download/sp-flash-tool)
 - Refer to [this site](http://forum.xda-developers.com/k3-note/general/sp-flash-tool-tutorial-to-install-twrp-t3346041)
 
 ### 4. Download and Install the custom rom with TWRP
-- You can download the (TWRP 3.0.2-1)[https://mega.nz/#!y801DZhZ!teikMCuzLBU65kGZMMhNQ1ZC7jftge3KorNML2GDOxA]
+- You can download the [TWRP 3.0.2-1](https://mega.nz/#!y801DZhZ!teikMCuzLBU65kGZMMhNQ1ZC7jftge3KorNML2GDOxA)
 - Run SP Flash Tool (flash_tool.exe)
 - Set Options as follows:
 ![](https://github.com/EtainClub/etainclub/blob/master/assets/img/gears/SP_Flash_Tool1.PNG)
