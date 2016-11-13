@@ -24,7 +24,7 @@ First, you can check the result of the rooting here:
 
 ### 2. Download and Install "Blitz USB Driver"
 - You can download the driver [here](https://drive.google.com/file/d/0B_aePGrdzmzXTkJCd05tU0ZiWEE/view)
-- The usb driver is included in the zip file.
+- The usb driver is included in the zip file under the "com_v1.12.50.0" folder.
 
 ### 3. Install SP Flash tool. 
 - You can download the newest version (here)[http://xiaomitips.com/download/sp-flash-tool]
