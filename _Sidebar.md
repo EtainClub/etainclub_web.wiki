@@ -22,6 +22,7 @@
   * [이더리움](https://github.com/EtainClub/etainclub/wiki/이더리움)
 * [초과학](https://github.com/EtainClub/etainclub/wiki/초과학)
   * [신경](https://github.com/EtainClub/etainclub/wiki/신경)
+  * [양자역학](https://github.com/EtainClub/etainclub/wiki/양자역학)
   * [치료](https://github.com/EtainClub/etainclub/wiki/치료)
   * [유체이탈](https://github.com/EtainClub/etainclub/wiki/유체이탈)
   * [시공간](https://github.com/EtainClub/etainclub/wiki/시공간)
