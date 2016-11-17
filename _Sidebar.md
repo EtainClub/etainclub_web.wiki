@@ -21,6 +21,7 @@
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
   * [이더리움](https://github.com/EtainClub/etainclub/wiki/이더리움)
 * [초과학](https://github.com/EtainClub/etainclub/wiki/초과학)
+  * [신경](https://github.com/EtainClub/etainclub/wiki/신경)
   * [치료](https://github.com/EtainClub/etainclub/wiki/치료)
   * [유체이탈](https://github.com/EtainClub/etainclub/wiki/유체이탈)
   * [시공간](https://github.com/EtainClub/etainclub/wiki/시공간)
