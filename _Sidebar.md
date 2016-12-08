@@ -17,7 +17,7 @@
   * [HTM](https://github.com/EtainClub/etainclub/wiki/HTM)
 * [경제](https://github.com/EtainClub/etainclub/wiki/경제)
   * [프라우트](https://github.com/EtainClub/etainclub/wiki/프라우트)
-  * [지역공동체](https://github.com/EtainClub/etainclub/wiki/지역공동체)
+  * [지역공동체](https://github.com/EtainClub/etainclub/wiki/초생명-공동체)
   * [비트코인](https://github.com/EtainClub/etainclub/wiki/비트코인)
   * [이더리움](https://github.com/EtainClub/etainclub/wiki/이더리움)
 * [초과학](https://github.com/EtainClub/etainclub/wiki/초과학)
