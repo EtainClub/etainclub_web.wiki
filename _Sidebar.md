@@ -19,7 +19,6 @@
   * [프라우트](https://github.com/EtainClub/etainclub/wiki/프라우트)
   * [지역공동체](https://github.com/EtainClub/etainclub/wiki/초생명-공동체)
   * [가상화폐](https://github.com/EtainClub/etainclub/wiki/가상화폐)
-  * [이더리움](https://github.com/EtainClub/etainclub/wiki/이더리움)
 * [초과학](https://github.com/EtainClub/etainclub/wiki/초과학)
   * [신경학](https://github.com/EtainClub/etainclub/wiki/신경학)
   * [양자역학](https://github.com/EtainClub/etainclub/wiki/양자역학)
