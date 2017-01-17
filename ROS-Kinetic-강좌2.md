@@ -99,5 +99,79 @@ kobuki_hokoyo_black.urdf.xacro파일을 열면 아래와 같다.
   <node pkg="nodelet" type="nodelet" name="$(arg robot_name)_nodelet_manager" args="manager"/>
 </launch>
 ```
+argument가 어떻게 사용되고 있는지 주의깊게 살펴본다. ``<param name="robot_description"`` 태그에서 위에서 생성한 hokuyo센서가 부착된 색깔별 kobuki urdf 모델을 불러들이고 있다. 그리고 ``<node pkg="gazebo_ros" ..>``에서 로봇의 초기 위치와 robot_name이 설정되는 것을 확인한다.
+
+## Multiple robots launch
+위에서 생성한 robot.launch.xml파일을 로봇 수 만큼 불러들이도록 아래와 같이 multi-robots.launch.xml 이름으로 파일을 생성하여 내용을 추가한다.
+```
+<launch>
+
+  <!-- BEGIN ROBOT 0. index starts from zero to coinside with the array index in the code-->
+  <group ns="robot_0">
+    <param name="tf_prefix" value="robot_0" />
+    <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml" >
+      <arg name="init_pose" value="-x 0.5 -y 0.5 -z 0" />
+      <arg name="robot_name"  value="robot_0" />
+      <arg name="color" value="black" />
+    </include>
+  </group>
+
+  <!-- BEGIN ROBOT 1-->
+  <group ns="robot_1">
+    <param name="tf_prefix" value="robot_1" />
+    <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml" >
+      <arg name="init_pose" value="-x 2.5 -y 0.5 -z 0" />
+      <arg name="robot_name"  value="robot_1" />
+      <arg name="color" value="blue" />
+    </include>
+  </group>
+
+  <!-- BEGIN ROBOT 2-->
+  <group ns="robot_2">
+    <param name="tf_prefix" value="robot_2" />
+    <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml" >
+      <arg name="init_pose" value="-x 2.5 -y 2.5 -z 0" />
+      <arg name="robot_name"  value="robot_2" />
+      <arg name="color" value="green" />
+    </include>
+  </group>
+
+  <!-- BEGIN ROBOT 3-->
+  <group ns="robot_3">
+    <param name="tf_prefix" value="robot_3" />
+    <include file="$(find kobuki_hokuyo)/launch/includes/robot.launch.xml" >
+      <arg name="init_pose" value="-x 0.5 -y 2.5 -z 0" />
+      <arg name="robot_name"  value="robot_3" />
+      <arg name="color" value="white" />
+    </include>
+  </group>
+
+</launch>
+```
+위 코드에서 4대의 로봇이 생성된다. 각각의 로봇을 구별하기 위해 ``<group ns="robot_0">``를 사용했다. 그리고 편의를 위해 group 네임스페이스와 로봇이름을 동일하게 했다. 또한 robot index를 0부터 하여 code에서 robot 배열 index와 맞췄다. 또한 robot_name에 언더바를 넣어 robot_name 파싱할 때 편리하게 했다.
+``<param name="tf_prefix" value="robot_0" />`` 태그로 인해서 각 로봇과 관련한 topics은 접두에 "robot_0"과 같이 robot_name이 붙어서 publish 된다.
+
+## gazebo launch
+드디어 모든 준비가 끝났다. 이제 gazebo의 world와 multiple kobuki 로봇들을 불러들이는 launch 파일을 multiple_kobuki.launch 파일이란 이름으로 생성하고 아래와 같이 내용을 입력한다.
+```
+<!-- Launches Kobuki Gazebo simulation in an empty world -->
+<launch>
+  <!-- start Gazebo with an empty world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="debug" value="false"/>
+    <arg name="world_name" value="$(find kobuki_hokuyo)/worlds/simple.world"/>
+  </include>
+  
+  <!-- include multiple robots -->
+  <include file="$(find kobuki_hokuyo)/launch/includes/multi-robots.launch.xml"/>
+
+</launch>
+```
+위 코드를 보면 위에서 생성한 ``<include file="$(find kobuki_hokuyo)/launch/includes/multi-robots.launch.xml"/>`` 파일을 include하고 있다.
+자 이제 아래와 같이 launch 해보자.
+```
+$ roslaunch kobuki_hokuyo multiple_kobuki.launch
+```
 
 
