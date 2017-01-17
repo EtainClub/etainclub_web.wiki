@@ -174,4 +174,52 @@ argument가 어떻게 사용되고 있는지 주의깊게 살펴본다. ``<param
 $ roslaunch kobuki_hokuyo multiple_kobuki.launch
 ```
 
-
+간혹 launch 시에 segment fault 에러가 발생하기도 하는데, 다시 실행하면 된다.
+실행 후 아래와 같이 topic list를 출력해 보면, 각 로봇별 topic이 구별되는 것을 알 수 있다. 따라서 소스코드에서는 robot_name과 함께 topic을 수신하여 처리하면 된다. 예를 들어 robot_1의 odometry는 /robot_1/odom topic을 수신하면 된다.
+```
+$ rostopic list
+/clock
+/gazebo/link_states
+/gazebo/model_states
+/gazebo/parameter_descriptions
+/gazebo/parameter_updates
+/gazebo/set_link_state
+/gazebo/set_model_state
+/robot_0/joint_states
+/robot_0/mobile_base/commands/motor_power
+/robot_0/mobile_base/commands/reset_odometry
+/robot_0/mobile_base/commands/velocity
+/robot_0/mobile_base/events/bumper
+/robot_0/mobile_base/events/cliff
+/robot_0/mobile_base/sensors/imu_data
+/robot_0/odom
+/robot_1/joint_states
+/robot_1/mobile_base/commands/motor_power
+/robot_1/mobile_base/commands/reset_odometry
+/robot_1/mobile_base/commands/velocity
+/robot_1/mobile_base/events/bumper
+/robot_1/mobile_base/events/cliff
+/robot_1/mobile_base/sensors/imu_data
+/robot_1/odom
+/robot_2/joint_states
+/robot_2/mobile_base/commands/motor_power
+/robot_2/mobile_base/commands/reset_odometry
+/robot_2/mobile_base/commands/velocity
+/robot_2/mobile_base/events/bumper
+/robot_2/mobile_base/events/cliff
+/robot_2/mobile_base/sensors/imu_data
+/robot_2/odom
+/robot_3/joint_states
+/robot_3/mobile_base/commands/motor_power
+/robot_3/mobile_base/commands/reset_odometry
+/robot_3/mobile_base/commands/velocity
+/robot_3/mobile_base/events/bumper
+/robot_3/mobile_base/events/cliff
+/robot_3/mobile_base/sensors/imu_data
+/robot_3/odom
+/rosout
+/rosout_agg
+/scan
+/tf
+/tf_static
+'''
