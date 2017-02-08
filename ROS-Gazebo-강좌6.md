@@ -584,7 +584,7 @@ void MRS::scanCB( const sensor_msgs::LaserScanConstPtr& _scan )
   ScanRanges ranges;
   for( int i=0; i<_scan->ranges.size(); i++ )
   {
-    // filter out (set max range) shorter or farther ranges because the slam does not want them
+    // filter out (set max range) shorter or farther ranges 
     if( _scan->ranges[i] < _scan->range_min || _scan->ranges[i] > params_.max_range || std::isnan(_scan->ranges[i]) )
       ranges.push_back( params_.max_range );
     else
