@@ -1,6 +1,9 @@
 # Kobuki 4대 주행을 위한 ROS Wrapping 클래스 만들기
 [Kobuki Robot 클래스 생성하기](ROS-Kinectic-강좌3)에서 생성한 로봇 클래스에 필요한 scan 데이터 및 odom 데이터를 수신하여 전달하고, 로봇의 속도 명령 topic을 publish하는 역할을 담당하는 ROS wrapping 클래스를 작성한다. 이 클래스는 별도의 헤더파일을 생성하지 않고, multi_robots.sim.cpp라는 파일에 모두 구현한다.
 
+## 결과 동영상
+[![](https://img.youtube.com/vi/v=c_QxPu-2Ado/0.jpg)](https://www.youtube.com/watch?v=c_QxPu-2Ado)
+
 ## Include files
 구현에 필요한 includes를 작성한다.
 ```
