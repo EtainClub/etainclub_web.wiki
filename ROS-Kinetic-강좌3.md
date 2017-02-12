@@ -1,5 +1,5 @@
 # Kobuki Robot 클래스 생성하기
-ROS Gazebo 강좌8에서 로봇(터틀봇) 한 대에 대해서 장애물 회피 주행 코드를 생성하였는데, 이번 강좌에서는 4대의 로봇(Kobuki, 거북이)의 장애물 회피 주행 코드를 작성한다. 
+ROS Gazebo 강좌8에서 로봇(터틀봇) 한 대에 대해서 장애물 회피 주행 코드를 생성하였는데, 이번 강좌에서는 4대의 로봇(Kobuki, 거북이)의 장애물 회피 주행 코드를 작성한다. 이번 강좌에서는 각 로봇 주행에 대한 부분을 별도의 클래스로 만들고, 여러 대의 로봇 객체를 생성하고 관리하는 ROS Wrapping 클래스를 만들 것이다. 로봇 주행에 대한 클래스는 ROS와 무관하게 작성할 것이다. 단 편의상 ROS의 데이터 타입을 위해 ROS 인크루드는 몇 개 사용할 것이다.
 
 ## 읽기 전에
 본 강좌는 강좌 1. Gazebo Mobile Robot Simulation의 [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)의 내용을 수정하여 작성한 것이다. 강좌 1에서는 한대의 Turtlebot에 대해서 장애물 회피를 구현하였고, 이번 강좌는 4대의 Kobuki에 대해서 장애물 회피를 구현하였다. 주의할 것은 터틀봇과 거북이의 스캔 데이터의 인덱싱이 다르다. 터틀봇은 로봇의 오른쪽부터 인덱싱되고, 거북이는 왼쪽부터 인덱싱된다. 4대 구현에 있어서 Gazebo 쪽인지 구현 코드 쪽인지 불안정하여 에러가 발생할 수 있다.
@@ -9,7 +9,7 @@ ROS Gazebo 강좌8에서 로봇(터틀봇) 한 대에 대해서 장애물 회피
 
 ## robot.h 
 cpp파일에 모든 코드를 넣기에는 분량이 있어서 별도의 클래스 헤더파일을 만든다.
-로봇 클래스는 robot.h와 robot.cpp로 되어 있다.
+로봇 클래스는 robot.h와 robot.cpp로 되어 있다. 대부분의 내용이 [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)의 MRS 클래스와 유사하다.
 
 ```
 #ifndef __ROBOT_H__
@@ -203,4 +203,210 @@ private:
 #endif  # end of #ifndef __ROBOT_H__
 ```
 
+## robot.cpp
+### Robot 클래스 생성자, 소멸자
+```
+#include "multi_robots_sim/robot.h"
 
+Robot::Robot()
+: params_set_(false)
+, scan_count_(0)
+{
+  // reset the obstacle bit set
+  obs_bits_.reset();
+  // initial driving state is normal drive
+  driving_state_= DRIVE;
+}
+
+Robot::~Robot()
+{
+}
+``` 
+
+### 로봇 주행에 관련된 parameter 설정
+ROS Wrapping 클래스에서 아래 함수를 호출하여 각 로봇의 파라미터를 설정하게 된다.
+```
+/*
+ * Set parameters
+ */
+void Robot::setParams( const MRSParams &_params )
+{
+  // set parameters
+  params_= _params;
+  params_set_= true;
+}
+```
+
+### Scan 처리 함수
+ROS Wrapping 클래스에서 각 로봇의 scan topic를 수신하여 각 로봇별로 scan data를 처리하는 함수이다.
+```
+/*
+ * Process a scan
+ */
+void Robot::processScan( const ScanRanges &_ranges, geometry_msgs::Pose2D _odom_pose, geometry_msgs::Twist* _velocity )
+{
+  // check if the parameters are set
+  if( !params_set_ )
+  {
+    ROS_WARN( "paramseters are not set" );
+    return;
+  }
+
+  // determine obstacle state
+  bool detected= determineObsState( _ranges );
+#if __DEBUG__
+  ROS_INFO( "detected? %d, obstacle state= %s", detected, OBS_STRINGS[obs_state_] );
+  ROS_INFO( "obs_dist left: %.2f, fleft: %.2f, fright: %.2f, right: %.2f", obs_dist_[LEFT], obs_dist_[FLEFT], obs_dist_[FRIGHT], obs_dist_[RIGHT] );
+#endif
+
+  // determine wall following direction or choose one
+  int wf_dir= determineWFDirection();
+  // jump to a branch based on the driving state
+  switch( driving_state_ )
+  {
+  case DRIVE:
+    // obstacle detected?
+    if( detected )
+    {
+      // check if either side of the robot is close to a wall
+      if( obs_dist_[LEFT] <= params_.desired_wf_dist || obs_dist_[RIGHT] <= params_.desired_wf_dist )
+      {
+        // transit to wall following driving
+        driving_state_= DRIVE_WF;
+#if __DEBUG__
+        ROS_WARN( "[DRIVE] --> [DRIVE_WF]" );
+#endif
+        break;
+      }
+      // front obstacle?
+      if( obs_state_ > OBS_FRONT_SECT )
+      {
+        // transit to approaching driving
+        driving_state_= DRIVE_APPROACH;
+        // approach slowly
+        _velocity->linear.x= params_.obs_approach_linvel;
+        _velocity->angular.z= 0.0;
+#if __DEBUG__
+        ROS_WARN( "[DRIVE] --> [DRIVE_APPROACH]" );
+#endif
+
+      }
+      // side obstacle
+      else
+      {
+        // transit to wall following driving
+        driving_state_= DRIVE_WF;
+#if __DEBUG__
+        ROS_WARN( "[DRIVE] --> [DRIVE_WF]" );
+#endif
+      }
+    }
+    else
+    {
+      // drive normally
+      _velocity->linear.x= params_.drive_linvel;
+      _velocity->angular.z= 0.0;
+    }
+    break;
+  case DRIVE_APPROACH:
+#if __DEBUG__
+    ROS_INFO( "[approach] param thresh: %.2f, obs_dist: %.2f", params_.obs_dist_threshs[OBS_SECTION_SIZE], obs_dist_[FLEFT] );
+#endif
+    // check if either side of the robot is close to a wall
+    if( obs_dist_[LEFT] <= params_.desired_wf_dist || obs_dist_[RIGHT] <= params_.desired_wf_dist )
+    {
+      // transit to avoiding driving
+      driving_state_= DRIVE_AVOID;
+      // avoid obstacle by rotating the robot
+      _velocity->linear.x= 0.0;
+      _velocity->angular.z= wf_dir*params_.obs_avoid_angvel;
+#if __DEBUG__
+      ROS_WARN( "[DRIVE_APPROACH] --> [DRIVE_AVOID]" );
+#endif
+      break;
+    }
+    // approaching done? checking the front sections
+    if( obs_dist_[FLEFT] <= params_.obs_dist_threshs[OBS_SECTION_SIZE] ||
+        obs_dist_[FRIGHT] <= params_.obs_dist_threshs[OBS_SECTION_SIZE] )
+    {
+      // transit to avoiding driving
+      driving_state_= DRIVE_AVOID;
+      // let the robot rotate
+      _velocity->linear.x= 0.0;
+      _velocity->angular.z= wf_dir*params_.obs_avoid_angvel;
+#if __DEBUG__
+      ROS_WARN( "[DRIVE_APPROACH] --> [DRIVE_AVOID]" );
+#endif
+    }
+    else
+    {
+      // approach slowly
+      _velocity->linear.x= params_.obs_approach_linvel;
+      _velocity->angular.z= 0.0;
+    }
+    break;
+    // rotate until no front obstacle is detected
+  case DRIVE_AVOID:
+    // keep rotating while front obstacle exists
+    if( obs_dist_[FLEFT] <= params_.obs_dist_threshs[FLEFT] ||
+        obs_dist_[FRIGHT] <= params_.obs_dist_threshs[FRIGHT] )
+    {
+      // rotate the robot just in case ( robot is already rotating)
+      _velocity->linear.x= 0.0;
+      _velocity->angular.z= wf_dir*params_.obs_avoid_angvel;
+      break;
+    }
+    // now no front obstacle
+    // transit to wf
+    driving_state_= DRIVE_WF;
+    // clear the error distance
+    old_dist_error_= 0.0;
+#if __DEBUG__
+    ROS_WARN( "[DRIVE_AVOID] --> [DRIVE_WF]" );
+#endif
+    break;
+  case DRIVE_WF:
+    // no obstacle?
+    if( !detected )
+    {
+      // transit to normal driving state
+      driving_state_= DRIVE;
+#if __DEBUG__
+      ROS_WARN( "[DRIVE_WF] --> [DRIVE]" );
+#endif
+      // exit the wall following state
+      break;
+    }
+    else
+    {
+      // check if either side of the robot is close to a wall.
+      if( obs_dist_[LEFT] <= params_.desired_wf_dist-0.2 || obs_dist_[RIGHT] <= params_.desired_wf_dist-0.2 )
+      {
+        doWallFollowing( wf_dir, params_.desired_wf_dist, _velocity );
+        break;
+      }
+
+      // front obstacle?
+      if( obs_dist_[FLEFT] <= params_.obs_dist_threshs[FLEFT] ||
+          obs_dist_[FRIGHT] <= params_.obs_dist_threshs[FRIGHT] )
+      {
+        // transit to approaching driving
+        driving_state_= DRIVE_APPROACH;
+        // approach slowly
+        _velocity->linear.x= params_.obs_approach_linvel;
+        _velocity->angular.z= 0.0;
+#if __DEBUG__
+        ROS_WARN( "[DRIVE_WF] --> [DRIVE_APPROACH]" );
+#endif
+        break;
+      }
+      // keep wall following
+      doWallFollowing( wf_dir, params_.desired_wf_dist, _velocity );
+    }
+    break;
+  default:
+    ROS_WARN( "Driving state is undefined" );
+    break;
+  }  // end of switch( driving_state_ )
+}
+```
