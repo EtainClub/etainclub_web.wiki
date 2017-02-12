@@ -376,7 +376,7 @@ int main( int argc, char** argv )
 ```
 
 ## main launch 파일 작성하기
-[Gazebo에 kobuki 여러 대 올리기](ROS-Kinetic-강좌2)에 사용한 launch 파일을 아래와 같이 수정한다. ``multi-mrs.launch.xml`` 파일이 새롭게 추가된다.
+[Gazebo에 kobuki 여러 대 올리기](ROS-Kinetic-강좌2)에 사용한 launch 파일을 아래와 같이 수정한다. ``multi-mrs.launch.xml`` 파일이 새롭게 추가된다. simple.world 파일이나 mult-robots.launch 파일은 동일하다.
 ```
 <!-- Launches Kobuki Gazebo simulation in an empty world -->
 <launch>
@@ -394,3 +394,52 @@ int main( int argc, char** argv )
   <include file="$(find multi_robots_sim)/launch/includes/multi-mrs.launch.xml"/>
 </launch>
 ```
+
+## multiple_kobuki.launch 파일 작성하기
+MultiMRS 객체 실행 노드와 주행에 필요한 파라미터를 설정한다. 여기서 주의할 것은 Turtlebot 강좌에서의 센서위치와 Kobuki의 센서위치가 다르기 때문에 장애물로 판단되어야 하는 감지 거리 및 Wall Following 거리값을 변경해야 한다. Wall Following이 제대로 되지 않으면 관련 파라미터 값들을 변경한다. 여기에 기재된 값들도 Wall Following이 매끄럽게 되지 않는다. 보다 정교한 Wall Following을 하려면 로봇 주행 클래스 함수와 이곳의 파라미터를 적절히 try-and-error로 수정해야 한다.
+```
+<!-- 
+  Multi-Robots Simulator
+-->
+<launch>
+	<!-- multi mrs -->
+  <node pkg="multi_robots_sim" type="multi_robots_sim_node" name="multi_robots_sim_node" output="screen" >
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_footprint"/>
+    <param name="max_range" value="3.0"/>
+    <param name="min_range" value="0.0"/>
+    <param name="range_noise_ratio" value="0.0"/> <!-- scan range noise depending on the range percent/100@range default: 0.02 -->   
+    <param name="throttle_scans" value="1"/>
+    <param name="right_section_angle" value="80" /> <!-- right section angle in degrees -->
+    <param name="front_section_min_angle" value="-40" /> <!-- front section minimum angle in degrees --> 
+    <param name="front_section_max_angle" value="40" /> <!-- front section minimum angle in degrees -->
+    <param name="left_section_angle" value="-80" /> <!-- left section angle in degrees -->
+    <param name="side_section_interval" value="10" />
+    <param name="obs_dist_thresh_r" value="0.6"/>
+    <param name="obs_dist_thresh_fr" value="0.6"/>
+    <param name="obs_dist_thresh_fl" value="0.6"/>
+    <param name="obs_dist_thresh_l" value="0.6"/>
+    <param name="obs_dist_thresh_emerg" value="0.35"/> <!-- emergent distance threshold -->
+    <param name="obs_count_thresh_r" value="1"/>
+    <param name="obs_count_thresh_fr" value="1"/>
+    <param name="obs_count_thresh_fl" value="1"/>
+    <param name="obs_count_thresh_l" value="1"/>
+    <param name="obs_count_thresh_emerg" value="1"/> <!-- emergent count threshold -->
+
+    <param name="drive_linvel" value="0.3"/>        <!-- driving linear velocity -->
+    <param name="obs_approach_linvel" value="0.1"/> <!-- approaching linear velocity -->
+    <param name="obs_avoid_angvel" value="0.3"/>    <!-- avoiding angular velocity -->
+
+    <param name="desired_wf_dist" value="0.3"/>  
+    <param name="wf_slow_pgain" value="1.0"/>     
+    <param name="wf_slow_dgain" value="0.1"/>       
+ 
+    <param name="robot_radius" value="0.12"/>      
+	</node>
+</launch>
+```
+ 
+## 노드 실행
+
+```
+$ roslaunch multi_robots_sim multiple_kobuki.launch
