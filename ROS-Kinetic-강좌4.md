@@ -374,3 +374,23 @@ int main( int argc, char** argv )
   return 0;
 }
 ```
+
+## main launch 파일 작성하기
+[Gazebo에 kobuki 여러 대 올리기](ROS-Kinetic-강좌2)에 사용한 launch 파일을 아래와 같이 수정한다. ``multi-mrs.launch.xml`` 파일이 새롭게 추가된다.
+```
+<!-- Launches Kobuki Gazebo simulation in an empty world -->
+<launch>
+  <!-- start Gazebo with an empty world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="debug" value="false"/>
+    <arg name="world_name" value="$(find multi_robots_sim)/worlds/simple.world"/>
+  </include>
+  
+  <!-- include multiple robots -->
+  <include file="$(find multi_robots_sim)/launch/includes/multi-robots.launch.xml"/>
+
+  <!-- multiple mobile robot simulation -->
+  <include file="$(find multi_robots_sim)/launch/includes/multi-mrs.launch.xml"/>
+</launch>
+```
