@@ -703,7 +703,7 @@ int Robot::determineWFDirection()
 }
 ```
 
-### 
+### Wall Following 제어하기
 아래 구현된 wall following은 단순히 벽과의 거리가 desired distance가 되도록 PD 제어하는 함수이다. 이 함수는 [Wall Following 코드 작성하기](ROS-Gazebo-강좌8)와 동일하다.
 ```
 /*
