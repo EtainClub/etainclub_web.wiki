@@ -47,7 +47,10 @@
   5. 주관적 고통지수를 확인하고, 변화가 있다면 '수용확언'을 약간 변경하여 1-5과정을 반복한다.
 - 설명 동영상 (그림 클릭. 저자 동영상보다 이 동영상이 자세히 설명되어 있다.)
 [![](https://img.youtube.com/vi/CFDuBeR47B4/0.jpg)](https://www.youtube.com/watch?v=CFDuBeR47B4)
-- 그림
+
+### 준비과정 
 ![](http://blog.naver.com/PostView.nhn?blogId=joej02&logNo=220656815251#)
+### 뇌조율 과정
 ![](http://blog.naver.com/PostView.nhn?blogId=joej02&logNo=220656815251#)
-![](http://blog.naver.com/PostView.nhn?blogId=joej02&logNo=220656815251#)
+### 타점위치
+![](http://postfiles14.naver.net/20120702_109/windfree77_1341239150552U9wpx_JPEG/DSCF6135.JPG?type=w2)
