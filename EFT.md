@@ -19,11 +19,6 @@
   - 뇌하수체 암, 극심한 알러지, 당뇨 등
 - 개리의 <EFT 매뉴얼>은 30개국 언어로 번역.
 
-## 주요 사이트 및 자료
-- [EFT 공식 홈페이지](http://www.emofree.com/)
-- [한국 EFT 코칭센터](http://koreaeft.com/)
-- [저자 강의 방송](http://una.or.kr/)
-
 ## EFT 원리
 - 침을 사용하지 않고, 말을 사용하는 침술이며, 마음을 치료한다. 마음을 통해서 몸을 치료한다.
 - **EFT는 해결하고 싶은 증상을 말로 표현하면서 경락의 경혈점을 두두려 거의 대부분의 심리적 문제와 육체적 문제를 해결하는 기법이다.**
@@ -54,3 +49,9 @@
 ![](http://postfiles11.naver.net/20120702_106/windfree77_13412395824416mKnr_JPEG/DSCF6133.JPG?type=w2)
 ### 타점위치
 ![](http://postfiles14.naver.net/20120702_109/windfree77_1341239150552U9wpx_JPEG/DSCF6135.JPG?type=w2)
+
+## 주요 사이트 및 자료
+- [EFT 공식 홈페이지](http://www.emofree.com/)
+- [한국 EFT 코칭센터](http://koreaeft.com/)
+- [저자 강의 방송](http://una.or.kr/)
+- [리뷰 참고](http://blog.naver.com/PostView.nhn?blogId=windfree77&logNo=120163124470)
