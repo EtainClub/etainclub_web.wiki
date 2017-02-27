@@ -49,8 +49,8 @@
 [![](https://img.youtube.com/vi/CFDuBeR47B4/0.jpg)](https://www.youtube.com/watch?v=CFDuBeR47B4)
 
 ### 준비과정 
-![](http://blog.naver.com/PostView.nhn?blogId=joej02&logNo=220656815251#)
-### 뇌조율 과정
-![](http://blog.naver.com/PostView.nhn?blogId=joej02&logNo=220656815251#)
+![](http://postfiles2.naver.net/20120702_129/windfree77_1341239623187j23Yh_JPEG/DSCF6132.JPG?type=w2)
+### 두드리는 방법과 뇌조율 과정
+![](http://postfiles11.naver.net/20120702_106/windfree77_13412395824416mKnr_JPEG/DSCF6133.JPG?type=w2)
 ### 타점위치
 ![](http://postfiles14.naver.net/20120702_109/windfree77_1341239150552U9wpx_JPEG/DSCF6135.JPG?type=w2)
