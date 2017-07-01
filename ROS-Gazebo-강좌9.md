@@ -2,6 +2,7 @@
 로봇이 주행한 면적을 Grid Map으로 표시한다. Coverage 맵은 Floorplan 면적 대비 cover한 영역 계산에 이용 될 수 있다.
 
 ## 설명 동영상
+[![](https://img.youtube.com/vi/h9HmBPRNTDY&t=38s/0.jpg)](https://www.youtube.com/watch?v=h9HmBPRNTDY&t=38s)
 
 ## include files 추가
 mobile_robot_sim 패키지의 src 디렉터리의 mobile_robot_sim.cpp 파일에 boot thread와 grid map 메시지 관련 파일을 추가한다.
