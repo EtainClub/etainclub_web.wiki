@@ -35,4 +35,4 @@
   * [1](https://github.com/EtainClub/etainclub/wiki/인식의도약-실험1)
 * [Free Energy 실험](https://github.com/EtainClub/etainclub/wiki/Free-Energy)
   * [1](https://github.com/EtainClub/etainclub/wiki/Free-Energy1)
-* [Steemit](https://github.com/EtainClub/etainclub/wiki/Steemi)
+* [Steemit](https://github.com/EtainClub/etainclub/wiki/Steemit)
