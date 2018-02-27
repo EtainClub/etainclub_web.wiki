@@ -31,3 +31,4 @@
   * [최면](https://github.com/EtainClub/etainclub/wiki/최면)
   * [사주](https://github.com/EtainClub/etainclub/wiki/사주)
 * [이타인 Lab](https://github.com/EtainClub/etainclub/wiki/Lab)
+* [인식의 도약 실험](https://github.com/EtainClub/etainclub/wiki/인식의도약-실험험)
