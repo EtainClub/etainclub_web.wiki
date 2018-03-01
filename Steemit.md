@@ -1,12 +1,19 @@
-제목: 오픈튜토리얼스에 이타인클럽 커리큘럼 정비
+제목: [Free Energy 실험] #3 Day 1
 
-[오픈튜토리얼스](https://opentutorials.org/)란 곳이 있습니다. 초기는 웹개발 강좌를 시작으로 지금은 매우 다양한 강좌가 오픈되어 누구나 참여할 수 있게 되어 있습니다. 이 곳이 좋은 점은 강좌를 무료로 듣는 것뿐만 아니라 직접 강좌를 만들거나 블로그 처럼 쓸 수도 있다는 것입니다. 이 곳은 다른 블로그와는 달리 강좌식으로 글이나 사진, 비디오를 구성할 수 있어서 좋습니다. 그래서 저는 스티밋에 연재하는 글을 커리큘럼으로 만들어서 이곳에 보관하고 있습니다. 솔직히 스티밋에서는 연재글 보기가 쉽지 않거든요. 혹시라도 관심가는 분들이 편하게 보시라고요. 그리도 저도 연재글을 이렇게 강좌형태로 정리하면 관리하기 너무 편하고 좋거든요.
+이전글- [[Free Energy 실험] #2 정교한 피라미드 만들기](https://steemit.com/kr/@etainclub/free-energy-2)
 
-새롭게 [이타인클럽 커리큘럼](https://opentutorials.org/course/2858)을 정비했습니다.
-![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/etainclub_opentutorials.png)
+---
 
-스티밋에서 다양한 주제로 글을 쓰는데 이렇게 정리하니 속이 시원하네요. 
+화분은 총 세 개 입니다.
+- 1번 화분: 애정있는 말을 매일 듣게 될 화분
+- 2번 화분: 아무것도 하지 않을 화분
+- 3번 화분: 피라미드를 씌워 놓을 화분
 
-한가지 아쉬운 점은 오픈튜토리얼스는 마크다운을 지원하지 않는 점입니다. 그래도 스티밋에서 복사 후 붙여넣으면 깔끔하게 들어가서 좋습니다. 오픈튜토리얼스에서 스티밋으로 안되는게 아쉬운거죠.
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_101218.jpg
 
-앞으로 커리큘럼 잡은대로 다양한 주제로 찾아뵐께요~
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_102511.jpg)
+
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_102448.jpg)
+
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_102343.jpg)
+
