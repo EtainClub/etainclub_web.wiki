@@ -8,5 +8,5 @@ Netflix라는 회사는 아실 겁니다. 그곳의 사람 경영 방식이 매�
 참고자료: https://www.slideshare.net/reed2001/culture-1798664/2-Netflix_CultureFreedom_Responsibility2
 
 무려 CEO가 직접 Slideshare에 올렸네요. 와우!
-![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/netflix.png)
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/netflix2.png)
 
