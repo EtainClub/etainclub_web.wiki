@@ -4,7 +4,12 @@
 
 ---
 
-Netflix라는 회사는 아실 겁니다. 그곳의 사람 경영 방식이 매우 신선하여 소개해 드립니다. 아래 링크를 따라가면 Netflix의 사람 경영 방침의 문서를 볼 수 있습니다.
+Netflix라는 회사는 아실 겁니다. 드라마나 영화 미디어를 유툥하는 대형 업체죠. 
+
+![](https://images.complex.com/complex/images/c_limit,w_680/fl_lossy,pg_1,q_auto/cnsklkjuhdgdz93atdin/netflix-logo)
+[출처](http://www.complex.com/pop-culture/best-movies-on-netflix/)
+
+그곳의 사람 경영 방식이 매우 신선하여 소개해 드립니다. 아래 링크를 따라가면 Netflix의 사람 경영 방침의 문서를 볼 수 있습니다.
 
 참고자료: https://www.slideshare.net/reed2001/culture-1798664/2-Netflix_CultureFreedom_Responsibility2
 
