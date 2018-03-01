@@ -9,7 +9,7 @@
 - 2번 화분: 아무것도 하지 않을 화분
 - 3번 화분: 피라미드를 씌워 놓을 화분
 
-![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_101218.jpg
+![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_101218.jpg)
 
 ![](https://github.com/EtainClub/etainclub/blob/gh-pages/steemit/20180220_102511.jpg)
 
