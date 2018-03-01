@@ -1,6 +1,6 @@
 제목: Neflix의 사람 경영 방식
 
-이전글 - [https://www.slideshare.net/reed2001/culture-1798664/2-Netflix_CultureFreedom_Responsibility2](https://steemit.com/kr/@etainclub/5a5q1p-2)
+이전글 - [[함께하는 조직생활] #2 한팀신뢰프로세스 구축 아이디어 공개!](https://steemit.com/kr/@etainclub/5a5q1p-2)
 
 ---
 
