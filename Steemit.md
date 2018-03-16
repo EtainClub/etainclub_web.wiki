@@ -14,6 +14,8 @@
 그가 밝혀낸 의식의 비밀과 우주의 탄생에 대해서 하나씩 정리해 보려고 합니다.
 
 http://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=6833B3BE6B8D006F8AFC0C6D1B1808F8CCED&outKey=V1279eed110cdfc3b221eb915120ecaa4c9cf1ef2d1d999a81ba6b915120ecaa4c9cf&width=544&height=306
+
+http://cafe.naver.com/mindbooky/6084
 ---
 
 ## 7. Promotions & Development
