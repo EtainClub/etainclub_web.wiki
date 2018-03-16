@@ -1,3 +1,10 @@
+---
+우주심과 정신물리학
+이차크 벤토프 (일명 벤)
+
+![](http://data.ch5.net/ken/book/2015/20151123.1448240125.13.jpg)
+
+---
 
 ## 7. Promotions & Development
 ### 승진의 기회
