@@ -29,6 +29,8 @@ http://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=6833B3BE6B8D006F8
 
 책에서 재밌는 한가지는 벤이 설명을 위해서 그림을 직접 그렸다는 것입니다. 저도 따라서 그림을 몇 개 그려보려고 합니다. 
 
+[벤토프 얼굴 추가]
+
 ---
 `오늘의 실습: 벤처럼 그림을 그려보세요~`
 ---
