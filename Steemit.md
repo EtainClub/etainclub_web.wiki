@@ -1,8 +1,15 @@
 ---
-우주심과 정신물리학
-이차크 벤토프 (일명 벤)
+이차크 벤토프 (일명 벤)의 책을 면밀하게 파헤쳐 보려고 합니다. 벤은 불운하게 비행기 사고로 죽기전까지 2권의 책을 펴냈습니다.
+의식과 우주의 생성과 죽음을 과학적 근거로 밝혀내었습니다. 여기서 과학이란 주류 과학과는 거리가 좀 멀지만, 저는 벤의 얘기가 많이 끌리네요.
 
+- 우주심과 정신물리학 (Stalking the Wild Pendulum) 
+- 우주의식의 창조놀이
 ![](http://data.ch5.net/ken/book/2015/20151123.1448240125.13.jpg)
+
+우주의식의 창조놀이의 원서는 최근에 재발간된 책 제목과 원제목이 다릅니다.
+- A Brief Touch of Higher Consciousness
+- A Cosmic Book on the Mechanics of Creation
+- Co(s)mic (S)trip, Adventures of a Soul
 
 ---
 
