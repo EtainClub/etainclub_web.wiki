@@ -27,9 +27,10 @@ http://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=6833B3BE6B8D006F8
 
 그럼 다음부터 책에 나타난 것들을 하나씩 살펴 보겠습니다. 좀 긴 시리즈가 될 거 같은 느낌이네요~
 
-책에서 재밌는 한가지는 벤이 설명을 위해서 그림을 직접 그렸다는 것입니다. 저도 따라서 그림을 몇 개 그려보려고 합니다. 
+책에서 재밌는 한가지는 벤이 설명을 위해서 그림을 직접 그렸다는 것입니다. 저도 따라서 그림을 몇 개 그려보려고 합니다.
+그림 실력이 초등학생 수준이예요~ ^^; 
 
-[벤토프 얼굴 추가]
+![](https://raw.githubusercontent.com/EtainClub/etainclub/gh-pages/steemit/bentov_drawing.png)
 
 ---
 `오늘의 실습: 벤처럼 그림을 그려보세요~`
