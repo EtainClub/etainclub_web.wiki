@@ -11,6 +11,8 @@
 - A Cosmic Book on the Mechanics of Creation
 - Co(s)mic (S)trip, Adventures of a Soul
 
+![](https://scontent-icn1-1.xx.fbcdn.net/v/t1.0-9/529150_10150613511847676_1186934429_n.jpg?oh=c18594f544f6258840903d5b637d92e3&oe=5B314ECD)
+
 그가 밝혀낸 의식의 비밀과 우주의 탄생에 대해서 하나씩 정리해 보려고 합니다.
 
 http://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=6833B3BE6B8D006F8AFC0C6D1B1808F8CCED&outKey=V1279eed110cdfc3b221eb915120ecaa4c9cf1ef2d1d999a81ba6b915120ecaa4c9cf&width=544&height=306
