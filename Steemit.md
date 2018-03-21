@@ -35,7 +35,8 @@ https://www.youtube.com/watch?time_continue=78&v=Q3oItpVa9fs
 > - 하나의 결정 구조는, 그 물체 속에서 상호작용한 <파동>의 결과라고 간주할 수 있다. 그렇다면 물질 속의 규칙적인 원자 배열은, 그 물질 속에서 상호작용한 어떤 <파동>의 결과라고 할 수 있지 않을까?
 
 ---
-오늘의 그림 그리기:
+오늘의 그림 그리기: 모기의 날개짓에 의한 소리 파동
+![](https://raw.githubusercontent.com/EtainClub/etainclub/gh-pages/steemit/drawing_mosquito.PNG)
 
 `오늘의 실습: 소리를 내었을 때 몸의 미세한 진동을 느껴보세요.`
 
