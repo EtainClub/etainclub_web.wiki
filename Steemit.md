@@ -11,8 +11,8 @@ tags: kr kr-science consciousness pendulum bentov
 ![](http://blogfiles.naver.net/20110519_259/kst0718_1305768399292XmBAb_JPEG/%C6%F7%B8%CB%BA%AF%C8%AF_59-ksw030501.jpg)
 [출처](http://blog.naver.com/PostList.nhn?blogId=kst0718)
 실제로도 이와 동일한 방식으로 홀로그램을 만들고 재생합니다.
-https://steemitimages.com/0x0/https://steemitimages.com/DQmcjBRfHUcKoTkVqX6M4V4ohTSzojs5moRP3vWcXagiVMy/hologram_record.png
-https://steemitimages.com/DQmaPwqKPr73QvNYaVPdxrgZkzSdNSgtbK4PBZKBn4LJkUP/hologram_reconstruct.png
+![](https://steemitimages.com/0x0/https://steemitimages.com/DQmcjBRfHUcKoTkVqX6M4V4ohTSzojs5moRP3vWcXagiVMy/hologram_record.png)
+![](https://steemitimages.com/DQmaPwqKPr73QvNYaVPdxrgZkzSdNSgtbK4PBZKBn4LJkUP/hologram_reconstruct.png)
 
 
 소리는 공기가 떨려서 발생하는 것입니다. 즉 우리가 몸을 약간만 움직여 주위의 공기를 교란시켜도 소리가 발생합니다. 그래서 소리는 파동입니다. 
