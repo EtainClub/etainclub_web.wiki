@@ -1,6 +1,19 @@
 tags: kr kr-science consciousness pendulum bentov
 ---
-제목: [툥합 의식 모델] #3 소리와 정상파
+제목: [툥합 의식 모델] #5 홀로그램의 내포된 의미
+
+이전글에서 홀로그램의 특징을 간단히 살펴봤습니다.
+- 파동의 간섭현상을 이용하여 데이터를 저장할 수 있다
+- 일부분의 파동 간섭판만을 이용하여 홀로그램을 만들 수 있다.
+- 홀로그램 저장방식은 자연계에서 많이 발견된다.
+
+홀로그램이란게 아직 감이 잘 안오실 수 있습니다. 이상적인 조건에서만 발생하는 현상으로 이해되실 수 있습니다. 그러나 실제 홀로그램은 벤이 설명한 방식으로 만들 수 있습니다. 홀로그램을 만들기 위해서는 단일 파장의 파동을 가진 빛이 필요합니다. 이를 위해 가장 널리 사용되는 것이 레이저 광선입니다. 레이저 광선의 중요한 특성이 바로, 단일 진동수의 빛을 내보내는 것입니다!
+![](http://blogfiles.naver.net/20110519_259/kst0718_1305768399292XmBAb_JPEG/%C6%F7%B8%CB%BA%AF%C8%AF_59-ksw030501.jpg)
+[출처](http://blog.naver.com/PostList.nhn?blogId=kst0718)
+실제로도 이와 동일한 방식으로 홀로그램을 만들고 재생합니다.
+https://steemitimages.com/0x0/https://steemitimages.com/DQmcjBRfHUcKoTkVqX6M4V4ohTSzojs5moRP3vWcXagiVMy/hologram_record.png
+https://steemitimages.com/DQmaPwqKPr73QvNYaVPdxrgZkzSdNSgtbK4PBZKBn4LJkUP/hologram_reconstruct.png
+
 
 소리는 공기가 떨려서 발생하는 것입니다. 즉 우리가 몸을 약간만 움직여 주위의 공기를 교란시켜도 소리가 발생합니다. 그래서 소리는 파동입니다. 
 
