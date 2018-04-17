@@ -38,3 +38,4 @@
 * [Steemit](https://github.com/EtainClub/etainclub/wiki/Steemit)
 * [Blockchain](https://github.com/EtainClub/etainclub/wiki/Blockchain)
 * [Sleep](https://github.com/EtainClub/etainclub/wiki/Sleep)
+* [Lucid Dream](https://github.com/EtainClub/etainclub/wiki/Lucid)
