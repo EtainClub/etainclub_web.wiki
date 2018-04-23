@@ -1,4 +1,4 @@
-제목: [자각몽 이야기] #7 자각몽과 명상의 관계
+제목: [자각몽 이야기] #7 명상을 하면 자각몽 꾸는 확률이 증가한다?!
 태그: kr kr-science lucid-dream induce-lucidity stimulation
 
 자각몽 관련 자료를 찾다가 재밌는 논문을 발견하여 소개합니다.
