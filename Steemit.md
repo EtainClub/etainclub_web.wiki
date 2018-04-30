@@ -88,6 +88,7 @@ http://postfiles10.naver.net/20110520_73/kst0718_1305885811035vUlkw_JPEG/%C5%A9%
 
 ![](https://mblogthumb-phinf.pstatic.net/20160614_113/calcho1_1465851265347hLJXJ_JPEG/264.jpg?type=w2)
 출처: 우주심과 정신물리학
+https://m.blog.naver.com/calcho1/220735646427
 
 ---
 이차크 벤토프 (일명 벤)의 책을 면밀하게 파헤쳐 보려고 합니다. 벤은 불운하게 비행기 사고로 죽기전까지 2권의 책을 펴냈습니다.
