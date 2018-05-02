@@ -39,3 +39,5 @@
 * [Blockchain](https://github.com/EtainClub/etainclub/wiki/Blockchain)
 * [Sleep](https://github.com/EtainClub/etainclub/wiki/Sleep)
 * [Lucid Dream](https://github.com/EtainClub/etainclub/wiki/Lucid)
+* [LEGO Mindstorm](https://github.com/EtainClub/etainclub/wiki/LEGO-Mindstorm)
+
