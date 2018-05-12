@@ -128,21 +128,3 @@ http://serviceapi.nmv.naver.com/flash/convertIframeTag.nhn?vid=6833B3BE6B8D006F8
 `오늘의 실습: 벤처럼 그림을 그려보세요~`
 ---
 
-스팀 파워 다운 실험 Steem Power Down Test 1/2
-
-@ai1love란 분이 스팀 파워 다운을 테스트 해보셨는데, 저도 한 번쯤은 테스트 봐야 겠다는 생각이 들어서 해보게 됐습니다.
-[저도 파워 다운이 어떤건지 한번 도전해봤습니다](https://steemit.com/kr/@ai1love/qs2pg#@etainclub/re-ai1love-qs2pg-20180430t020213335z)
-
-모든 사람이 언젠가는 다가올 죽음을 준비하듯이, 언제가는 다가올 스팀 파워 다운을 준비하려면 미리 체험해보는게 가장 좋다고 봅니다~ 비유가 너무 나갔나요? ㅋㅋ
-
-## 1. 스팀 파워 다운 클릭
-자신의 Wallet으로 가서 STEEM POWER 섹션에서 오른쪽 끝에 STEEM을 클릭합니다.
-![](https://steemitimages.com/DQmQmwavK3sYo14CVy7NXkKKdEKH6v2MsBoFQ6psrdbwchG/image.png)
-
-그런 후에 Power Down을 클릭하면 아래와 같이 화면이 나타납니다.
-![](https://steemitimages.com/DQmfGPXcU8YuYgWixArx2hwpFci8cJzzPonFU1SnrvmvgYP/image.png)
-
-위에 보면 스팀 파워 임대중인 것은 파워 다운 할 수 없다는 경고가 나타납니다. 참고하세요.
-파워 다운 테스트 하는 것이니깐 소량만 해봅니다.
-
-## 2. Active 키 입력하여 확인
