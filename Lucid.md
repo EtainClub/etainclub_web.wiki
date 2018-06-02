@@ -9,7 +9,10 @@
 
 
 ---
-루시드 드림
+루시드 드림 강좌
+![](https://cdn.steemitimages.com/DQmPEtGJQsR2jjNGvRik6KqHDiG3h7pQUgB7rBxSyKNiVD6/image.png)
+
+
 
 루시드 드림 - 성공하는 사람들이 비밀스런 꿈꾸기 by 스티븐 라버지
 
