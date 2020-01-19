@@ -31,7 +31,7 @@
 - 100년간의 양자역학의 역사를 흥미진진하게 풀어낸 [<<퀀텀스토리>>](퀀텀스토리) 리뷰가 업로드 되었습니다. 주요 내용만 간략히 옮겨 적었습니다. (2016년 4월 11일). 
 - 파동으로 풀어낸 삶의 비밀 [<<우주의 홀로그래피>>](우주의-홀로그래피) 리뷰가 업로드 되었습니다. (2016년 4월 10일)
 - 미래의 뇌에 관한 이야기보다 양자역학 정리와 양자적 모순에 대해 알기 쉽게 알려주는 [<<마음의 미래>>](마음의-미래) 리뷰가 업로드 되었습니다. 양자역학의 핵심을 파악하는데 매우 유용합니다. (2016년 4월 8일)
-- 정성들인 [ROS Gazebo Simulation 강좌](https://github.com/EtainClub/etainclub/wiki/ROS#%EA%B0%95%EC%A2%8C-1-gazebo-mobile-robot-simulation)가 완료되었습니다. (2016년 2월 1일)
+- 정성들인 [ROS Gazebo Simulation 강좌](https://github.com/EtainClub/etainclub_web/wiki/ROS#%EA%B0%95%EC%A2%8C-1-gazebo-mobile-robot-simulation)가 완료되었습니다. (2016년 2월 1일)
 
 ## 공개 도움 요청하는 방법
 공개 도움 요청은 상단 메뉴중 [Issues](https://github.com/EtainClub/etainclub/issues)를 누르고 내용을 작성하시면 됩니다.
